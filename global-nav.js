@@ -295,6 +295,8 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
         }
         html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header))>.logo,
         html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header))>.brand{display:none!important}
+        /* Em páginas internas, ocultar qualquer aplicação da marca; a home preserva a logo original. */
+        html.ls-compact-header :is(.logo,.brand,.menu-logo,.menu-brand,.footer-logo,.ls-menu-brand){display:none!important}
         html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)) :where(.header-actions,.top-actions,.actions){
           display:flex!important;align-items:center!important;justify-content:flex-end!important;
           width:auto!important;margin-left:auto!important;gap:0!important;
