@@ -271,15 +271,16 @@ html[data-ls-theme="dark"] .ig-caption-more{color:#91baff}
  async function loadVerification(){
   const area=$('verificationArea'),chip=$('verificationChip'),button=$('requestVerification'),status=$('verificationStatus'),V=window.LinkStoryVerification;
   area.hidden=false;chip.hidden=true;button.hidden=true;status.textContent='';
+  area.style.display='none';
   try{
    const{data,error}=await db.rpc('get_my_verification_status');if(error)throw error;
    const s=Array.isArray(data)?data[0]:data;if(!s)throw new Error('Não foi possível consultar sua verificação.');
    if(s.verification_type&&V&&V.isValid(s.verification_type)){area.hidden=true;return;}
-   if(s.request_status==='pending'){status.textContent='Sua solicitação está em análise.';return}
-   if(s.request_status==='rejected')status.textContent='Sua solicitação foi recusada. Você pode solicitar novamente.';
+   if(s.request_status==='pending'){area.style.display='flex';status.textContent='Sua solicitação está em análise.';return}
+   if(s.request_status==='rejected'){area.style.display='flex';status.textContent='Sua solicitação foi recusada. Você pode solicitar novamente.';}
    const followers=Number(s.follower_count||0),required=Number(s.required_followers||10000);
-   if(followers>=required)button.hidden=false;
-   else status.textContent=(followers.toLocaleString('pt-BR'))+' / '+required.toLocaleString('pt-BR')+' seguidores';
+   if(followers>=required){area.style.display='flex';button.hidden=false;}
+   else {area.style.display='flex';status.textContent=(followers.toLocaleString('pt-BR'))+' / '+required.toLocaleString('pt-BR')+' seguidores';}
   }catch(e){status.textContent=e.message||'Não foi possível consultar sua verificação.';console.warn('Verification badge:',e)}
  }
  $('requestVerification').onclick=async()=>{
