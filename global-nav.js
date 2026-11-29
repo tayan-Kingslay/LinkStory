@@ -11,7 +11,7 @@
     html[data-ls-theme="dark"] body p,html[data-ls-theme="dark"] body small,html[data-ls-theme="dark"] body .muted,html[data-ls-theme="dark"] body .intro p{color:#b8c0ca!important}
     html[data-ls-theme="dark"] body input,html[data-ls-theme="dark"] body textarea,html[data-ls-theme="dark"] body select{background:#1b1b1b!important;color:#fff!important;border-color:#444!important}
     html[data-ls-theme="dark"] body input::placeholder,html[data-ls-theme="dark"] body textarea::placeholder{color:#9da7b2!important;opacity:1}
-    html[data-ls-theme="dark"] body .topbar,html[data-ls-theme="dark"] body .top,html[data-ls-theme="dark"] body .header,html[data-ls-theme="dark"] body header{background:#151515!important}
+    html[data-ls-theme="dark"] body .topbar,html[data-ls-theme="dark"] body .top,html[data-ls-theme="dark"] body .header{background:#151515!important}
     html[data-ls-theme="dark"] body .back,html[data-ls-theme="dark"] body .menu-btn,html[data-ls-theme="dark"] body .ls-global-menu-btn,html[data-ls-theme="dark"] body .circle{background:#151515!important;color:#fff!important}
 
     /* Neutralize the blue hamburger bars in dark mode. */
