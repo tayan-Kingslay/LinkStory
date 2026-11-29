@@ -306,7 +306,9 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
         html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)) :is(button#openMenu,button.menu-btn,button.menu,button.menu-button,button.ls-global-menu-btn,button#lsGlobalMenuButton){
           display:inline-flex!important;align-items:center!important;justify-content:center!important;
           width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
-          margin:0 0 0 auto!important;flex:0 0 40px!important;
+          align-self:center!important;place-self:center end!important;margin:0!important;flex:0 0 40px!important;position:relative!important;top:0!important;
+        }
+        html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)) :is(button#openMenu,button.menu-btn,button.menu,button.menu-button,button.ls-global-menu-btn,button#lsGlobalMenuButton)::before{left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;}
         }
       `;
       document.head.appendChild(compactStyle);
@@ -371,6 +373,13 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
       creatorSection.hidden=!!error||profile?.role!=='criador';
     }catch{creatorSection.hidden=true}
   })();
+  if(header&&!header.querySelector('.ls-header-promo')){
+    const promo=document.createElement('a');promo.className='ls-header-promo';promo.href='explore.html';promo.setAttribute('aria-label','Conheça o LinkStory e descubra novas histórias');
+    promo.innerHTML='<span class="ls-header-promo-kicker">LINKSTORY</span><span class="ls-header-promo-title">Sua próxima história começa aqui</span><span class="ls-header-promo-cta">Explore agora <span aria-hidden="true">→</span></span>';
+    promo.style.cssText='display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0;max-width:calc(100% - 64px);margin-right:auto;padding:8px 12px;border:1px solid rgba(130,175,220,.22);border-radius:13px;background:linear-gradient(110deg,rgba(34,58,82,.72),rgba(24,39,57,.28));color:inherit;text-decoration:none;line-height:1.15;';
+    const style=document.createElement('style');style.textContent='.ls-header-promo-kicker{font:800 9px/1.1 Inter,-apple-system,sans-serif;letter-spacing:.16em;color:#82bfff}.ls-header-promo-title{font:700 12px/1.2 Inter,-apple-system,sans-serif;color:#e4edf8}.ls-header-promo-cta{font:700 10px/1.2 Inter,-apple-system,sans-serif;color:#91c9ff}.ls-header-promo:active{opacity:.8}';document.head.appendChild(style);
+    header.insertBefore(promo,opener||header.firstChild);
+  }
   if(!opener){opener=document.createElement('button');opener.id='lsGlobalMenuButton';opener.className='ls-global-menu-btn';opener.setAttribute('aria-label','Abrir menu');opener.innerHTML='☰';if(header){header.appendChild(opener)}else{opener.classList.add('ls-global-menu-fallback');document.body.appendChild(opener)}}
   if(opener&&!opener.dataset.lsBound){opener.dataset.lsBound='1';opener.addEventListener('click',()=>{if(typeof menu.showModal==='function'){if(!menu.open)menu.showModal()}else menu.setAttribute('open','')})}
   {
