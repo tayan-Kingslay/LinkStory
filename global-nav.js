@@ -327,6 +327,15 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
           box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor!important;transform:translate(-50%,-50%)!important;
         }
         html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)) :is(button#openMenu,button.menu-btn,button.menu,button.menu-button,button.ls-global-menu-btn,button#lsGlobalMenuButton)::after{content:none!important;display:none!important}
+        /* Cabeçalho interno: marca promocional à esquerda e menu no centro geométrico. */
+        html.ls-compact-header :where(header.top,header.header,.topbar,.top,.header){position:relative!important;display:block!important;overflow:visible!important}
+        html.ls-compact-header :where(header.top,header.header,.topbar,.top,.header) :is(#openMenu,#lsGlobalMenuButton,.menu-btn,.menu,.menu-button){position:absolute!important;left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;margin:0!important;z-index:5!important}
+        html.ls-compact-header :where(header.top,header.header,.topbar,.top,.header)>.ls-header-promo{width:calc(50% - 58px)!important;max-width:calc(50% - 58px)!important;right:auto!important;}
+        html.ls-compact-header :where(header.top,header.header,.topbar,.top,.header) :is(.brand,.logo,.site-logo,.header-logo,.linkstory-logo){display:none!important;visibility:hidden!important}
+        html[data-ls-theme="dark"] body .card{background:linear-gradient(145deg,#223247,#182330)!important;border-color:#344255!important;color:#edf3fa!important}
+        html[data-ls-theme="dark"] body .empty-list,html[data-ls-theme="dark"] body .empty-state{background:#182330!important;border-color:#344255!important;color:#b8c7d8!important}
+        html[data-ls-theme="dark"] body .empty-list strong,html[data-ls-theme="dark"] body .empty-state strong{color:#edf3fa!important}
+
         html:not(.ls-compact-header) :where(.topbar,.top,.header) .logo,
         html:not(.ls-compact-header) :where(.topbar,.top,.header) .brand{background:transparent!important;box-shadow:none!important}
         html:not(.ls-compact-header) :where(.topbar,.top,.header) .logo img,
@@ -411,7 +420,7 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
   })();
   if(currentPage!=='index.html'&&header&&!header.querySelector('.ls-header-promo')){
     const promo=document.createElement('a');promo.className='ls-header-promo';promo.href='explore.html';promo.setAttribute('aria-label','Conheça o LinkStory e descubra novas histórias');
-    promo.innerHTML='<span class="ls-header-promo-mark" aria-hidden="true">L</span><span class="ls-header-promo-copy"><span class="ls-header-promo-kicker">LINKSTORY</span><span class="ls-header-promo-title">Histórias que conectam</span></span>';
+    promo.innerHTML='<span class="ls-header-promo-mark" aria-hidden="true">L</span><span class="ls-header-promo-copy"><span class="ls-header-promo-kicker">LINKSTORY</span><span class="ls-header-promo-title">Descubra novas histórias</span></span>';
     promo.style.cssText='display:flex;align-items:center;min-width:0;text-decoration:none;line-height:1.15;';
     header.insertBefore(promo,header.firstChild);
   }
