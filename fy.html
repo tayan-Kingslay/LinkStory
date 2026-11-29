@@ -747,6 +747,26 @@ dialog{border-radius:23px!important;border-color:rgba(255,255,255,.95)!important
 html[data-ls-theme="dark"] body{background-image:radial-gradient(ellipse at 10% 0%,rgba(94,126,166,.16),transparent 38%),linear-gradient(160deg,#111a27 0%,#172334 60%,#121d2b 100%)!important}
 html[data-ls-theme="dark"] header.topbar.fy-header{background:rgba(23,34,49,.84)!important;border-color:rgba(150,177,210,.2)!important}
 html[data-ls-theme="dark"] header.topbar.fy-header .ls-global-menu-btn{background:rgba(34,49,68,.9)!important;border-color:#3b5068!important}
+/* Exceção do cabeçalho próprio do Pra você: manter a marca e o menu nas posições originais. */
+html.ls-compact-header header.topbar.fy-header{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+ min-height:68px!important;height:68px!important;padding:0!important;gap:0!important;
+}
+html.ls-compact-header header.topbar.fy-header .brand{
+ display:flex!important;position:absolute!important;left:50%!important;top:50%!important;
+ transform:translate(-50%,-50%)!important;width:max-content!important;height:100%!important;
+}
+html.ls-compact-header header.topbar.fy-header .brand img{
+ display:block!important;mix-blend-mode:screen!important;background:transparent!important;
+}
+html.ls-compact-header header.topbar.fy-header .ls-global-menu-btn{
+ display:flex!important;position:absolute!important;right:12px!important;left:auto!important;
+ top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;
+}
+@media(max-width:430px){
+ html.ls-compact-header header.topbar.fy-header{height:64px!important;min-height:64px!important}
+ html.ls-compact-header header.topbar.fy-header .ls-global-menu-btn{right:10px!important}
+}
 html[data-ls-theme="dark"] .tabs{background:rgba(22,34,49,.84)!important;border-color:#34465b!important}
 html[data-ls-theme="dark"] .tab{background:rgba(38,53,72,.72)!important;color:#a6b7cb!important}
 html[data-ls-theme="dark"] .tab.active{background:linear-gradient(145deg,#294d75,#203e60)!important;border-color:#456b94!important;color:#e5f1ff!important}
