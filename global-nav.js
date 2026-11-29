@@ -289,28 +289,64 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
       compactStyle.id='lsCompactHeaderStyle';
       compactStyle.textContent=`
         html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)){
-          display:flex!important;align-items:center!important;justify-content:flex-end!important;
-          min-height:54px!important;height:54px!important;padding:5px 14px!important;
-          gap:0!important;border-radius:0 0 16px 16px!important;
+          position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+          min-height:58px!important;height:58px!important;padding:6px 10px!important;gap:0!important;
+          border-radius:0 0 16px 16px!important;overflow:visible!important;
         }
         html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header))>.logo,
         html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header))>.brand{display:none!important}
-        /* Em páginas internas, ocultar qualquer aplicação da marca; a home preserva a logo original. */
         html.ls-compact-header :is(.logo,.brand,.menu-logo,.menu-brand,.footer-logo,.ls-menu-brand){display:none!important}
-        html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)) :where(.header-actions,.top-actions,.actions){
-          display:flex!important;align-items:center!important;justify-content:flex-end!important;
-          width:auto!important;margin-left:auto!important;gap:0!important;justify-content:flex-end!important;
+        html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)) :where(.header-actions,.top-actions,.actions){display:contents!important}
+        html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header))>.ls-header-promo{
+          position:absolute!important;left:10px!important;top:50%!important;transform:translateY(-50%)!important;
+          display:flex!important;align-items:center!important;justify-content:flex-start!important;
+          width:calc(50% - 38px)!important;max-width:280px!important;min-width:0!important;height:42px!important;
+          margin:0!important;padding:5px 9px!important;box-sizing:border-box!important;overflow:hidden!important;
+          border:1px solid rgba(112,164,220,.3)!important;border-radius:13px!important;
+          background:linear-gradient(115deg,rgba(48,91,137,.17),rgba(107,153,199,.07))!important;
+          box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 3px 12px rgba(12,31,52,.06)!important;
+          color:inherit!important;text-decoration:none!important;z-index:2!important;
         }
-        html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)) :where(.header-actions,.top-actions,.actions)>:not(:is(button#openMenu,button.menu-btn,button.menu,button.menu-button,button.ls-global-menu-btn,button#lsGlobalMenuButton)):not(:has(:is(button#openMenu,button.menu-btn,button.menu,button.menu-button,button.ls-global-menu-btn,button#lsGlobalMenuButton))){display:none!important}
-        html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header))>:not(:is(button#openMenu,button.menu-btn,button.menu,button.menu-button,button.ls-global-menu-btn,button#lsGlobalMenuButton,.header-actions,.top-actions,.actions,.ls-header-promo)):not(:has(:is(button#openMenu,button.menu-btn,button.menu,button.menu-button,button.ls-global-menu-btn,button#lsGlobalMenuButton))){display:none!important}
+        html.ls-compact-header .ls-header-promo-mark{display:grid!important;place-items:center!important;flex:0 0 29px!important;width:29px!important;height:29px!important;margin-right:8px!important;border-radius:9px!important;background:linear-gradient(145deg,#2f83d5,#19558f)!important;color:#fff!important;font:900 17px/1 Inter,-apple-system,sans-serif!important;box-shadow:0 3px 8px rgba(20,92,158,.22)!important}
+        html.ls-compact-header .ls-header-promo-copy{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important;overflow:hidden!important}
+        html.ls-compact-header .ls-header-promo-kicker{font:800 8px/1 Inter,-apple-system,sans-serif!important;letter-spacing:.16em!important;color:#398bd8!important;white-space:nowrap!important}
+        html.ls-compact-header .ls-header-promo-title{font:700 10px/1.15 Inter,-apple-system,sans-serif!important;color:#263d55!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+        html.ls-compact-header .ls-header-promo-cta{display:none!important}
+        html[data-ls-theme="dark"].ls-compact-header .ls-header-promo{background:linear-gradient(115deg,rgba(65,119,174,.23),rgba(37,63,91,.15))!important;border-color:rgba(137,184,232,.27)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 3px 12px rgba(0,0,0,.13)!important}
+        html[data-ls-theme="dark"].ls-compact-header .ls-header-promo-title{color:#e4edf8!important}
+        html[data-ls-theme="dark"].ls-compact-header .ls-header-promo-kicker{color:#8fc6ff!important}
         html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)) :is(button#openMenu,button.menu-btn,button.menu,button.menu-button,button.ls-global-menu-btn,button#lsGlobalMenuButton){
-          display:inline-flex!important;align-items:center!important;justify-content:center!important;
+          position:absolute!important;left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;
+          transform:translate(-50%,-50%)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
           width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
-          align-self:center!important;place-self:center end!important;margin:0!important;flex:0 0 40px!important;position:relative!important;top:0!important;
+          margin:0!important;padding:0!important;flex:0 0 40px!important;place-self:auto!important;z-index:3!important;
         }
-        html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)) :is(button#openMenu,button.menu-btn,button.menu,button.menu-button,button.ls-global-menu-btn,button#lsGlobalMenuButton)::before{left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;}
+        html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)) :is(button#openMenu,button.menu-btn,button.menu,button.menu-button,button.ls-global-menu-btn,button#lsGlobalMenuButton)::before{
+          content:""!important;position:absolute!important;left:50%!important;top:50%!important;width:18px!important;height:2px!important;
+          border:0!important;border-radius:3px!important;background:currentColor!important;
+          box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor!important;transform:translate(-50%,-50%)!important;
+        }
+        html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)) :is(button#openMenu,button.menu-btn,button.menu,button.menu-button,button.ls-global-menu-btn,button#lsGlobalMenuButton)::after{content:none!important;display:none!important}
+        html:not(.ls-compact-header) :where(.topbar,.top,.header) .logo,
+        html:not(.ls-compact-header) :where(.topbar,.top,.header) .brand{background:transparent!important;box-shadow:none!important}
+        html:not(.ls-compact-header) :where(.topbar,.top,.header) .logo img,
+        html:not(.ls-compact-header) :where(.topbar,.top,.header) .brand img{
+          display:block!important;background:transparent!important;background-color:transparent!important;
+          object-fit:contain!important;mix-blend-mode:multiply!important;filter:none!important;
+        }
+        html[data-ls-theme="dark"]:not(.ls-compact-header) :where(.topbar,.top,.header) .logo,
+        html[data-ls-theme="dark"]:not(.ls-compact-header) :where(.topbar,.top,.header) .brand{background:transparent!important}
+        html[data-ls-theme="dark"]:not(.ls-compact-header) :where(.topbar,.top,.header) .logo img,
+        html[data-ls-theme="dark"]:not(.ls-compact-header) :where(.topbar,.top,.header) .brand img{
+          background:transparent!important;background-color:transparent!important;mix-blend-mode:screen!important;filter:invert(1)!important;
+        }
+        @media(max-width:360px){
+          html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header))>.ls-header-promo{width:calc(50% - 32px)!important;padding:4px 6px!important}
+          html.ls-compact-header .ls-header-promo-mark{flex-basis:24px!important;width:24px!important;height:24px!important;margin-right:5px!important}
+          html.ls-compact-header .ls-header-promo-title{font-size:9px!important}
         }
       `;
+
       document.head.appendChild(compactStyle);
     }
     const header=document.querySelector('.topbar,.top,.header');
@@ -373,12 +409,11 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
       creatorSection.hidden=!!error||profile?.role!=='criador';
     }catch{creatorSection.hidden=true}
   })();
-  if(header&&!header.querySelector('.ls-header-promo')){
+  if(currentPage!=='index.html'&&header&&!header.querySelector('.ls-header-promo')){
     const promo=document.createElement('a');promo.className='ls-header-promo';promo.href='explore.html';promo.setAttribute('aria-label','Conheça o LinkStory e descubra novas histórias');
-    promo.innerHTML='<span class="ls-header-promo-kicker">LINKSTORY</span><span class="ls-header-promo-title">Sua próxima história começa aqui</span><span class="ls-header-promo-cta">Explore agora <span aria-hidden="true">→</span></span>';
-    promo.style.cssText='display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0;max-width:calc(100% - 64px);margin-right:auto;padding:8px 12px;border:1px solid rgba(130,175,220,.22);border-radius:13px;background:linear-gradient(110deg,rgba(34,58,82,.72),rgba(24,39,57,.28));color:inherit;text-decoration:none;line-height:1.15;';
-    const style=document.createElement('style');style.textContent='.ls-header-promo-kicker{font:800 9px/1.1 Inter,-apple-system,sans-serif;letter-spacing:.16em;color:#82bfff}.ls-header-promo-title{font:700 12px/1.2 Inter,-apple-system,sans-serif;color:#e4edf8}.ls-header-promo-cta{font:700 10px/1.2 Inter,-apple-system,sans-serif;color:#91c9ff}.ls-header-promo:active{opacity:.8}';document.head.appendChild(style);
-    header.insertBefore(promo,opener||header.firstChild);
+    promo.innerHTML='<span class="ls-header-promo-mark" aria-hidden="true">L</span><span class="ls-header-promo-copy"><span class="ls-header-promo-kicker">LINKSTORY</span><span class="ls-header-promo-title">Histórias que conectam</span></span>';
+    promo.style.cssText='display:flex;align-items:center;min-width:0;text-decoration:none;line-height:1.15;';
+    header.insertBefore(promo,header.firstChild);
   }
   if(!opener){opener=document.createElement('button');opener.id='lsGlobalMenuButton';opener.className='ls-global-menu-btn';opener.setAttribute('aria-label','Abrir menu');opener.innerHTML='☰';if(header){header.appendChild(opener)}else{opener.classList.add('ls-global-menu-fallback');document.body.appendChild(opener)}}
   if(opener&&!opener.dataset.lsBound){opener.dataset.lsBound='1';opener.addEventListener('click',()=>{if(typeof menu.showModal==='function'){if(!menu.open)menu.showModal()}else menu.setAttribute('open','')})}
