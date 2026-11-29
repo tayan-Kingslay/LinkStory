@@ -13,13 +13,16 @@
   `;
   document.head.appendChild(style);
   const selectors=".logo,.brand,.menu-logo,.menu-brand,.footer-logo";
-  document.querySelectorAll(selectors).forEach(el=>{
-    el.querySelectorAll(".brand-mark,span,b,img").forEach(n=>n.remove());
-    const img=document.createElement("img");
-    img.className="linkstory-exact-logo";
-    img.src=src;
-    img.alt="LinkStory";
-    img.setAttribute("aria-hidden","true");
-    el.appendChild(img);
-  });
+  const currentPage=location.pathname.split("/").filter(Boolean).pop()||"index.html";
+  if(currentPage==="index.html"){
+    document.querySelectorAll(selectors).forEach(el=>{
+      el.querySelectorAll(".brand-mark,span,b,img").forEach(n=>n.remove());
+      const img=document.createElement("img");
+      img.className="linkstory-exact-logo";
+      img.src=src;
+      img.alt="LinkStory";
+      img.setAttribute("aria-hidden","true");
+      el.appendChild(img);
+    });
+  }
 })();
