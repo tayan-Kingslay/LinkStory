@@ -786,12 +786,27 @@ html[data-ls-theme="dark"] .modal-head{background:linear-gradient(145deg,#1d2a3b
 
 </head>
 <body>
-<header class="header topbar fy-header"><a class="brand" href="index.html" aria-label="LinkStory"><img src="assets/linkstory-logo.svg" alt="LinkStory"></a></header>
+<header class="header topbar fy-header">
+ <a class="brand" href="index.html" aria-label="LinkStory — início"><img src="assets/linkstory-logo.svg" alt="LinkStory"></a>
+ <span class="fy-header-divider" aria-hidden="true"></span>
+ <div class="fy-header-title"><span>COMUNIDADE</span><strong>Pra você</strong></div>
+ <a class="fy-home-link" href="index.html" aria-label="Ir para a página inicial" title="Página inicial">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/></svg>
+ </a>
+</header>
 <main>
-<nav class="tabs" aria-label="Feed"><button class="tab active" data-feed="for-you">Para você</button><button class="tab" data-feed="following">Seguindo</button><button class="tab" data-feed="ideas">Ideias</button></nav>
+<nav class="tabs" aria-label="Feed">
+ <button class="tab active" data-feed="for-you"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.9L12 3Z"/></svg><span>Para você</span></button>
+ <button class="tab" data-feed="following"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM20 8v6M23 11h-6"/></svg><span>Seguindo</span></button>
+ <button class="tab" data-feed="ideas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 22h4M8.2 14.5A7 7 0 1 1 15.8 14.5c-.9.7-1.4 1.5-1.6 2.5H9.8c-.2-1-.7-1.8-1.6-2.5Z"/></svg><span>Ideias</span></button>
+</nav>
 <section class="composer" id="composer">
  <div class="composer-row"><div class="avatar" id="myAvatar">LS</div><button class="compose-open" id="openComposer">Compartilhe algo com a comunidade…</button></div>
- <div class="compose-actions"><button class="chip" id="quickPost">＋ Publicação</button><button class="chip" id="quickIdea">✦ Ideia</button><button class="chip" id="quickVideo">▶ Vídeo</button></div>
+ <div class="compose-actions">
+ <button class="chip" id="quickPost"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Publicação</span></button>
+ <button class="chip" id="quickIdea"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg><span>Ideia</span></button>
+ <button class="chip" id="quickVideo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg><span>Vídeo</span></button>
+</div>
 </section>
 <div id="feedStatus" class="loading">Carregando a página Pra você…</div><section id="feedList" aria-live="polite"></section><button class="load-more" id="loadMore" hidden>Carregar mais</button>
 </main>
@@ -833,6 +848,95 @@ html[data-ls-theme="dark"] .modal-head{background:linear-gradient(145deg,#1d2a3b
 <script src="guard.js"></script>
 <script src="fy.js?v=20261110-fy-tabs"></script>
 <script src="global-nav.js?v=images-1"></script>
+
+<style id="fy-modernization-2026">
+/* Modernização visual exclusiva da página Pra você. Mantém IDs, dados e eventos existentes. */
+.fy-header{
+ position:sticky!important;top:0!important;z-index:60!important;
+ width:min(100%,820px)!important;min-height:76px!important;height:auto!important;
+ margin:0 auto!important;padding:10px 18px!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;gap:14px!important;
+ border:0!important;border-bottom:1px solid rgba(211,224,241,.82)!important;border-radius:0 0 22px 22px!important;
+ background:rgba(255,255,255,.82)!important;
+ -webkit-backdrop-filter:blur(26px) saturate(180%)!important;backdrop-filter:blur(26px) saturate(180%)!important;
+ box-shadow:0 10px 30px rgba(24,53,87,.075),inset 0 1px 0 rgba(255,255,255,.95)!important;
+}
+.fy-header .brand{display:flex!important;align-items:center!important;justify-content:flex-start!important;width:auto!important;height:48px!important;flex:0 0 auto!important;font-size:0!important;line-height:0!important}
+.fy-header .brand img{display:block!important;width:142px!important;height:46px!important;max-height:46px!important;object-fit:contain!important}
+.fy-header-divider{width:1px;height:34px;flex:0 0 1px;background:linear-gradient(180deg,transparent,#d5e1ef,transparent)}
+.fy-header-title{display:grid;gap:3px;min-width:0}
+.fy-header-title span{font-size:9px;font-weight:900;letter-spacing:1.8px;color:#7d91a9}
+.fy-header-title strong{font-size:17px;line-height:1.1;font-weight:850;letter-spacing:-.45px;color:#1a2d45}
+.fy-home-link{width:42px;height:42px;flex:0 0 42px;margin-left:auto;display:grid;place-items:center;border:1px solid #d9e6f4;border-radius:14px;background:linear-gradient(145deg,#fff,#f0f6fd);color:#1769d2;box-shadow:0 4px 12px rgba(24,67,116,.07);transition:transform .18s ease,box-shadow .18s ease}
+.fy-home-link svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fy-home-link:active{transform:scale(.95)}
+main{padding-top:16px!important}
+.tabs{width:calc(100% - 28px)!important;max-width:760px!important;margin:0 auto 15px!important;padding:7px!important;gap:7px!important;
+ border:1px solid #e0e9f3!important;border-radius:18px!important;background:rgba(255,255,255,.82)!important;
+ box-shadow:0 8px 22px rgba(24,53,87,.055)!important;backdrop-filter:blur(18px) saturate(160%)!important}
+.tab{min-height:46px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;
+ border:1px solid transparent!important;border-radius:13px!important;background:transparent!important;color:#718198!important;
+ font-size:12px!important;font-weight:850!important;transition:background .18s ease,color .18s ease,box-shadow .18s ease!important}
+.tab svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:0 0 17px}
+.tab.active{background:linear-gradient(135deg,#1769d2,#3188ed)!important;border-color:#1769d2!important;color:#fff!important;box-shadow:0 6px 15px rgba(23,105,210,.2)!important}
+.composer{margin:0 14px 18px!important;padding:17px!important;border:1px solid #e0e9f3!important;border-radius:22px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(247,250,255,.94))!important;
+ box-shadow:0 10px 28px rgba(24,53,87,.065),inset 0 1px 0 #fff!important}
+.compose-open{min-height:46px!important;border-radius:15px!important;background:#f4f8fd!important;border-color:#e0e9f3!important;color:#72839a!important;font-weight:600!important}
+.compose-actions{gap:9px!important;margin-top:13px!important}
+.chip{min-height:38px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+ padding:0 13px!important;border-radius:12px!important;background:#f5f9ff!important;border:1px solid #dfebf8!important;
+ color:#42617f!important;font-size:11px!important;font-weight:850!important;transition:transform .18s ease,background .18s ease!important}
+.chip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.chip:active{transform:scale(.96)}
+.post{margin:0 12px 17px!important;padding:17px!important;border:1px solid #e1e9f2!important;border-radius:22px!important;
+ background:linear-gradient(150deg,#fff,#fcfdff)!important;box-shadow:0 10px 28px rgba(24,53,87,.065)!important}
+.post-head .avatar{width:46px!important;height:46px!important;flex-basis:46px!important}
+.author strong{font-size:13px!important;letter-spacing:-.15px}
+.author small{font-size:10px!important}
+.kind{padding:5px 9px!important;border-radius:8px!important;background:#eef6ff!important;border-color:#d7e8fa!important;color:#1769d2!important}
+.body{font-size:14px!important;line-height:1.65!important;color:#26384b!important}
+.media{border:1px solid #e1e9f2!important;border-radius:17px!important;background:#f3f6fa!important}
+.post-stats{font-size:10px!important;color:#8291a3!important}
+.actions{border-color:#e8eef5!important}
+.actions .action{border-radius:14px!important}
+.empty,.loading{margin:12px 14px!important;border:1px dashed #d7e3f0!important;border-radius:18px!important;background:rgba(255,255,255,.8)!important;color:#718198!important}
+.load-more{border-radius:13px!important;background:#fff!important;color:#1769d2!important;border:1px solid #d8e7f7!important;box-shadow:0 5px 15px rgba(24,53,87,.06)!important}
+html[data-ls-theme="dark"] .fy-header{background:rgba(16,25,38,.84)!important;border-color:#304157!important;box-shadow:0 10px 30px #0004,inset 0 1px 0 #ffffff12!important}
+html[data-ls-theme="dark"] .fy-header-divider{background:linear-gradient(180deg,transparent,#40536b,transparent)}
+html[data-ls-theme="dark"] .fy-header-title span{color:#91a4bb}
+html[data-ls-theme="dark"] .fy-header-title strong{color:#edf4fc}
+html[data-ls-theme="dark"] .fy-home-link{background:linear-gradient(145deg,#25384e,#1a293b)!important;border-color:#3b526d!important;color:#9ccaff!important}
+html[data-ls-theme="dark"] .tabs{background:rgba(20,31,47,.88)!important;border-color:#34465d!important}
+html[data-ls-theme="dark"] .tab{color:#a8b8cc!important}
+html[data-ls-theme="dark"] .tab.active{background:linear-gradient(135deg,#236fc2,#388ce0)!important;color:#fff!important;border-color:#388ce0!important}
+html[data-ls-theme="dark"] .composer{background:linear-gradient(145deg,#1b293b,#152235)!important;border-color:#34465d!important}
+html[data-ls-theme="dark"] .compose-open{background:#111d2b!important;border-color:#34465d!important;color:#a8b8cc!important}
+html[data-ls-theme="dark"] .chip{background:#22344a!important;border-color:#3a526d!important;color:#c1d8f4!important}
+html[data-ls-theme="dark"] .post{background:linear-gradient(150deg,#1b293b,#152235)!important;border-color:#34465d!important}
+html[data-ls-theme="dark"] .body{color:#d7e2ef!important}
+html[data-ls-theme="dark"] .kind{background:#203750!important;border-color:#3b5876!important;color:#9ccaff!important}
+html[data-ls-theme="dark"] .media{background:#0d1724!important;border-color:#34465d!important}
+html[data-ls-theme="dark"] .empty,html[data-ls-theme="dark"] .loading{background:#172538!important;border-color:#3a5069!important;color:#a8b8cc!important}
+html[data-ls-theme="dark"] .load-more{background:#1b2b40!important;border-color:#3a526d!important;color:#a9cefa!important}
+@media(max-width:560px){
+ .fy-header{min-height:68px!important;padding:8px 13px!important;gap:10px!important;border-radius:0 0 17px 17px!important}
+ .fy-header .brand{height:42px!important}.fy-header .brand img{width:119px!important;height:40px!important}
+ .fy-header-divider{height:29px}.fy-header-title span{font-size:8px;letter-spacing:1.35px}.fy-header-title strong{font-size:15px}
+ .fy-home-link{width:38px;height:38px;flex-basis:38px;border-radius:12px}
+ main{padding-top:12px!important}
+ .tabs{width:calc(100% - 20px)!important;padding:5px!important;gap:4px!important;border-radius:15px!important}
+ .tab{min-height:43px!important;gap:5px!important;font-size:10px!important}
+ .tab svg{width:15px;height:15px;flex-basis:15px}
+ .composer{margin:0 10px 14px!important;padding:13px!important;border-radius:18px!important}
+ .compose-actions{margin-left:0!important;justify-content:space-between!important;gap:6px!important}
+ .chip{flex:1;min-width:0;padding:0 7px!important;font-size:10px!important;gap:5px!important}
+ .chip svg{width:15px;height:15px}
+ .post{margin:0 9px 14px!important;padding:14px!important;border-radius:19px!important}
+}
+@media(prefers-reduced-motion:reduce){.fy-home-link,.tab,.chip{transition:none!important}}
+</style>
+
 </body></html>
 
 <style id="like-heart-only-style">
