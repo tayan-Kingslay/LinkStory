@@ -1,178 +1,68 @@
-/* LinkStory — acabamento complementar das áreas ainda sem modernização específica.
-   Somente apresentação: sem alterar dados, navegação, autenticação ou eventos. */
-:root{
- --ls-finish-line:rgba(128,153,183,.22);
- --ls-finish-shadow:0 10px 28px rgba(22,48,79,.075);
- --ls-finish-glass:rgba(255,255,255,.76);
-}
-html:not([data-ls-theme="dark"]) body:has(.chat-page),
-html:not([data-ls-theme="dark"]) body:has(.mail-layout),
-html:not([data-ls-theme="dark"]) body:has(.settings-menu),
-html:not([data-ls-theme="dark"]) body:has(.publish-choices),
-html:not([data-ls-theme="dark"]) body:has(.format-options),
-html:not([data-ls-theme="dark"]) body:has(.board),
-html:not([data-ls-theme="dark"]) body:has(.case-head),
-html:not([data-ls-theme="dark"]) body:has(.toolbar),
-html:not([data-ls-theme="dark"]) body:has(.pages){
- background-color:#f3f6fa!important;
- background-image:radial-gradient(ellipse at 8% 0%,rgba(102,164,231,.10),transparent 34%),radial-gradient(ellipse at 96% 12%,rgba(160,190,226,.12),transparent 30%)!important;
-}
-.chat-page,.mail-layout,.settings-menu,.publish-choices,.format-options,.board,.case-head,.toolbar,.pages{
- min-width:0;
-}
-.chat-header,.card-head,.section-head,.compose-head,.modal-head{
- border-color:var(--ls-finish-line)!important;
-}
-.chat-header,.mail-layout,.settings-menu,.board,.case-head,.detail,.compose-card,.panel,.card,.note,.empty,.intro,.toolbar,.lookup,.status,.folders,.mail-list,.compose-box,.details,.case-head,.theme-option,.mini-block,.publish-choice,.format-option,.experience-choice,.step,.upload,.connect-choice,.collab-box,.page-card,.reader-panel,.comment,.comment-box{
- border-radius:18px!important;
-}
-.chat-header,.compose-wrap,.compose,.send,.back,.filter,.refresh,.close,.readall,.add,.edit,.primary,.btn,.action,.controls button,.toolbar button,.actions button,.actions a{
- transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease!important;
-}
-.chat-header,.chat-body,.compose-wrap{min-width:0}
-.chat-header{
- background:var(--ls-finish-glass)!important;border:1px solid var(--ls-finish-line)!important;
- box-shadow:var(--ls-finish-shadow)!important;backdrop-filter:blur(18px) saturate(150%);
-}
-.chat-body{scrollbar-width:thin}
-.compose-wrap{
- padding:10px!important;border:1px solid var(--ls-finish-line)!important;border-radius:20px!important;
- background:rgba(255,255,255,.82)!important;box-shadow:0 8px 24px rgba(20,50,85,.07)!important;
-}
-.compose{
- min-height:46px!important;border:1px solid #dce6f1!important;border-radius:14px!important;
- background:#f8fbff!important;box-shadow:inset 0 1px 2px rgba(20,45,75,.035)!important;
-}
-.send,.primary,.btn.primary{
- border-radius:13px!important;box-shadow:0 6px 15px rgba(17,105,211,.16)!important;
-}
-.send:hover,.primary:hover,.btn:hover,.add:hover,.edit:hover,.refresh:hover{transform:translateY(-1px)}
-.list,.panel,.mail-list,.folders,.detail,.compose-card,.compose-box,.settings-menu,.board,.note,.details,.lookup,.status,.empty{
- border:1px solid var(--ls-finish-line)!important;box-shadow:var(--ls-finish-shadow)!important;
-}
-.list,.panel,.mail-list,.folders,.detail,.compose-card,.compose-box,.settings-menu,.board,.note,.details,.lookup,.status,.empty,.card{
- background:var(--ls-finish-glass)!important;backdrop-filter:blur(16px) saturate(145%);
-}
-.filter,.readall,.refresh,.close,.add,.edit,.action,.controls button,.toolbar button{
- border:1px solid var(--ls-finish-line)!important;border-radius:12px!important;
- background:rgba(255,255,255,.78)!important;box-shadow:0 4px 12px rgba(25,55,90,.045)!important;
-}
-.filter.active,.toolbar .active{background:linear-gradient(135deg,#eaf3ff,#dcecff)!important;color:#1769d2!important;border-color:#c5dcf7!important}
-.settings-menu .row,.settings-menu .edit,.settings-menu .theme-option,.mini-block{
- border:1px solid var(--ls-finish-line)!important;border-radius:15px!important;
- background:rgba(255,255,255,.72)!important;box-shadow:0 4px 14px rgba(25,55,90,.04)!important;
-}
-.settings-menu .row{min-height:58px!important;padding:12px 14px!important}
-.theme-option.active,.theme-option[aria-checked="true"]{border-color:#80b6f0!important;box-shadow:0 0 0 3px rgba(23,105,210,.09)!important}
-.appearance-options{gap:12px!important}
-.theme-preview{border-radius:13px!important;overflow:hidden}
-.publish-choices,.format-options,.grid,.layout{gap:12px!important}
-.publish-choice,.format-option,.experience-choice,.connect-choice{
- position:relative;border:1px solid var(--ls-finish-line)!important;
- background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(246,250,255,.88))!important;
- box-shadow:0 8px 22px rgba(22,48,79,.06)!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important;
-}
-.publish-choice:hover,.format-option:hover,.experience-choice:hover,.connect-choice:hover{
- transform:translateY(-2px);border-color:#b5d1ef!important;box-shadow:0 13px 28px rgba(22,65,112,.11)!important;
-}
-.choice-icon{width:48px!important;height:48px!important;display:grid!important;place-items:center!important;border-radius:15px!important;background:linear-gradient(145deg,#eaf4ff,#d8eaff)!important;color:#1769d2!important;box-shadow:inset 0 1px 0 #fff,0 5px 13px rgba(23,105,210,.09)!important}
-.step{border:1px solid var(--ls-finish-line)!important;background:rgba(255,255,255,.76)!important;box-shadow:0 5px 16px rgba(22,48,79,.045)!important}
-.step.on,.format-option.active,.experience-choice.active{border-color:#8bb9e9!important;box-shadow:0 0 0 3px rgba(23,105,210,.09),0 8px 20px rgba(22,65,112,.07)!important}
-.field input,.field textarea,.field select,.search input,.compose input,.compose textarea,.edit-field input,.edit-field textarea{
- border:1px solid #dce6f1!important;border-radius:13px!important;background:rgba(255,255,255,.9)!important;
- box-shadow:inset 0 1px 2px rgba(20,45,75,.035)!important;min-height:44px;
-}
-.field input:focus,.field textarea:focus,.field select:focus,.search input:focus,.compose input:focus,.compose textarea:focus{
- outline:0!important;border-color:#80b6f0!important;box-shadow:0 0 0 3px rgba(23,105,210,.11)!important;
-}
-.upload{border:1px dashed #a9c4e2!important;background:rgba(241,247,255,.8)!important}
-.mail-layout{gap:14px!important}
-.folders .folder{border-radius:12px!important;padding:10px 12px!important;transition:background .18s ease,color .18s ease}
-.folders .folder.active{background:#eaf3ff!important;color:#1769d2!important;font-weight:850}
-.mail-list .mail-item,.mail-list button,.mail-list a{border-radius:13px!important}
-.mail-list .active,.mail-list [aria-current="true"]{background:#edf5ff!important}
-.detail{padding:clamp(14px,3vw,22px)!important}
-.board{overflow:hidden}
-.board .row,.board .item{border-bottom:1px solid var(--ls-finish-line)!important}
-.note{line-height:1.65!important}
-.case-head{padding:15px!important}
-.details{padding:15px!important}
-.lookup input{min-height:46px!important}
-.pages{gap:12px!important}
-.pages img,.pages .page,.reader-panel{border-radius:15px!important}
-.controls{gap:8px!important}
-.controls button{min-width:42px!important;min-height:42px!important}
-.comment,.comment-box{border:1px solid var(--ls-finish-line)!important;background:rgba(255,255,255,.8)!important}
-.toolbar{gap:8px!important;padding:10px!important}
-.intro{line-height:1.65!important}
-.ey,.eyebrow{letter-spacing:1.8px!important}
-.status,.badge,.pill{border-radius:999px!important}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
- outline:3px solid rgba(23,105,210,.22)!important;outline-offset:2px!important;
-}
-/* Ícones existentes recebem caixa, alinhamento e contraste consistentes. */
-.choice-icon svg,.choice-icon img,.icon svg,.toolbar svg,.filter svg,.folder svg,.back svg,.close svg,.refresh svg,.add svg,.edit svg{
- display:block!important;width:20px!important;height:20px!important;flex:none!important;
-}
-.choice-icon svg{width:25px!important;height:25px!important}
-.toolbar button,.filter,.folder,.refresh,.close,.add,.edit,.back{display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.toolbar button svg,.filter svg,.folder svg,.refresh svg,.close svg,.add svg,.edit svg,.back svg{opacity:.9}
-html[data-ls-theme="dark"] body:has(.chat-page),
-html[data-ls-theme="dark"] body:has(.mail-layout),
-html[data-ls-theme="dark"] body:has(.settings-menu),
-html[data-ls-theme="dark"] body:has(.publish-choices),
-html[data-ls-theme="dark"] body:has(.format-options),
-html[data-ls-theme="dark"] body:has(.board),
-html[data-ls-theme="dark"] body:has(.case-head),
-html[data-ls-theme="dark"] body:has(.toolbar),
-html[data-ls-theme="dark"] body:has(.pages){
- background-color:#101720!important;
- background-image:radial-gradient(ellipse at 8% 0%,rgba(75,133,202,.13),transparent 34%),radial-gradient(ellipse at 96% 12%,rgba(77,102,148,.12),transparent 30%)!important;
-}
-html[data-ls-theme="dark"] .chat-header,html[data-ls-theme="dark"] .compose-wrap,
-html[data-ls-theme="dark"] .list,html[data-ls-theme="dark"] .panel,html[data-ls-theme="dark"] .mail-list,
-html[data-ls-theme="dark"] .folders,html[data-ls-theme="dark"] .detail,html[data-ls-theme="dark"] .compose-card,
-html[data-ls-theme="dark"] .compose-box,html[data-ls-theme="dark"] .settings-menu,html[data-ls-theme="dark"] .board,
-html[data-ls-theme="dark"] .note,html[data-ls-theme="dark"] .details,html[data-ls-theme="dark"] .lookup,
-html[data-ls-theme="dark"] .status,html[data-ls-theme="dark"] .empty,html[data-ls-theme="dark"] .card,
-html[data-ls-theme="dark"] .comment,html[data-ls-theme="dark"] .comment-box{
- background:rgba(25,38,55,.9)!important;border-color:#354960!important;color:#eaf2fb!important;
- box-shadow:0 10px 28px rgba(0,0,0,.18)!important;
-}
-html[data-ls-theme="dark"] .settings-menu .row,html[data-ls-theme="dark"] .settings-menu .edit,
-html[data-ls-theme="dark"] .settings-menu .theme-option,html[data-ls-theme="dark"] .mini-block,
-html[data-ls-theme="dark"] .step,html[data-ls-theme="dark"] .publish-choice,
-html[data-ls-theme="dark"] .format-option,html[data-ls-theme="dark"] .experience-choice,
-html[data-ls-theme="dark"] .connect-choice{
- background:rgba(29,45,65,.92)!important;border-color:#3a5069!important;color:#eaf2fb!important;
-}
-html[data-ls-theme="dark"] .choice-icon{background:linear-gradient(145deg,#294767,#203650)!important;color:#a9d2ff!important;box-shadow:inset 0 1px 0 #45617d!important}
-html[data-ls-theme="dark"] .filter,html[data-ls-theme="dark"] .readall,html[data-ls-theme="dark"] .refresh,
-html[data-ls-theme="dark"] .close,html[data-ls-theme="dark"] .add,html[data-ls-theme="dark"] .edit,
-html[data-ls-theme="dark"] .action,html[data-ls-theme="dark"] .controls button,html[data-ls-theme="dark"] .toolbar button{
- background:#24364b!important;border-color:#405771!important;color:#d9eaff!important;
-}
-html[data-ls-theme="dark"] .filter.active,html[data-ls-theme="dark"] .toolbar .active,
-html[data-ls-theme="dark"] .folders .folder.active,html[data-ls-theme="dark"] .mail-list .active{
- background:#294c70!important;color:#c7e1ff!important;border-color:#527ca7!important;
-}
-html[data-ls-theme="dark"] .field input,html[data-ls-theme="dark"] .field textarea,html[data-ls-theme="dark"] .field select,
-html[data-ls-theme="dark"] .search input,html[data-ls-theme="dark"] .compose input,html[data-ls-theme="dark"] .compose textarea,
-html[data-ls-theme="dark"] .edit-field input,html[data-ls-theme="dark"] .edit-field textarea,
-html[data-ls-theme="dark"] .lookup input{
- background:#142235!important;border-color:#3c536c!important;color:#eaf2fb!important;
-}
-html[data-ls-theme="dark"] .upload{background:rgba(27,48,72,.7)!important;border-color:#527ba4!important}
-html[data-ls-theme="dark"] .mail-list .active,html[data-ls-theme="dark"] .mail-list [aria-current="true"]{background:#243b56!important}
-@media(max-width:700px){
- .mail-layout{grid-template-columns:minmax(0,1fr)!important}
- .folders{display:flex;flex-wrap:wrap;gap:6px!important}
- .folders .folder{flex:1 1 auto;min-width:0}
- .toolbar{flex-wrap:wrap}
- .publish-choices,.format-options{grid-template-columns:minmax(0,1fr)!important}
- .controls{flex-wrap:wrap}
- .board{overflow-x:auto}
- .chat-header{padding:10px!important}
- .compose-wrap{padding:8px!important}
-}
-@media(prefers-reduced-motion:reduce){.chat-header,.send,.primary,.btn,.filter,.refresh,.close,.add,.edit,.publish-choice,.format-option,.experience-choice,.connect-choice{transition:none!important}}
+/* LinkStory — acabamento complementar, restrito às áreas ainda sem modernização específica. */
+:root{--ls-finish-line:rgba(128,153,183,.22);--ls-finish-shadow:0 10px 28px rgba(22,48,79,.075);--ls-finish-glass:rgba(255,255,255,.76)}
+/* Conversa */
+body:has(.chat-page) .chat-header,body:has(.chat-page) .compose-wrap{background:var(--ls-finish-glass)!important;border:1px solid var(--ls-finish-line)!important;border-radius:18px!important;box-shadow:var(--ls-finish-shadow)!important;backdrop-filter:blur(18px) saturate(150%)}
+body:has(.chat-page) .compose-wrap{padding:10px!important;border-radius:20px!important}
+body:has(.chat-page) .compose{min-height:46px!important;border:1px solid #dce6f1!important;border-radius:14px!important;background:#f8fbff!important}
+body:has(.chat-page) .send{border-radius:13px!important;box-shadow:0 6px 15px rgba(17,105,211,.16)!important}
+/* Amigos e notificações */
+body:has(.card-head) .list,body:has(.filters) .panel{border:1px solid var(--ls-finish-line)!important;border-radius:18px!important;background:var(--ls-finish-glass)!important;box-shadow:var(--ls-finish-shadow)!important;backdrop-filter:blur(16px) saturate(145%)}
+body:has(.card-head) .card,body:has(.filters) .filter{border:1px solid var(--ls-finish-line)!important;border-radius:14px!important;box-shadow:0 5px 16px rgba(22,48,79,.05)!important}
+body:has(.filters) .filter.active{background:linear-gradient(135deg,#eaf3ff,#dcecff)!important;color:#1769d2!important;border-color:#c5dcf7!important}
+/* Configurações */
+body:has(.settings-menu) .settings-menu .row,body:has(.settings-menu) .settings-menu .edit,body:has(.settings-menu) .settings-menu .theme-option,body:has(.settings-menu) .mini-block{border:1px solid var(--ls-finish-line)!important;border-radius:15px!important;background:rgba(255,255,255,.76)!important;box-shadow:0 5px 16px rgba(25,55,90,.045)!important}
+body:has(.settings-menu) .settings-menu .row{min-height:58px!important;padding:12px 14px!important}
+body:has(.settings-menu) .theme-option.active,body:has(.settings-menu) .theme-option[aria-checked="true"]{border-color:#80b6f0!important;box-shadow:0 0 0 3px rgba(23,105,210,.09)!important}
+body:has(.settings-menu) .appearance-options{gap:12px!important}
+body:has(.settings-menu) .theme-preview{border-radius:13px!important;overflow:hidden}
+/* Estúdio */
+body:has(.publish-choices) .publish-choice{border:1px solid var(--ls-finish-line)!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(246,250,255,.9))!important;box-shadow:0 8px 22px rgba(22,48,79,.06)!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important}
+body:has(.publish-choices) .publish-choice:hover{transform:translateY(-2px);border-color:#b5d1ef!important;box-shadow:0 13px 28px rgba(22,65,112,.11)!important}
+body:has(.publish-choices) .choice-icon{width:48px!important;height:48px!important;display:grid!important;place-items:center!important;border-radius:15px!important;background:linear-gradient(145deg,#eaf4ff,#d8eaff)!important;color:#1769d2!important;box-shadow:inset 0 1px 0 #fff,0 5px 13px rgba(23,105,210,.09)!important}
+body:has(.publish-choices) .choice-icon svg,body:has(.publish-choices) .choice-icon img{width:25px!important;height:25px!important}
+/* Publicação */
+body:has(.format-options) .format-option,body:has(.format-options) .experience-choice,body:has(.format-options) .connect-choice{border:1px solid var(--ls-finish-line)!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(246,250,255,.9))!important;box-shadow:0 8px 22px rgba(22,48,79,.06)!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important}
+body:has(.format-options) .format-option:hover,body:has(.format-options) .experience-choice:hover,body:has(.format-options) .connect-choice:hover{transform:translateY(-2px);border-color:#b5d1ef!important;box-shadow:0 13px 28px rgba(22,65,112,.11)!important}
+body:has(.format-options) .format-option.active,body:has(.format-options) .experience-choice.active{border-color:#8bb9e9!important;box-shadow:0 0 0 3px rgba(23,105,210,.09)!important}
+body:has(.format-options) .step{border:1px solid var(--ls-finish-line)!important;border-radius:14px!important;background:rgba(255,255,255,.78)!important;box-shadow:0 5px 16px rgba(22,48,79,.045)!important}
+body:has(.format-options) .step.on{border-color:#8bb9e9!important;box-shadow:0 0 0 3px rgba(23,105,210,.09)!important}
+body:has(.format-options) .field input,body:has(.format-options) .field textarea,body:has(.format-options) .field select{border:1px solid #dce6f1!important;border-radius:13px!important;background:rgba(255,255,255,.92)!important;min-height:44px}
+body:has(.format-options) .field input:focus,body:has(.format-options) .field textarea:focus,body:has(.format-options) .field select:focus{outline:0!important;border-color:#80b6f0!important;box-shadow:0 0 0 3px rgba(23,105,210,.11)!important}
+body:has(.format-options) .upload{border:1px dashed #a9c4e2!important;border-radius:18px!important;background:rgba(241,247,255,.8)!important}
+/* Ranking, moderação e verificações */
+body:has(.board) .board{border:1px solid var(--ls-finish-line)!important;border-radius:18px!important;background:var(--ls-finish-glass)!important;box-shadow:var(--ls-finish-shadow)!important;overflow:hidden}
+body:has(.board) .note{border:1px solid var(--ls-finish-line)!important;border-radius:16px!important;line-height:1.65!important}
+body:has(.case-head) .case-head,body:has(.case-head) .details{border:1px solid var(--ls-finish-line)!important;border-radius:17px!important;background:var(--ls-finish-glass)!important;box-shadow:var(--ls-finish-shadow)!important}
+body:has(.lookup) .lookup,body:has(.lookup) .status,body:has(.lookup) .toolbar{border:1px solid var(--ls-finish-line)!important;border-radius:16px!important;background:var(--ls-finish-glass)!important;box-shadow:0 7px 20px rgba(22,48,79,.055)!important}
+body:has(.lookup) .lookup input{min-height:46px!important;border-radius:12px!important}
+/* KX Mail */
+body:has(.mail-layout) .mail-layout{gap:14px!important}
+body:has(.mail-layout) .folders,body:has(.mail-layout) .mail-list,body:has(.mail-layout) .detail,body:has(.mail-layout) .compose-card,body:has(.mail-layout) .compose-box{border:1px solid var(--ls-finish-line)!important;border-radius:18px!important;background:var(--ls-finish-glass)!important;box-shadow:var(--ls-finish-shadow)!important;backdrop-filter:blur(16px) saturate(145%)}
+body:has(.mail-layout) .folders .folder{border-radius:12px!important;padding:10px 12px!important;transition:background .18s ease,color .18s ease}
+body:has(.mail-layout) .folders .folder.active{background:#eaf3ff!important;color:#1769d2!important;font-weight:850}
+body:has(.mail-layout) .mail-list .active,body:has(.mail-layout) .mail-list [aria-current="true"]{background:#edf5ff!important;border-radius:13px!important}
+body:has(.mail-layout) .detail{padding:clamp(14px,3vw,22px)!important}
+body:has(.mail-layout) .field input,body:has(.mail-layout) .field textarea{border:1px solid #dce6f1!important;border-radius:13px!important;background:rgba(255,255,255,.92)!important;min-height:44px}
+/* Leitor */
+body:has(.pages) .pages{gap:12px!important}
+body:has(.pages) .pages img,body:has(.pages) .pages .page{border-radius:15px!important}
+body:has(.pages) .controls{gap:8px!important}
+body:has(.pages) .controls button{min-width:42px!important;min-height:42px!important;border:1px solid var(--ls-finish-line)!important;border-radius:12px!important}
+/* Ícones e controles existentes, sem trocar handlers ou texto funcional. */
+body:has(.chat-page) .back svg,body:has(.mail-layout) .toolbar svg,body:has(.mail-layout) .folder svg,body:has(.mail-layout) .refresh svg,body:has(.mail-layout) .close svg,body:has(.settings-menu) .icon svg,body:has(.publish-choices) .choice-icon svg,body:has(.format-options) .icon svg,body:has(.lookup) .toolbar svg,body:has(.pages) .controls svg{display:block!important;width:20px!important;height:20px!important;flex:none!important}
+body:has(.mail-layout) .toolbar button,body:has(.mail-layout) .refresh,body:has(.mail-layout) .close,body:has(.lookup) .toolbar button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px!important;border:1px solid var(--ls-finish-line)!important;box-shadow:0 4px 12px rgba(25,55,90,.045)!important}
+body:has(.chat-page) .back,body:has(.mail-layout) .refresh,body:has(.mail-layout) .close,body:has(.settings-menu) .chevron,body:has(.pages) .controls button{display:inline-flex;align-items:center;justify-content:center}
+body:has(.chat-page) button:focus-visible,body:has(.mail-layout) button:focus-visible,body:has(.settings-menu) button:focus-visible,body:has(.publish-choices) button:focus-visible,body:has(.format-options) button:focus-visible,body:has(.pages) button:focus-visible{outline:3px solid rgba(23,105,210,.22)!important;outline-offset:2px!important}
+/* Tema escuro */
+html[data-ls-theme="dark"] body:has(.chat-page) .chat-header,html[data-ls-theme="dark"] body:has(.chat-page) .compose-wrap,
+html[data-ls-theme="dark"] body:has(.card-head) .list,html[data-ls-theme="dark"] body:has(.filters) .panel,
+html[data-ls-theme="dark"] body:has(.settings-menu) .settings-menu .row,html[data-ls-theme="dark"] body:has(.settings-menu) .settings-menu .edit,html[data-ls-theme="dark"] body:has(.settings-menu) .settings-menu .theme-option,html[data-ls-theme="dark"] body:has(.settings-menu) .mini-block,
+html[data-ls-theme="dark"] body:has(.publish-choices) .publish-choice,html[data-ls-theme="dark"] body:has(.format-options) .format-option,html[data-ls-theme="dark"] body:has(.format-options) .experience-choice,html[data-ls-theme="dark"] body:has(.format-options) .connect-choice,html[data-ls-theme="dark"] body:has(.format-options) .step,
+html[data-ls-theme="dark"] body:has(.board) .board,html[data-ls-theme="dark"] body:has(.board) .note,html[data-ls-theme="dark"] body:has(.case-head) .case-head,html[data-ls-theme="dark"] body:has(.case-head) .details,
+html[data-ls-theme="dark"] body:has(.lookup) .lookup,html[data-ls-theme="dark"] body:has(.lookup) .status,html[data-ls-theme="dark"] body:has(.lookup) .toolbar,
+html[data-ls-theme="dark"] body:has(.mail-layout) .folders,html[data-ls-theme="dark"] body:has(.mail-layout) .mail-list,html[data-ls-theme="dark"] body:has(.mail-layout) .detail,html[data-ls-theme="dark"] body:has(.mail-layout) .compose-card,html[data-ls-theme="dark"] body:has(.mail-layout) .compose-box{background:rgba(25,38,55,.94)!important;border-color:#354960!important;color:#eaf2fb!important;box-shadow:0 10px 28px rgba(0,0,0,.18)!important}
+html[data-ls-theme="dark"] body:has(.chat-page) .compose,html[data-ls-theme="dark"] body:has(.format-options) .field input,html[data-ls-theme="dark"] body:has(.format-options) .field textarea,html[data-ls-theme="dark"] body:has(.format-options) .field select,html[data-ls-theme="dark"] body:has(.mail-layout) .field input,html[data-ls-theme="dark"] body:has(.mail-layout) .field textarea{background:#142235!important;border-color:#3c536c!important;color:#eaf2fb!important}
+html[data-ls-theme="dark"] body:has(.publish-choices) .choice-icon{background:linear-gradient(145deg,#294767,#203650)!important;color:#a9d2ff!important}
+html[data-ls-theme="dark"] body:has(.filters) .filter.active,html[data-ls-theme="dark"] body:has(.mail-layout) .folders .folder.active,html[data-ls-theme="dark"] body:has(.mail-layout) .mail-list .active{background:#294c70!important;color:#c7e1ff!important;border-color:#527ca7!important}
+@media(max-width:700px){body:has(.mail-layout) .mail-layout{grid-template-columns:minmax(0,1fr)!important}body:has(.mail-layout) .folders{display:flex;flex-wrap:wrap;gap:6px!important}body:has(.mail-layout) .folders .folder{flex:1 1 auto;min-width:0}body:has(.mail-layout) .toolbar{flex-wrap:wrap}body:has(.format-options) .format-options,body:has(.publish-choices) .publish-choices{grid-template-columns:minmax(0,1fr)!important}body:has(.pages) .controls{flex-wrap:wrap}body:has(.board) .board{overflow-x:auto}body:has(.chat-page) .chat-header{padding:10px!important}body:has(.chat-page) .compose-wrap{padding:8px!important}}
+@media(prefers-reduced-motion:reduce){body:has(.chat-page) .send,body:has(.publish-choices) .publish-choice,body:has(.format-options) .format-option{transition:none!important}}
