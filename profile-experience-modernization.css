@@ -35,15 +35,8 @@ body:has(.hero-reordered) .profile-top-title{
  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 body:has(.hero-reordered) .profile-top-title .ls-vbadge{flex:0 0 auto}
-body:has(.hero-reordered) .hero .identity h1{display:none}
-body:has(.hero-reordered) .hero .identity .handle{font-size:13px;font-weight:700;color:#7b8ba0}
-body:has(.profile-reordered) .profile-page-title{
- display:flex;align-items:center;justify-content:center;gap:7px;
- font-size:17px;font-weight:900;letter-spacing:-.35px;
-}
-body:has(.profile-reordered) .profile-page-title .ls-vbadge{flex:0 0 auto}
-body:has(.profile-reordered) .profile-identity .ey,
-body:has(.profile-reordered) .profile-identity h1#name{display:none!important}
+body:has(.hero-reordered) .hero .identity h1{display:block!important;margin:0 0 5px!important;font-size:clamp(22px,4.8vw,32px)!important;line-height:1.12!important;overflow-wrap:anywhere!important}
+body:has(.hero-reordered) .hero .identity .handle{display:block!important;font-size:13px;font-weight:700;color:#7b8ba0}
 body:has(.profile-reordered) .profile-identity .muted{font-size:13px!important;font-weight:700!important}
 
 /* Avatar: maior, sem aro, sem borda */
