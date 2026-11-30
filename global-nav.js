@@ -2,6 +2,9 @@
   const mobileStylesheet=document.createElement('link');
   mobileStylesheet.rel='stylesheet';mobileStylesheet.href='mobile.css?v=4';
   if(!document.querySelector('link[href^="mobile.css"]'))document.head.appendChild(mobileStylesheet);
+  const completionStylesheet=document.createElement('link');
+  completionStylesheet.rel='stylesheet';completionStylesheet.href='site-completion-modernization.css?v=1';
+  if(!document.querySelector('link[href^="site-completion-modernization.css"]'))document.head.appendChild(completionStylesheet);
   const theme=localStorage.getItem('linkstory-theme')||'light';
   document.documentElement.dataset.lsTheme=theme;
   const css=`
