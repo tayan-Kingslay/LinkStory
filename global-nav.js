@@ -445,4 +445,45 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
   }
   const close=menu.querySelector('.ls-menu-close');if(close&&!close.dataset.lsBound){close.dataset.lsBound='1';close.addEventListener('click',()=>{if(typeof menu.close==='function')menu.close();else menu.removeAttribute('open')})}
   if(!menu.dataset.lsBound){menu.dataset.lsBound='1';menu.addEventListener('click',e=>{if(e.target===menu){if(typeof menu.close==='function')menu.close();else menu.removeAttribute('open')}})}
+
+  /* Transições suaves entre páginas — não intercepta formulários, âncoras ou links externos. */
+  (()=>{
+    const reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduceMotion)return;
+    const root=document.documentElement;
+    root.classList.add('ls-page-transition');
+    const style=document.createElement('style');
+    style.id='ls-page-transition-style';
+    style.textContent=`
+      html.ls-page-transition body{
+        animation:lsPageEnter .24s cubic-bezier(.2,.7,.25,1) both;
+        will-change:opacity,transform;
+      }
+      html.ls-page-transition body.ls-page-leaving{
+        animation:lsPageLeave .17s cubic-bezier(.4,0,1,1) both;
+        pointer-events:none!important;
+      }
+      @keyframes lsPageEnter{from{opacity:.0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+      @keyframes lsPageLeave{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-3px)}}
+      @media(prefers-reduced-motion:reduce){html.ls-page-transition body{animation:none!important}}
+    `;
+    (document.head||document.documentElement).appendChild(style);
+    let navigating=false;
+    document.addEventListener('click',event=>{
+      if(navigating||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+      const link=event.target&&event.target.closest?event.target.closest('a[href]'):null;
+      if(!link||link.hasAttribute('download')||link.target&&link.target!=='_self'||link.hasAttribute('data-no-transition'))return;
+      if(link.getAttribute('href')?.trim().startsWith('#'))return;
+      let destination;
+      try{destination=new URL(link.href,location.href)}catch{return}
+      if(destination.origin!==location.origin||destination.pathname===location.pathname&&destination.search===location.search)return;
+      if(destination.protocol!=='http:'&&destination.protocol!=='https:')return;
+      event.preventDefault();
+      navigating=true;
+      document.body.classList.add('ls-page-leaving');
+      window.setTimeout(()=>{location.href=destination.href},175);
+    },true);
+    window.addEventListener('pageshow',()=>{navigating=false;document.body&&document.body.classList.remove('ls-page-leaving')});
+  })();
+
 })();
