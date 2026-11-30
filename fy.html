@@ -786,14 +786,7 @@ html[data-ls-theme="dark"] .modal-head{background:linear-gradient(145deg,#1d2a3b
 
 </head>
 <body>
-<header class="header topbar fy-header">
- <a class="brand" href="index.html" aria-label="LinkStory — início"><img src="assets/linkstory-logo.svg" alt="LinkStory"></a>
- <span class="fy-header-divider" aria-hidden="true"></span>
- <div class="fy-header-title"><span>COMUNIDADE</span><strong>Pra você</strong></div>
- <a class="fy-home-link" href="index.html" aria-label="Ir para a página inicial" title="Página inicial">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10Z"/></svg>
- </a>
-</header>
+<header class="header topbar fy-header"><strong class="fy-header-title-only">Pra você</strong></header>
 <main>
 <nav class="tabs" aria-label="Feed">
  <button class="tab active" data-feed="for-you"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.9L12 3Z"/></svg><span>Para você</span></button>
@@ -935,6 +928,11 @@ html[data-ls-theme="dark"] .load-more{background:#1b2b40!important;border-color:
  .post{margin:0 9px 14px!important;padding:14px!important;border-radius:19px!important}
 }
 @media(prefers-reduced-motion:reduce){.fy-home-link,.tab,.chip{transition:none!important}}
+/* Cabeçalho simplificado: somente o título da página. */
+.fy-header{min-height:60px!important;height:60px!important;padding:0 18px!important;justify-content:center!important;gap:0!important;border-radius:0!important}
+.fy-header-title-only{display:block!important;margin:0!important;padding:0!important;color:#1a2d45!important;font-size:18px!important;line-height:1.2!important;font-weight:850!important;letter-spacing:-.35px!important;text-align:center!important}
+html[data-ls-theme="dark"] .fy-header-title-only{color:#edf4fc!important}
+@media(max-width:560px){.fy-header{min-height:56px!important;height:56px!important;padding:0 14px!important}.fy-header-title-only{font-size:16px!important}}
 </style>
 
 </body></html>
