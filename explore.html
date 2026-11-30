@@ -91,6 +91,71 @@ html[data-ls-theme="dark"] .empty-state span{color:#a8b9cd!important}
 html[data-ls-theme="dark"] .menu-dialog{background:linear-gradient(145deg,rgba(27,37,51,.98),rgba(19,28,40,.98))!important;color:#f0f5fb!important}
 html[data-ls-theme="dark"] .menu-head,html[data-ls-theme="dark"] .menu-list a{border-color:#354457!important}
 html[data-ls-theme="dark"] .menu-list a{color:#edf3fa!important}
+
+/* Redesign visual responsivo — Explorar. Não altera busca, consultas ou navegação. */
+html,body{min-height:100%;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+body{overflow-x:hidden!important}
+header.top{height:68px!important;min-height:68px!important;margin:10px auto 0!important;padding:0 14px!important;border-radius:20px!important;isolation:isolate!important}
+header.top .brand{display:none!important}
+header.top>.ls-header-promo{left:14px!important;width:calc(50% - 42px)!important;max-width:calc(50% - 42px)!important;height:44px!important;padding:5px 9px!important;border-radius:14px!important;z-index:2!important}
+header.top .ls-header-promo-mark{width:31px!important;height:31px!important;flex-basis:31px!important;border-radius:10px!important}
+header.top .ls-header-promo-copy{gap:3px!important}
+header.top .ls-header-promo-kicker{font-size:8px!important;letter-spacing:.17em!important}
+header.top .ls-header-promo-title{font-size:10px!important}
+header.top :is(#openMenu,#lsGlobalMenuButton,.menu){position:absolute!important;left:50%!important;right:auto!important;top:50%!important;transform:translate(-50%,-50%)!important;width:42px!important;height:42px!important;z-index:5!important}
+main{padding:26px 18px 100px!important}
+.search{margin:0 auto 30px!important}
+.search input{width:100%!important;max-width:720px!important;height:58px!important;border-radius:18px!important;padding:0 20px!important;font-size:16px!important;font-weight:500!important;letter-spacing:-.01em!important}
+.suggestions{padding:0 2px!important}
+.suggestions-head{display:flex!important;align-items:center!important;gap:10px!important;margin:0 0 16px!important;font-size:11px!important;letter-spacing:.18em!important;font-weight:850!important}
+.suggestions-head:before{content:"";width:4px;height:16px;border-radius:8px;background:#2388ee!important}
+.suggestion-row{display:flex!important;align-items:flex-start!important;gap:16px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:2px 2px 17px!important;border-bottom:1px solid rgba(126,151,181,.24)!important;scroll-snap-type:x mandatory!important;scrollbar-width:none!important}
+.suggestion-row::-webkit-scrollbar{display:none!important}
+.suggestion-item{flex:0 0 82px!important;min-width:0!important;display:flex!important;align-items:center!important;gap:8px!important;scroll-snap-align:start!important}
+.suggestion-item:not(a){display:none!important}
+.suggestion{width:70px!important;height:70px!important;flex:0 0 70px!important;border:2px solid rgba(150,190,231,.55)!important;padding:2px!important;background:linear-gradient(145deg,#dcecff,#9fc9f3)!important;box-shadow:0 5px 16px rgba(18,63,110,.13)!important}
+.suggestion img{border-radius:50%!important}
+.suggestion-item>span{max-width:82px!important;font-size:11px!important;font-weight:750!important;line-height:1.25!important;white-space:normal!important;text-align:center!important;overflow:visible!important;text-overflow:clip!important}
+.suggestion-item>span .verification-badge,.suggestion-item>span .verified-badge{vertical-align:middle!important;margin-left:3px!important}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;margin-top:26px!important;align-items:start!important}
+.card{border:1px solid rgba(139,166,198,.24)!important;border-radius:18px!important;overflow:hidden!important;background:linear-gradient(150deg,rgba(255,255,255,.96),rgba(240,246,253,.96))!important;box-shadow:0 8px 22px rgba(18,43,72,.09),inset 0 1px 0 rgba(255,255,255,.8)!important}
+.cover{height:auto!important;aspect-ratio:2/3!important;padding:9px!important;background:linear-gradient(145deg,#edf4fc,#dce8f5)!important}
+.cover img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:10px!important}
+.cover:after{background:linear-gradient(145deg,rgba(255,255,255,.12),transparent 45%,rgba(42,111,180,.05))!important}
+.cover-title{font-size:14px!important;line-height:1.4!important;padding:14px!important}
+.empty-state{margin-top:8px!important}
+@media(min-width:760px){
+ main{padding:34px 28px 110px!important}
+ .search input{height:62px!important;font-size:17px!important}
+ .suggestion-row{gap:20px!important}
+ .suggestion-item{flex-basis:96px!important}
+ .suggestion{width:78px!important;height:78px!important;flex-basis:78px!important}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:22px!important;margin-top:32px!important}
+ .cover{padding:12px!important}
+}
+@media(max-width:430px){
+ header.top{width:calc(100% - 22px)!important;height:62px!important;min-height:62px!important;margin-top:8px!important;border-radius:17px!important}
+ header.top>.ls-header-promo{left:10px!important;width:calc(50% - 35px)!important;max-width:calc(50% - 35px)!important;height:42px!important;padding:4px 7px!important}
+ header.top .ls-header-promo-mark{width:28px!important;height:28px!important;flex-basis:28px!important;margin-right:6px!important}
+ header.top .ls-header-promo-title{font-size:9px!important}
+ header.top :is(#openMenu,#lsGlobalMenuButton,.menu){width:40px!important;height:40px!important}
+ main{padding:22px 14px 82px!important}
+ .search{margin-bottom:26px!important}
+ .search input{height:54px!important;padding:0 16px!important;font-size:14px!important}
+ .suggestion-row{gap:13px!important}
+ .suggestion-item{flex-basis:72px!important}
+ .suggestion{width:62px!important;height:62px!important;flex-basis:62px!important}
+ .suggestion-item>span{font-size:10px!important}
+ .grid{gap:11px!important;margin-top:23px!important}
+ .card{border-radius:15px!important}
+ .cover{padding:7px!important}
+}
+html[data-ls-theme="dark"] .suggestion-item>span{color:#d7e5f5!important}
+html[data-ls-theme="dark"] .suggestion{border-color:rgba(139,184,232,.5)!important;background:linear-gradient(145deg,#2d4867,#1b2d43)!important}
+html[data-ls-theme="dark"] .card{background:linear-gradient(150deg,#24364b,#1a293b)!important;border-color:rgba(139,166,198,.22)!important;box-shadow:0 9px 24px rgba(0,0,0,.2)!important}
+html[data-ls-theme="dark"] .cover{background:linear-gradient(145deg,#293f59,#1d3046)!important}
+html[data-ls-theme="dark"] .empty-state{color:#edf4fc!important}
+@media(prefers-reduced-motion:reduce){.card,.suggestion{transition:none!important}}
 </style>
 
 </head><body><header class="top"><a class="circle back" href="index.html" aria-label="Voltar">‹</a><a class="brand" href="index.html" aria-label="LinkStory"><img src="assets/linkstory-logo.svg" alt="LinkStory"></a><button class="circle menu" id="openMenu" aria-label="Menu"></button></header><dialog class="menu-dialog" id="menuDialog"><div class="menu-wrap"><div class="menu-head"><strong>LINKSTORY</strong><button class="close" id="closeMenu">×</button></div><nav class="menu-list"><a href="profile.html">Perfil <strong>›</strong></a><a href="studio.html">Meu Estúdio <strong>›</strong></a><a href="publish.html">Publicar mangá <strong>›</strong></a><a href="settings.html">Configurações <strong>›</strong></a><a href="login.html">Entrar <strong>›</strong></a></nav></div></dialog><main><div class="search"><input id="search" placeholder="Buscar mangá, autor ou gênero" aria-label="Buscar mangá, autor ou gênero"></div><section class="suggestions" id="suggestions"><div class="suggestions-head">SUGESTÃO DE MANGÁ</div><div class="suggestion-row" id="suggestionRow"></div></section><section><div class="grid" id="grid"></div></section></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script><script src="verification.js?v=1"></script><script src="manga-db.js?v=20261109-1"></script><script>(async()=>{const d=document.getElementById('menuDialog'),grid=document.getElementById('grid'),search=document.getElementById('search'),suggestionRow=document.getElementById('suggestionRow');document.getElementById('openMenu').onclick=()=>d.showModal();document.getElementById('closeMenu').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()});let cards=[];const esc=v=>String(v??'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\\':'&#92;','"':'&quot;'}[c]));const initials=v=>String(v||'Criador').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();const renderCreatorSuggestions=ms=>{const seen=new Set(),creators=[];ms.forEach(m=>{const p=m.profiles;if(!p||seen.has(m.creator_id))return;seen.add(m.creator_id);creators.push({id:m.creator_id,name:p.display_name||p.username||'Criador',avatar:p.avatar_url,username:p.username,verification_type:p.verification_type})});suggestionRow.innerHTML='';creators.slice(0,4).forEach(p=>{const a=document.createElement('a');a.className='suggestion-item';a.href='public-profile.html?id='+encodeURIComponent(p.id);a.innerHTML='<div class="suggestion">'+(p.avatar?'<img loading="lazy" decoding="async" src="'+esc(p.avatar)+'" alt="Perfil de '+esc(p.name)+'">':'<span class="initials">'+esc(initials(p.name))+'</span>')+'</div><span>'+esc(p.name)+(window.LinkStoryVerification?.html(p.verification_type)||'')+'</span>';suggestionRow.append(a)});for(let i=creators.length;i<4;i++){const x=document.createElement('div');x.className='suggestion-item';x.innerHTML='<div class="suggestion"></div>';suggestionRow.append(x)}};try{const ms=await LinkStoryManga.publishedMangas();if(ms.length){const shuffled=[...ms].sort(()=>Math.random()-.5);grid.innerHTML='';shuffled.forEach(m=>{const a=document.createElement('a');a.className='card';a.dataset.text=(m.title+' '+(m.profiles?.display_name||'')+' '+(m.profiles?.username||'')+' '+(m.genres||'')).toLowerCase();a.href='manga.html?id='+m.id;a.innerHTML='<div class="cover">'+(m.cover_url?'<img loading="lazy" decoding="async" src="'+esc(m.cover_url)+'" alt="Capa de '+esc(m.title)+'">':'<div class="cover-title">'+esc(m.title)+'</div>')+'</div>';grid.append(a);cards.push(a)});renderCreatorSuggestions(ms)}else{suggestionRow.innerHTML='<div class="suggestion-item"><div class="suggestion"></div></div><div class="suggestion-item"><div class="suggestion"></div></div><div class="suggestion-item"><div class="suggestion"></div></div><div class="suggestion-item"><div class="suggestion"></div></div>';grid.innerHTML='<div class="empty-state"><strong>Ainda não há mangás publicados.</strong><span>Quando os criadores publicarem, eles aparecerão aqui para você explorar.</span></div>'}}catch(e){console.error(e);grid.innerHTML='<div class="empty-state"><strong>Não foi possível carregar as publicações.</strong><span>Tente novamente em alguns instantes.</span></div>';suggestionRow.innerHTML=''}function apply(){const q=search.value.trim().toLowerCase();cards.forEach(c=>c.classList.toggle('hidden',!!q&&!c.dataset.text.includes(q)))}search.oninput=apply})();</script><script src="menu-button.js?v=1"></script></body></html>
