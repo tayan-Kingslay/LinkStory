@@ -456,15 +456,15 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
     style.id='ls-page-transition-style';
     style.textContent=`
       html.ls-page-transition body{
-        animation:lsPageEnter .24s cubic-bezier(.2,.7,.25,1) both;
+        animation:lsPageEnter .45s cubic-bezier(.22,.72,.2,1) both;
         will-change:opacity,transform;
       }
       html.ls-page-transition body.ls-page-leaving{
-        animation:lsPageLeave .17s cubic-bezier(.4,0,1,1) both;
+        animation:lsPageLeave .30s cubic-bezier(.4,0,1,1) both;
         pointer-events:none!important;
       }
-      @keyframes lsPageEnter{from{opacity:.0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-      @keyframes lsPageLeave{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-3px)}}
+      @keyframes lsPageEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+      @keyframes lsPageLeave{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-8px)}}
       @media(prefers-reduced-motion:reduce){html.ls-page-transition body{animation:none!important}}
     `;
     (document.head||document.documentElement).appendChild(style);
@@ -481,7 +481,7 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
       event.preventDefault();
       navigating=true;
       document.body.classList.add('ls-page-leaving');
-      window.setTimeout(()=>{location.href=destination.href},175);
+      window.setTimeout(()=>{location.href=destination.href},300);
     },true);
     window.addEventListener('pageshow',()=>{navigating=false;document.body&&document.body.classList.remove('ls-page-leaving')});
   })();
