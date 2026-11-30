@@ -375,7 +375,6 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
     <section class="ls-menu-group"><span class="ls-menu-label">Navegar</span><nav class="ls-menu-links">
       <a href="index.html"><span class="ls-menu-icon"><svg viewBox="0 0 24 24"><path d="m3.5 10 8.5-7 8.5 7v10.5h-17z"/><path d="M9 20.5v-6h6v6"/></svg></span><span class="ls-menu-copy">Início<small>Volte para a página principal</small></span><span class="ls-menu-arrow">›</span></a>
       <a href="fy.html"><span class="ls-menu-icon"><svg viewBox="0 0 24 24"><path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/></svg></span><span class="ls-menu-copy">Pra você<small>Descubra recomendações e novidades</small></span><span class="ls-menu-arrow">›</span></a>
-      <a href="explore.html"><span class="ls-menu-icon"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6"/></svg></span><span class="ls-menu-copy">Explorar<small>Encontre novas histórias e criadores</small></span><span class="ls-menu-arrow">›</span></a>
       <a href="library.html"><span class="ls-menu-icon"><svg viewBox="0 0 24 24"><path d="M4 4.5h13a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2z"/><path d="M4 18.5a2 2 0 0 1 2-2h13M8 8h7"/></svg></span><span class="ls-menu-copy">Biblioteca<small>Continue lendo e veja seus mangás salvos</small></span><span class="ls-menu-arrow">›</span></a>
       <a href="profile.html"><span class="ls-menu-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span><span class="ls-menu-copy">Meu perfil<small>Veja sua página e suas publicações</small></span><span class="ls-menu-arrow">›</span></a>
       <a href="studio.html"><span class="ls-menu-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5 5.5 14 16.8 2.7a2.1 2.1 0 0 1 3 3L8.5 17z"/><path d="m14.8 4.7 4.5 4.5M4 22h16"/></svg></span><span class="ls-menu-copy">Meu Estúdio<small>Edite suas obras e organize capítulos</small></span><span class="ls-menu-arrow">›</span></a>
@@ -410,7 +409,7 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
     }catch{creatorSection.hidden=true}
   })();
   if(currentPage!=='index.html'&&header&&!header.querySelector('.ls-header-promo')){
-    const promo=document.createElement('a');promo.className='ls-header-promo';promo.href='explore.html';promo.setAttribute('aria-label','Conheça o LinkStory e descubra novas histórias');
+    const promo=document.createElement('a');promo.className='ls-header-promo';promo.href='index.html';promo.setAttribute('aria-label','Conheça o LinkStory e descubra novas histórias');
     promo.innerHTML='<span class="ls-header-promo-mark" aria-hidden="true">L</span><span class="ls-header-promo-copy"><span class="ls-header-promo-kicker">LINKSTORY</span><span class="ls-header-promo-title">Descubra novas histórias</span></span>';
     promo.style.cssText='display:flex;align-items:center;min-width:0;text-decoration:none;line-height:1.15;';
     header.insertBefore(promo,header.firstChild);
