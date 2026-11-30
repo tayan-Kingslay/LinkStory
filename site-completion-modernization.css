@@ -92,3 +92,13 @@ body:has(.mail-layout) .folders .folder[data-folder="starred"]::before{-webkit-m
 body:has(.mail-layout) .folders .folder[data-folder="trash"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 6h18M8 6V4h8v2m3 0-1 15H6L5 6m4 4v7m6-7v7'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 6h18M8 6V4h8v2m3 0-1 15H6L5 6m4 4v7m6-7v7'/%3E%3C/svg%3E")}
 body:has(.filters) .filter[data-filter="following"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m2-12 2 2 4-4'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2m2-12 2 2 4-4'/%3E%3C/svg%3E")}
 body:has(.filters) .filter[data-filter="comment"]::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l1.5-3A8.5 8.5 0 1 1 21 11.5Z'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 11.5a8.5 8.5 0 0 1-8.5 8.5H5l1.5-3A8.5 8.5 0 1 1 21 11.5Z'/%3E%3C/svg%3E")}
+
+@media(max-width:700px){
+ body:has(.mail-layout) .mail-layout{grid-template-columns:minmax(0,1fr)!important}
+ body:has(.mail-layout) .folders{display:flex;flex-wrap:wrap;gap:6px!important}
+ body:has(.mail-layout) .folders .folder{flex:1 1 auto;min-width:0}
+ body:has(.mail-layout) .toolbar{flex-wrap:wrap}
+ body:has(.format-options) .format-options{grid-template-columns:minmax(0,1fr)!important}
+ body:has(.pages) .controls{flex-wrap:wrap}
+ body:has(.board) .board{overflow-x:auto}
+}
