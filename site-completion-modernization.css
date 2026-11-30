@@ -9,12 +9,6 @@ body:has(.chat-page) .send{border-radius:13px!important;box-shadow:0 6px 15px rg
 body:has(.card-head) .list,body:has(.filters) .panel{border:1px solid var(--ls-finish-line)!important;border-radius:18px!important;background:var(--ls-finish-glass)!important;box-shadow:var(--ls-finish-shadow)!important;backdrop-filter:blur(16px) saturate(145%)}
 body:has(.card-head) .card,body:has(.filters) .filter{border:1px solid var(--ls-finish-line)!important;border-radius:14px!important;box-shadow:0 5px 16px rgba(22,48,79,.05)!important}
 body:has(.filters) .filter.active{background:linear-gradient(135deg,#eaf3ff,#dcecff)!important;color:#1769d2!important;border-color:#c5dcf7!important}
-/* Configurações */
-body:has(.settings-menu) .settings-menu .row,body:has(.settings-menu) .settings-menu .edit,body:has(.settings-menu) .settings-menu .theme-option,body:has(.settings-menu) .mini-block{border:1px solid var(--ls-finish-line)!important;border-radius:15px!important;background:rgba(255,255,255,.76)!important;box-shadow:0 5px 16px rgba(25,55,90,.045)!important}
-body:has(.settings-menu) .settings-menu .row{min-height:58px!important;padding:12px 14px!important}
-body:has(.settings-menu) .theme-option.active,body:has(.settings-menu) .theme-option[aria-checked="true"]{border-color:#80b6f0!important;box-shadow:0 0 0 3px rgba(23,105,210,.09)!important}
-body:has(.settings-menu) .appearance-options{gap:12px!important}
-body:has(.settings-menu) .theme-preview{border-radius:13px!important;overflow:hidden}
 /* Estúdio */
 body:has(.publish-choices) .publish-choice{border:1px solid var(--ls-finish-line)!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(246,250,255,.9))!important;box-shadow:0 8px 22px rgba(22,48,79,.06)!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important}
 body:has(.publish-choices) .publish-choice:hover{transform:translateY(-2px);border-color:#b5d1ef!important;box-shadow:0 13px 28px rgba(22,65,112,.11)!important}
@@ -56,7 +50,6 @@ body:has(.chat-page) button:focus-visible,body:has(.mail-layout) button:focus-vi
 /* Tema escuro */
 html[data-ls-theme="dark"] body:has(.chat-page) .chat-header,html[data-ls-theme="dark"] body:has(.chat-page) .compose-wrap,
 html[data-ls-theme="dark"] body:has(.card-head) .list,html[data-ls-theme="dark"] body:has(.filters) .panel,
-html[data-ls-theme="dark"] body:has(.settings-menu) .settings-menu .row,html[data-ls-theme="dark"] body:has(.settings-menu) .settings-menu .edit,html[data-ls-theme="dark"] body:has(.settings-menu) .settings-menu .theme-option,html[data-ls-theme="dark"] body:has(.settings-menu) .mini-block,
 html[data-ls-theme="dark"] body:has(.publish-choices) .publish-choice,html[data-ls-theme="dark"] body:has(.format-options) .format-option,html[data-ls-theme="dark"] body:has(.format-options) .experience-choice,html[data-ls-theme="dark"] body:has(.format-options) .connect-choice,html[data-ls-theme="dark"] body:has(.format-options) .step,
 html[data-ls-theme="dark"] body:has(.board) .board,html[data-ls-theme="dark"] body:has(.board) .note,html[data-ls-theme="dark"] body:has(.case-head) .case-head,html[data-ls-theme="dark"] body:has(.case-head) .details,
 html[data-ls-theme="dark"] body:has(.lookup) .lookup,html[data-ls-theme="dark"] body:has(.lookup) .status,html[data-ls-theme="dark"] body:has(.lookup) .toolbar,
