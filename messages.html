@@ -20,11 +20,98 @@ main{width:min(760px,100%);margin:0 auto;padding:24px 16px 100px}.head{display:f
 .list{border:1px solid var(--line);border-radius:18px;background:#fff;overflow:hidden;box-shadow:0 8px 24px rgba(24,53,87,.05)}.conversation{display:flex;align-items:center;gap:13px;padding:15px 14px;border-bottom:1px solid #edf1f6;color:inherit;text-decoration:none;min-width:0}.conversation:last-child{border-bottom:0}.conversation:active{background:#f5f9ff}.avatar{width:58px;height:58px;border-radius:50%;flex:none;display:grid;place-items:center;background:#eaf3ff;color:#1769d2;font-weight:900;overflow:hidden;border:2px solid #fff;box-shadow:0 3px 12px rgba(24,53,87,.1)}.avatar img{width:100%;height:100%;object-fit:cover}.copy{min-width:0;flex:1}.line1{display:flex;align-items:center;justify-content:space-between;gap:8px}.line1 strong{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.time{font-size:11px;color:var(--muted);white-space:nowrap}.preview{font-size:13px;color:var(--muted);margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.empty{text-align:center;padding:58px 22px;color:#78879a;line-height:1.65;background:linear-gradient(145deg,#fff,#f7faff);border:1px dashed #d4e1ef;border-radius:18px;margin-top:6px}.empty strong{display:block;color:#17263a;font-size:18px;margin-bottom:7px}
 .request{display:flex;align-items:center;gap:12px;padding:13px 5px;border-bottom:1px solid var(--line)}.request .copy{flex:1;min-width:0}.request .copy strong{display:block}.request .copy small{display:block;color:var(--muted);margin-top:4px}.accept{border:0;border-radius:10px;background:var(--blue);color:white;padding:9px 12px;font-weight:850}
 @media(max-width:560px){main{padding:21px 15px 100px}.head h1{font-size:31px}.brand img{width:112px;height:38px}.avatar{width:54px;height:54px}.conversation{gap:11px;padding:13px 12px}.tabs{gap:7px}.tab{padding:10px 14px;font-size:12px}}
+ 
+/* Modernização visual da página Mensagens — mantém toda a lógica e os IDs existentes. */
+.messages-page-title{
+ width:min(760px,100%);margin:0 auto;padding:20px 16px 10px;
+ color:var(--ink);font-size:20px;line-height:1.2;font-weight:900;
+ letter-spacing:-.45px;text-align:center;background:transparent;
+ border:0;border-radius:0;box-shadow:none;
+}
+main{width:min(760px,100%);padding:10px 16px 100px!important}
+.muted{margin:0 2px 17px!important;color:#8291a4!important;font-size:12px!important;line-height:1.5}
+.search{
+ height:54px!important;padding:0 17px 0 46px!important;border-radius:17px!important;
+ border:1px solid #e1eaf4!important;background:rgba(255,255,255,.88)!important;
+ box-shadow:0 8px 22px rgba(24,53,87,.055),inset 0 1px 0 #fff!important;
+ transition:border-color .18s ease,box-shadow .18s ease!important;
+}
+.search:focus{border-color:#9bc5f4!important;box-shadow:0 0 0 4px rgba(23,105,210,.09),0 8px 22px rgba(24,53,87,.055)!important}
+.search{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%238294aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:16px center!important}
+.tabs{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;
+ margin:15px 0 17px!important;padding:7px!important;overflow:visible!important;
+ border:1px solid #e0e9f3!important;border-radius:18px!important;
+ background:rgba(255,255,255,.82)!important;
+ box-shadow:0 8px 22px rgba(24,53,87,.05)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(160%)!important;backdrop-filter:blur(18px) saturate(160%)!important
+}
+.tab{
+ min-height:45px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+ padding:0 9px!important;border:1px solid transparent!important;border-radius:13px!important;
+ background:transparent!important;color:#718198!important;font-size:12px!important;font-weight:850!important;
+ transition:background .18s ease,color .18s ease,box-shadow .18s ease!important
+}
+.tab svg{width:17px;height:17px;flex:0 0 17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tab.active{background:linear-gradient(135deg,#1769d2,#3188ed)!important;border-color:#1769d2!important;color:#fff!important;box-shadow:0 6px 15px rgba(23,105,210,.2)!important}
+.list{
+ overflow:hidden!important;border:1px solid #e1e9f2!important;border-radius:21px!important;
+ background:linear-gradient(150deg,#fff,#fcfdff)!important;
+ box-shadow:0 10px 28px rgba(24,53,87,.065)!important
+}
+.conversation{min-height:82px!important;gap:13px!important;padding:14px 15px!important;border-bottom:1px solid #edf1f6!important;transition:background .18s ease!important}
+.conversation:hover,.conversation:active{background:#f5f9ff!important}
+.avatar{width:56px!important;height:56px!important;border:2px solid #fff!important;box-shadow:0 4px 13px rgba(24,53,87,.12)!important}
+.line1 strong{font-size:14px!important;font-weight:850!important;color:#1a2d45!important}
+.time{font-size:10px!important;color:#8a99ab!important}
+.preview{font-size:12px!important;color:#7b8ba0!important;margin-top:5px!important}
+.empty{
+ margin-top:7px!important;padding:42px 22px!important;border:1px dashed #d6e3f0!important;border-radius:20px!important;
+ background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(247,250,255,.94))!important;
+ box-shadow:0 9px 25px rgba(24,53,87,.045)!important;color:#718198!important;font-size:13px!important
+}
+.empty strong{font-size:17px!important;color:#1a2d45!important}
+.request{gap:13px!important;padding:15px 9px!important;border-bottom-color:#eaf0f6!important}
+.request .copy strong{font-size:13px!important;color:#1a2d45!important}
+.request .copy small{font-size:11px!important}
+.accept{min-height:38px!important;padding:0 14px!important;border-radius:12px!important;background:linear-gradient(135deg,#1769d2,#3188ed)!important;box-shadow:0 5px 13px rgba(23,105,210,.15)!important}
+html[data-ls-theme="dark"] .messages-page-title{color:#edf4fc!important}
+html[data-ls-theme="dark"] .muted{color:#9aabc0!important}
+html[data-ls-theme="dark"] .search{background-color:#1b293b!important;border-color:#34465d!important;color:#edf4fc!important;box-shadow:0 8px 22px #0002!important}
+html[data-ls-theme="dark"] .search:focus{border-color:#548dc8!important;box-shadow:0 0 0 4px rgba(67,145,224,.13)!important}
+html[data-ls-theme="dark"] .tabs{background:rgba(20,31,47,.88)!important;border-color:#34465d!important;box-shadow:0 8px 22px #0002!important}
+html[data-ls-theme="dark"] .tab{color:#a8b8cc!important}
+html[data-ls-theme="dark"] .tab.active{background:linear-gradient(135deg,#236fc2,#388ce0)!important;color:#fff!important;border-color:#388ce0!important}
+html[data-ls-theme="dark"] .list{background:linear-gradient(150deg,#1b293b,#152235)!important;border-color:#34465d!important;box-shadow:0 10px 28px #0003!important}
+html[data-ls-theme="dark"] .conversation{border-bottom-color:#2d3d51!important}
+html[data-ls-theme="dark"] .conversation:hover,html[data-ls-theme="dark"] .conversation:active{background:#223449!important}
+html[data-ls-theme="dark"] .avatar{background:#203b59!important;color:#91c5ff!important;border-color:#26384d!important}
+html[data-ls-theme="dark"] .line1 strong,html[data-ls-theme="dark"] .request .copy strong{color:#edf4fc!important}
+html[data-ls-theme="dark"] .time,html[data-ls-theme="dark"] .preview,html[data-ls-theme="dark"] .request .copy small{color:#a8b8cc!important}
+html[data-ls-theme="dark"] .empty{background:linear-gradient(145deg,#1b293b,#152235)!important;border-color:#3a5069!important;color:#a8b8cc!important}
+html[data-ls-theme="dark"] .empty strong{color:#edf4fc!important}
+html[data-ls-theme="dark"] .request{border-bottom-color:#2d3d51!important}
+@media(max-width:560px){
+ .messages-page-title{padding:17px 14px 8px;font-size:18px}
+ main{padding:9px 13px 100px!important}
+ .tabs{gap:5px!important;padding:6px!important;border-radius:16px!important}
+ .tab{min-height:43px!important;gap:5px!important;font-size:10px!important;padding:0 4px!important}
+ .tab svg{width:15px;height:15px;flex-basis:15px}
+ .conversation{min-height:76px!important;padding:12px 11px!important;gap:10px!important}
+ .avatar{width:51px!important;height:51px!important}
+ .line1 strong{font-size:13px!important}
+ .preview{font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){.search,.tab,.conversation{transition:none!important}}
 </style></head><body>
-<header class="header"><a class="brand logo" href="index.html" aria-label="LinkStory"><img src="assets/linkstory-logo.svg" alt="LinkStory"></a><div class="header-actions"><button class="circle menu" id="openMenu" aria-label="Abrir menu">☰</button></div></header>
-<main><div class="head"><h1>Mensagens</h1></div><p class="muted">Suas conversas, cada uma no seu espaço.</p>
+<div class="messages-page-title">Mensagens</div>
+<main><p class="muted">Suas conversas, cada uma no seu espaço.</p>
 <input class="search" id="search" type="search" placeholder="Pesquisar conversas">
-<div class="tabs" role="tablist"><button class="tab active" data-tab="main">Principal</button><button class="tab" data-tab="requests">Pedidos</button><button class="tab" data-tab="all">Geral</button></div>
+<div class="tabs" role="tablist" aria-label="Categorias de mensagens">
+<button class="tab active" data-tab="main"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l-1 2 0-5.5A7.5 7.5 0 1 1 20 11.5Z"/></svg><span>Principal</span></button>
+<button class="tab" data-tab="requests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 8v6M22 11h-6"/></svg><span>Pedidos</span></button>
+<button class="tab" data-tab="all"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Geral</span></button>
+</div>
 <div id="content"><div class="empty">Carregando suas conversas…</div></div></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script><script src="verification.js?v=1"></script><script src="global-nav.js"></script>
 <script>
