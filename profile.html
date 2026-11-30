@@ -145,7 +145,141 @@ header.top button#openMenu::after{content:none!important;display:none!important}
 }
 html[data-ls-theme="dark"] header.top button#openMenu{background:#223247!important;color:#a9d3ff!important;border-color:rgba(139,177,218,.24)!important}
 </style>
-</head><body><header class="top"><a class="brand" href="index.html" aria-label="LinkStory"><img src="assets/linkstory-logo.svg" alt="LinkStory"></a><button class="menu-btn" id="openMenu" type="button" aria-label="Abrir menu">☰</button></header><main><section class="profile profile-reordered"><div class="avatar" id="profileAvatar"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4"><circle cx="50" cy="34" r="13"/><path d="M24 82c3-20 14-30 26-30s23 10 26 30"/><circle cx="50" cy="50" r="46"/></svg></div><div class="profile-identity"><span class="ey">LINKSTORY · PERFIL</span><h1 id="name">Perfil</h1><div class="muted" id="handle">Entre para ver suas obras.</div></div><div class="social-inline" aria-label="Seguidores e seguindo"><button type="button" id="openMyFollowers" class="social-inline-count"><strong id="myFollowersCount">—</strong><span>seguidores</span></button><button type="button" id="openMyFollowing" class="social-inline-count"><strong id="myFollowingCount">—</strong><span>seguindo</span></button></div><div class="muted profile-bio" id="bio"></div></section>
+
+<style id="profile-modernization-2026">
+/* Modernização visual do perfil — mantém IDs, eventos, consultas e ações existentes. */
+.profile-page-title{
+ min-height:60px;height:60px;display:flex;align-items:center;justify-content:center;
+ padding:0 16px;color:#1a2d45;font-size:18px;line-height:1.2;font-weight:850;
+ letter-spacing:-.35px;text-align:center;background:transparent;border:0;box-shadow:none
+}
+main{width:min(900px,calc(100% - 32px))!important;padding:20px 0 76px!important}
+.profile{position:relative;gap:18px!important;padding:22px 0 20px!important;border-bottom:0!important}
+.profile .avatar{
+ width:clamp(88px,18vw,116px)!important;height:clamp(88px,18vw,116px)!important;
+ border:3px solid rgba(255,255,255,.96)!important;background:linear-gradient(145deg,#edf5ff,#dcecff)!important;
+ box-shadow:0 8px 24px rgba(25,75,130,.13),0 0 0 1px rgba(174,202,232,.7)!important;overflow:hidden
+}
+.profile .avatar svg{width:56%!important;opacity:.7}
+.profile-identity{min-width:0}
+.profile .ey{font-size:9px!important;letter-spacing:1.7px!important;color:#6c8fb7!important}
+.profile h1#name{font-size:clamp(25px,4.8vw,38px)!important;line-height:1.12!important;letter-spacing:-1.3px!important;color:#172b43!important}
+.profile .muted{font-size:12px!important;line-height:1.5!important;color:#73849a!important}
+.profile .social-inline{
+ gap:clamp(28px,8vw,72px)!important;padding:15px 8px!important;
+ border-top:1px solid rgba(150,174,202,.22)!important;border-bottom:1px solid rgba(150,174,202,.22)!important
+}
+.social-inline-count{min-width:90px!important;gap:5px!important;color:#77889d!important;font-size:11px!important;font-weight:750!important}
+.social-inline-count strong{font-size:clamp(22px,4vw,28px)!important;color:#1b304a!important}
+.profile-bio{padding:2px 4px!important;font-size:13px!important;line-height:1.65!important;color:#53677f!important}
+.profile-actions{gap:9px!important;margin:17px 0 0!important}
+.profile-action{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-height:43px!important;padding:0 16px!important;border:1px solid #dce7f3!important;
+ border-radius:13px!important;background:rgba(255,255,255,.86)!important;color:#3975b9!important;
+ font-size:11px!important;font-weight:850!important;box-shadow:0 5px 15px rgba(27,64,105,.055)!important
+}
+.profile-action.primary{background:linear-gradient(135deg,#1676e8,#0864ca)!important;color:#fff!important;border-color:transparent!important;box-shadow:0 7px 17px rgba(13,105,216,.2)!important}
+.profile-content-tabs{
+ gap:6px!important;margin:24px 0 0!important;padding:6px!important;
+ border:1px solid rgba(215,228,243,.95)!important;border-radius:17px!important;
+ background:rgba(255,255,255,.72)!important;box-shadow:0 8px 24px rgba(25,55,90,.055)!important;
+ -webkit-backdrop-filter:blur(20px) saturate(160%)!important;backdrop-filter:blur(20px) saturate(160%)!important
+}
+.profile-content-tab{
+ min-height:44px!important;border-radius:12px!important;color:#77889d!important;
+ font-size:11px!important;font-weight:850!important;transition:background .18s ease,color .18s ease,box-shadow .18s ease
+}
+.profile-content-tab.active{
+ background:linear-gradient(145deg,#fff,#edf5ff)!important;color:#1769d2!important;
+ box-shadow:0 4px 13px rgba(30,83,143,.11),inset 0 1px 0 #fff!important
+}
+.profile-content-panel{margin-top:23px!important}
+.profile-content-panel .head{align-items:center!important;margin:0 2px 14px!important}
+.profile-content-panel .head h2{margin:4px 0!important;font-size:20px!important;letter-spacing:-.65px!important;color:#1c3048!important}
+.profile-content-panel .head .ey{font-size:9px!important;letter-spacing:1.8px!important}
+.profile-photo-grid{gap:11px!important}
+.profile-photo-grid a{
+ border-radius:15px!important;background:#edf3fa!important;
+ box-shadow:0 5px 16px rgba(25,55,90,.08)!important;transition:transform .2s ease,box-shadow .2s ease
+}
+#works{gap:14px!important}
+#works .work{
+ padding:10px!important;border:1px solid rgba(218,229,242,.95)!important;border-radius:18px!important;
+ background:linear-gradient(155deg,#fff,#f9fbfe)!important;
+ box-shadow:0 8px 23px rgba(25,55,90,.065)!important;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease
+}
+#works .work .cover{border-radius:12px!important;background:#edf3fa!important}
+#works .work .info{padding:10px 3px 2px!important}
+#works .work .info h3{font-size:14px!important;font-weight:850!important;color:#1b3048!important;letter-spacing:-.2px}
+#works .work .info p{font-size:11px!important;line-height:1.45!important;color:#77889d!important}
+#works .work .actions{gap:7px!important;margin-top:12px!important}
+#works .work .actions .btn{min-height:40px!important;border-radius:11px!important;font-size:10px!important}
+.empty{
+ margin-top:14px!important;padding:45px 22px!important;border:1px dashed #d4e2f1!important;
+ border-radius:19px!important;background:linear-gradient(155deg,rgba(255,255,255,.95),rgba(246,250,255,.9))!important;
+ color:#78899d!important;box-shadow:0 8px 22px rgba(25,55,90,.045)!important;line-height:1.6!important
+}
+.empty strong{font-size:14px!important;color:#203650!important}
+.verification-chip{box-shadow:0 4px 12px rgba(129,91,8,.08)!important}
+.edit-modal{border-color:#dce7f3!important;border-radius:20px!important;background:rgba(255,255,255,.97)!important}
+.edit-field input,.edit-field textarea{border-color:#dce7f3!important;border-radius:12px!important;background:#fbfdff!important}
+.my-network-person{border-radius:13px!important}
+html[data-ls-theme="dark"] .profile-page-title{color:#edf4fc}
+html[data-ls-theme="dark"] .profile .avatar{border-color:#263a52!important;background:linear-gradient(145deg,#263c55,#1a2c41)!important;box-shadow:0 8px 24px #0004,0 0 0 1px #405772!important}
+html[data-ls-theme="dark"] .profile h1#name,html[data-ls-theme="dark"] .social-inline-count strong{color:#edf4fc!important}
+html[data-ls-theme="dark"] .profile .ey{color:#8fb9e9!important}
+html[data-ls-theme="dark"] .profile .muted,html[data-ls-theme="dark"] .profile-bio{color:#a6b7ca!important}
+html[data-ls-theme="dark"] .profile .social-inline{border-color:#34485f!important}
+html[data-ls-theme="dark"] .profile-action{background:#1c2c40!important;border-color:#3a5069!important;color:#b9d6f5!important}
+html[data-ls-theme="dark"] .profile-action.primary{background:linear-gradient(135deg,#267fe0,#155eae)!important;color:#fff!important}
+html[data-ls-theme="dark"] .profile-content-tabs{background:rgba(20,31,47,.86)!important;border-color:#34465d!important;box-shadow:0 8px 24px #0003!important}
+html[data-ls-theme="dark"] .profile-content-tab{color:#a8b8cc!important}
+html[data-ls-theme="dark"] .profile-content-tab.active{background:linear-gradient(145deg,#2b4059,#20344b)!important;color:#b4d6ff!important;box-shadow:inset 0 1px 0 #49627e!important}
+html[data-ls-theme="dark"] .profile-content-panel .head h2,html[data-ls-theme="dark"] #works .work .info h3{color:#edf4fc!important}
+html[data-ls-theme="dark"] #works .work{background:linear-gradient(155deg,#1b293b,#152235)!important;border-color:#34465d!important;box-shadow:0 8px 23px #0003!important}
+html[data-ls-theme="dark"] #works .work .cover,html[data-ls-theme="dark"] .profile-photo-grid a{background:#0f1b29!important}
+html[data-ls-theme="dark"] .empty{background:linear-gradient(155deg,#1b293b,#152235)!important;border-color:#3a5069!important;color:#a8b8cc!important}
+html[data-ls-theme="dark"] .empty strong{color:#edf4fc!important}
+html[data-ls-theme="dark"] .edit-modal{background:#182638!important;border-color:#3a5069!important;color:#edf4fc!important}
+html[data-ls-theme="dark"] .edit-field input,html[data-ls-theme="dark"] .edit-field textarea{background:#122033!important;border-color:#3a5069!important;color:#edf4fc!important}
+@media(hover:hover){
+ .profile-photo-grid a:hover{transform:translateY(-2px);box-shadow:0 11px 23px rgba(25,65,110,.14)!important}
+ #works .work:hover{transform:translateY(-3px);border-color:#bad3ef!important;box-shadow:0 14px 30px rgba(25,65,110,.11)!important}
+}
+@media(max-width:600px){
+ .profile-page-title{height:56px;min-height:56px;font-size:16px}
+ main{width:calc(100% - 28px)!important;padding:15px 0 calc(132px + env(safe-area-inset-bottom))!important}
+ .profile{padding:19px 0 17px!important;row-gap:12px!important}
+ .profile .social-inline{gap:clamp(24px,9vw,44px)!important;padding:12px 4px!important}
+ .social-inline-count{min-width:76px!important}
+ .profile-actions{margin-top:13px!important}
+ .profile-action{min-height:42px!important;padding:0 13px!important}
+ .profile-content-tabs{margin-top:19px!important;border-radius:15px!important}
+ .profile-content-tab{min-height:42px!important;font-size:11px!important}
+ .profile-content-panel{margin-top:20px!important}
+ .profile-content-panel .head h2{font-size:18px!important}
+ .profile-photo-grid{gap:6px!important}
+ .profile-photo-grid a{border-radius:10px!important}
+ #works{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #works .work{padding:8px!important;border-radius:15px!important}
+ #works .work .info{padding:8px 2px 1px!important}
+ #works .work .info h3{font-size:13px!important}
+ #works .work .actions{gap:6px!important}
+ #works .work .actions .btn{min-height:42px!important;padding:7px 5px!important;font-size:9px!important}
+ .empty{padding:38px 17px!important;border-radius:17px!important}
+}
+@media(max-width:370px){
+ .profile .avatar{width:76px!important;height:76px!important}
+ .profile{grid-template-columns:76px minmax(0,1fr)!important}
+ .profile h1#name{font-size:22px!important}
+ .social-inline-count{min-width:70px!important}
+ #works{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(prefers-reduced-motion:reduce){.profile-content-tab,.profile-photo-grid a,#works .work{transition:none!important}}
+</style>
+
+</head><body><div class="profile-page-title">Perfil</div><main><section class="profile profile-reordered"><div class="avatar" id="profileAvatar"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4"><circle cx="50" cy="34" r="13"/><path d="M24 82c3-20 14-30 26-30s23 10 26 30"/><circle cx="50" cy="50" r="46"/></svg></div><div class="profile-identity"><span class="ey">LINKSTORY · PERFIL</span><h1 id="name">Perfil</h1><div class="muted" id="handle">Entre para ver suas obras.</div></div><div class="social-inline" aria-label="Seguidores e seguindo"><button type="button" id="openMyFollowers" class="social-inline-count"><strong id="myFollowersCount">—</strong><span>seguidores</span></button><button type="button" id="openMyFollowing" class="social-inline-count"><strong id="myFollowingCount">—</strong><span>seguindo</span></button></div><div class="muted profile-bio" id="bio"></div></section>
 
 <style>
 .verification-area{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
