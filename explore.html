@@ -156,6 +156,75 @@ html[data-ls-theme="dark"] .card{background:linear-gradient(150deg,#24364b,#1a29
 html[data-ls-theme="dark"] .cover{background:linear-gradient(145deg,#293f59,#1d3046)!important}
 html[data-ls-theme="dark"] .empty-state{color:#edf4fc!important}
 @media(prefers-reduced-motion:reduce){.card,.suggestion{transition:none!important}}
+
+/* EXPLORAR — acabamento exclusivo do cabeçalho */
+header.top{
+  width: min(calc(100% - 28px), 1180px)!important;
+  min-height:76px!important;height:76px!important;
+  margin:12px auto 0!important;padding:0 16px!important;
+  border:1px solid rgba(125,160,199,.27)!important;
+  border-radius:23px!important;
+  background:linear-gradient(112deg,rgba(255,255,255,.92),rgba(239,246,255,.78))!important;
+  box-shadow:0 12px 34px rgba(26,54,88,.10),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  -webkit-backdrop-filter:blur(24px) saturate(165%)!important;
+  backdrop-filter:blur(24px) saturate(165%)!important;
+}
+header.top>.ls-header-promo{
+  left:15px!important;width:min(58%,360px)!important;max-width:360px!important;
+  height:50px!important;padding:6px 12px!important;gap:0!important;
+  border:1px solid rgba(79,139,202,.28)!important;border-radius:16px!important;
+  background:linear-gradient(110deg,rgba(225,239,255,.94),rgba(245,249,255,.78))!important;
+  box-shadow:0 5px 16px rgba(35,88,145,.08),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  transition:transform .2s ease,box-shadow .2s ease!important;
+}
+header.top>.ls-header-promo:active{transform:translateY(-50%) scale(.985)!important}
+header.top .ls-header-promo-mark{
+  width:34px!important;height:34px!important;flex-basis:34px!important;
+  border-radius:11px!important;font-size:19px!important;
+  background:linear-gradient(145deg,#3495ed,#1763ad)!important;
+  box-shadow:0 4px 10px rgba(24,104,183,.22)!important;
+}
+header.top .ls-header-promo-copy{gap:4px!important}
+header.top .ls-header-promo-kicker{font-size:9px!important;letter-spacing:.2em!important;color:#247ac4!important}
+header.top .ls-header-promo-title{font-size:12px!important;font-weight:750!important;color:#263e59!important;letter-spacing:-.015em!important}
+header.top :is(#openMenu,#lsGlobalMenuButton,.menu){
+  width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+  border:1px solid rgba(109,154,204,.35)!important;border-radius:16px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(226,239,253,.9))!important;
+  color:#176fc2!important;
+  box-shadow:0 7px 18px rgba(27,75,126,.13),inset 0 1px 0 #fff!important;
+}
+header.top :is(#openMenu,#lsGlobalMenuButton,.menu)::before{
+  width:19px!important;height:2px!important;border-radius:4px!important;
+  background:currentColor!important;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor!important;
+}
+html[data-ls-theme="dark"] header.top{
+  border-color:rgba(137,173,214,.22)!important;
+  background:linear-gradient(112deg,rgba(27,42,60,.94),rgba(20,32,47,.88))!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.055)!important;
+}
+html[data-ls-theme="dark"] header.top>.ls-header-promo{
+  border-color:rgba(123,176,231,.26)!important;
+  background:linear-gradient(110deg,rgba(43,75,108,.72),rgba(29,49,71,.82))!important;
+  box-shadow:0 5px 16px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+html[data-ls-theme="dark"] header.top .ls-header-promo-kicker{color:#91c8ff!important}
+html[data-ls-theme="dark"] header.top .ls-header-promo-title{color:#e5effb!important}
+html[data-ls-theme="dark"] header.top :is(#openMenu,#lsGlobalMenuButton,.menu){
+  border-color:rgba(135,178,225,.32)!important;
+  background:linear-gradient(145deg,#29435f,#1b3047)!important;
+  color:#a9d4ff!important;
+  box-shadow:0 7px 18px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+@media(max-width:430px){
+ header.top{width:calc(100% - 20px)!important;min-height:68px!important;height:68px!important;margin-top:8px!important;padding:0 10px!important;border-radius:19px!important}
+ header.top>.ls-header-promo{left:10px!important;width:calc(100% - 78px)!important;max-width:300px!important;height:46px!important;padding:5px 9px!important;border-radius:14px!important}
+ header.top .ls-header-promo-mark{width:32px!important;height:32px!important;flex-basis:32px!important;margin-right:7px!important}
+ header.top .ls-header-promo-kicker{font-size:8px!important}
+ header.top .ls-header-promo-title{font-size:11px!important}
+ header.top :is(#openMenu,#lsGlobalMenuButton,.menu){width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;border-radius:14px!important}
+}
+
 </style>
 
 </head><body><header class="top"><a class="circle back" href="index.html" aria-label="Voltar">‹</a><a class="brand" href="index.html" aria-label="LinkStory"><img src="assets/linkstory-logo.svg" alt="LinkStory"></a><button class="circle menu" id="openMenu" aria-label="Menu"></button></header><dialog class="menu-dialog" id="menuDialog"><div class="menu-wrap"><div class="menu-head"><strong>LINKSTORY</strong><button class="close" id="closeMenu">×</button></div><nav class="menu-list"><a href="profile.html">Perfil <strong>›</strong></a><a href="studio.html">Meu Estúdio <strong>›</strong></a><a href="publish.html">Publicar mangá <strong>›</strong></a><a href="settings.html">Configurações <strong>›</strong></a><a href="login.html">Entrar <strong>›</strong></a></nav></div></dialog><main><div class="search"><input id="search" placeholder="Buscar mangá, autor ou gênero" aria-label="Buscar mangá, autor ou gênero"></div><section class="suggestions" id="suggestions"><div class="suggestions-head">SUGESTÃO DE MANGÁ</div><div class="suggestion-row" id="suggestionRow"></div></section><section><div class="grid" id="grid"></div></section></main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script><script src="verification.js?v=1"></script><script src="manga-db.js?v=20261109-1"></script><script>(async()=>{const d=document.getElementById('menuDialog'),grid=document.getElementById('grid'),search=document.getElementById('search'),suggestionRow=document.getElementById('suggestionRow');document.getElementById('openMenu').onclick=()=>d.showModal();document.getElementById('closeMenu').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()});let cards=[];const esc=v=>String(v??'').replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\\':'&#92;','"':'&quot;'}[c]));const initials=v=>String(v||'Criador').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();const renderCreatorSuggestions=ms=>{const seen=new Set(),creators=[];ms.forEach(m=>{const p=m.profiles;if(!p||seen.has(m.creator_id))return;seen.add(m.creator_id);creators.push({id:m.creator_id,name:p.display_name||p.username||'Criador',avatar:p.avatar_url,username:p.username,verification_type:p.verification_type})});suggestionRow.innerHTML='';creators.slice(0,4).forEach(p=>{const a=document.createElement('a');a.className='suggestion-item';a.href='public-profile.html?id='+encodeURIComponent(p.id);a.innerHTML='<div class="suggestion">'+(p.avatar?'<img loading="lazy" decoding="async" src="'+esc(p.avatar)+'" alt="Perfil de '+esc(p.name)+'">':'<span class="initials">'+esc(initials(p.name))+'</span>')+'</div><span>'+esc(p.name)+(window.LinkStoryVerification?.html(p.verification_type)||'')+'</span>';suggestionRow.append(a)});for(let i=creators.length;i<4;i++){const x=document.createElement('div');x.className='suggestion-item';x.innerHTML='<div class="suggestion"></div>';suggestionRow.append(x)}};try{const ms=await LinkStoryManga.publishedMangas();if(ms.length){const shuffled=[...ms].sort(()=>Math.random()-.5);grid.innerHTML='';shuffled.forEach(m=>{const a=document.createElement('a');a.className='card';a.dataset.text=(m.title+' '+(m.profiles?.display_name||'')+' '+(m.profiles?.username||'')+' '+(m.genres||'')).toLowerCase();a.href='manga.html?id='+m.id;a.innerHTML='<div class="cover">'+(m.cover_url?'<img loading="lazy" decoding="async" src="'+esc(m.cover_url)+'" alt="Capa de '+esc(m.title)+'">':'<div class="cover-title">'+esc(m.title)+'</div>')+'</div>';grid.append(a);cards.push(a)});renderCreatorSuggestions(ms)}else{suggestionRow.innerHTML='<div class="suggestion-item"><div class="suggestion"></div></div><div class="suggestion-item"><div class="suggestion"></div></div><div class="suggestion-item"><div class="suggestion"></div></div><div class="suggestion-item"><div class="suggestion"></div></div>';grid.innerHTML='<div class="empty-state"><strong>Ainda não há mangás publicados.</strong><span>Quando os criadores publicarem, eles aparecerão aqui para você explorar.</span></div>'}}catch(e){console.error(e);grid.innerHTML='<div class="empty-state"><strong>Não foi possível carregar as publicações.</strong><span>Tente novamente em alguns instantes.</span></div>';suggestionRow.innerHTML=''}function apply(){const q=search.value.trim().toLowerCase();cards.forEach(c=>c.classList.toggle('hidden',!!q&&!c.dataset.text.includes(q)))}search.oninput=apply})();</script><script src="menu-button.js?v=1"></script></body></html>
