@@ -552,6 +552,15 @@ main{width:min(760px,100%)!important;margin:0 auto!important;padding:0 0 96px!im
  .post-head .avatar{width:48px!important;height:48px!important;flex-basis:48px!important}
 }
 
+
+/* Apenas o letreiro da página; sem container ou barra de cabeçalho. */
+.fy-page-title-only{
+ width:min(760px,100%);margin:0 auto;padding:18px 14px 8px;
+ color:var(--text);font-size:18px;line-height:1.2;font-weight:850;
+ letter-spacing:-.35px;text-align:center;background:transparent;
+ border:0;border-radius:0;box-shadow:none;
+}
+@media(max-width:560px){.fy-page-title-only{padding:16px 14px 7px;font-size:16px}}
 </style>
   <link rel="stylesheet" href="visual-system.css?v=4">
 <link rel="stylesheet" href="at3-global.css?v=2">
@@ -786,7 +795,7 @@ html[data-ls-theme="dark"] .modal-head{background:linear-gradient(145deg,#1d2a3b
 
 </head>
 <body>
-<header class="header topbar fy-header"><strong class="fy-header-title-only">Pra você</strong></header>
+<div class="fy-page-title-only">Pra você</div>
 <main>
 <nav class="tabs" aria-label="Feed">
  <button class="tab active" data-feed="for-you"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.9L12 3Z"/></svg><span>Para você</span></button>
