@@ -1,19 +1,9 @@
 /* LinkStory — acabamento complementar, restrito às áreas ainda sem modernização específica. */
 :root{--ls-finish-line:rgba(128,153,183,.22);--ls-finish-shadow:0 10px 28px rgba(22,48,79,.075);--ls-finish-glass:rgba(255,255,255,.76)}
-/* Conversa */
-body:has(.chat-page) .chat-header,body:has(.chat-page) .compose-wrap{background:var(--ls-finish-glass)!important;border:1px solid var(--ls-finish-line)!important;border-radius:18px!important;box-shadow:var(--ls-finish-shadow)!important;backdrop-filter:blur(18px) saturate(150%)}
-body:has(.chat-page) .compose-wrap{padding:10px!important;border-radius:20px!important}
-body:has(.chat-page) .compose{min-height:46px!important;border:1px solid #dce6f1!important;border-radius:14px!important;background:#f8fbff!important}
-body:has(.chat-page) .send{border-radius:13px!important;box-shadow:0 6px 15px rgba(17,105,211,.16)!important}
 /* Amigos e notificações */
 body:has(.card-head) .list,body:has(.filters) .panel{border:1px solid var(--ls-finish-line)!important;border-radius:18px!important;background:var(--ls-finish-glass)!important;box-shadow:var(--ls-finish-shadow)!important;backdrop-filter:blur(16px) saturate(145%)}
 body:has(.card-head) .card,body:has(.filters) .filter{border:1px solid var(--ls-finish-line)!important;border-radius:14px!important;box-shadow:0 5px 16px rgba(22,48,79,.05)!important}
 body:has(.filters) .filter.active{background:linear-gradient(135deg,#eaf3ff,#dcecff)!important;color:#1769d2!important;border-color:#c5dcf7!important}
-/* Estúdio */
-body:has(.publish-choices) .publish-choice{border:1px solid var(--ls-finish-line)!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(246,250,255,.9))!important;box-shadow:0 8px 22px rgba(22,48,79,.06)!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important}
-body:has(.publish-choices) .publish-choice:hover{transform:translateY(-2px);border-color:#b5d1ef!important;box-shadow:0 13px 28px rgba(22,65,112,.11)!important}
-body:has(.publish-choices) .choice-icon{width:48px!important;height:48px!important;display:grid!important;place-items:center!important;border-radius:15px!important;background:linear-gradient(145deg,#eaf4ff,#d8eaff)!important;color:#1769d2!important;box-shadow:inset 0 1px 0 #fff,0 5px 13px rgba(23,105,210,.09)!important}
-body:has(.publish-choices) .choice-icon svg,body:has(.publish-choices) .choice-icon img{width:25px!important;height:25px!important}
 /* Publicação */
 body:has(.format-options) .format-option,body:has(.format-options) .experience-choice,body:has(.format-options) .connect-choice{border:1px solid var(--ls-finish-line)!important;border-radius:18px!important;background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(246,250,255,.9))!important;box-shadow:0 8px 22px rgba(22,48,79,.06)!important;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important}
 body:has(.format-options) .format-option:hover,body:has(.format-options) .experience-choice:hover,body:has(.format-options) .connect-choice:hover{transform:translateY(-2px);border-color:#b5d1ef!important;box-shadow:0 13px 28px rgba(22,65,112,.11)!important}
@@ -43,22 +33,13 @@ body:has(.pages) .pages img,body:has(.pages) .pages .page{border-radius:15px!imp
 body:has(.pages) .controls{gap:8px!important}
 body:has(.pages) .controls button{min-width:42px!important;min-height:42px!important;border:1px solid var(--ls-finish-line)!important;border-radius:12px!important}
 /* Ícones e controles existentes, sem trocar handlers ou texto funcional. */
-body:has(.chat-page) .back svg,body:has(.mail-layout) .toolbar svg,body:has(.mail-layout) .folder svg,body:has(.mail-layout) .refresh svg,body:has(.mail-layout) .close svg,body:has(.settings-menu) .icon svg,body:has(.publish-choices) .choice-icon svg,body:has(.format-options) .icon svg,body:has(.lookup) .toolbar svg,body:has(.pages) .controls svg{display:block!important;width:20px!important;height:20px!important;flex:none!important}
 body:has(.mail-layout) .toolbar button,body:has(.mail-layout) .refresh,body:has(.mail-layout) .close,body:has(.lookup) .toolbar button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px!important;border:1px solid var(--ls-finish-line)!important;box-shadow:0 4px 12px rgba(25,55,90,.045)!important}
-body:has(.chat-page) .back,body:has(.mail-layout) .refresh,body:has(.mail-layout) .close,body:has(.settings-menu) .chevron,body:has(.pages) .controls button{display:inline-flex;align-items:center;justify-content:center}
-body:has(.chat-page) button:focus-visible,body:has(.mail-layout) button:focus-visible,body:has(.settings-menu) button:focus-visible,body:has(.publish-choices) button:focus-visible,body:has(.format-options) button:focus-visible,body:has(.pages) button:focus-visible{outline:3px solid rgba(23,105,210,.22)!important;outline-offset:2px!important}
 /* Tema escuro */
-html[data-ls-theme="dark"] body:has(.chat-page) .chat-header,html[data-ls-theme="dark"] body:has(.chat-page) .compose-wrap,
 html[data-ls-theme="dark"] body:has(.card-head) .list,html[data-ls-theme="dark"] body:has(.filters) .panel,
-html[data-ls-theme="dark"] body:has(.publish-choices) .publish-choice,html[data-ls-theme="dark"] body:has(.format-options) .format-option,html[data-ls-theme="dark"] body:has(.format-options) .experience-choice,html[data-ls-theme="dark"] body:has(.format-options) .connect-choice,html[data-ls-theme="dark"] body:has(.format-options) .step,
 html[data-ls-theme="dark"] body:has(.board) .board,html[data-ls-theme="dark"] body:has(.board) .note,html[data-ls-theme="dark"] body:has(.case-head) .case-head,html[data-ls-theme="dark"] body:has(.case-head) .details,
 html[data-ls-theme="dark"] body:has(.lookup) .lookup,html[data-ls-theme="dark"] body:has(.lookup) .status,html[data-ls-theme="dark"] body:has(.lookup) .toolbar,
 html[data-ls-theme="dark"] body:has(.mail-layout) .folders,html[data-ls-theme="dark"] body:has(.mail-layout) .mail-list,html[data-ls-theme="dark"] body:has(.mail-layout) .detail,html[data-ls-theme="dark"] body:has(.mail-layout) .compose-card,html[data-ls-theme="dark"] body:has(.mail-layout) .compose-box{background:rgba(25,38,55,.94)!important;border-color:#354960!important;color:#eaf2fb!important;box-shadow:0 10px 28px rgba(0,0,0,.18)!important}
-html[data-ls-theme="dark"] body:has(.chat-page) .compose,html[data-ls-theme="dark"] body:has(.format-options) .field input,html[data-ls-theme="dark"] body:has(.format-options) .field textarea,html[data-ls-theme="dark"] body:has(.format-options) .field select,html[data-ls-theme="dark"] body:has(.mail-layout) .field input,html[data-ls-theme="dark"] body:has(.mail-layout) .field textarea{background:#142235!important;border-color:#3c536c!important;color:#eaf2fb!important}
-html[data-ls-theme="dark"] body:has(.publish-choices) .choice-icon{background:linear-gradient(145deg,#294767,#203650)!important;color:#a9d2ff!important}
 html[data-ls-theme="dark"] body:has(.filters) .filter.active,html[data-ls-theme="dark"] body:has(.mail-layout) .folders .folder.active,html[data-ls-theme="dark"] body:has(.mail-layout) .mail-list .active{background:#294c70!important;color:#c7e1ff!important;border-color:#527ca7!important}
-@media(max-width:700px){body:has(.mail-layout) .mail-layout{grid-template-columns:minmax(0,1fr)!important}body:has(.mail-layout) .folders{display:flex;flex-wrap:wrap;gap:6px!important}body:has(.mail-layout) .folders .folder{flex:1 1 auto;min-width:0}body:has(.mail-layout) .toolbar{flex-wrap:wrap}body:has(.format-options) .format-options,body:has(.publish-choices) .publish-choices{grid-template-columns:minmax(0,1fr)!important}body:has(.pages) .controls{flex-wrap:wrap}body:has(.board) .board{overflow-x:auto}body:has(.chat-page) .chat-header{padding:10px!important}body:has(.chat-page) .compose-wrap{padding:8px!important}}
-@media(prefers-reduced-motion:reduce){body:has(.chat-page) .send,body:has(.publish-choices) .publish-choice,body:has(.format-options) .format-option{transition:none!important}}
 
 /* Perfil público — visual independente do perfil proprietário. */
 body:has(.hero-reordered) .hero-reordered{gap:18px!important;padding:20px!important;border:1px solid var(--ls-finish-line)!important;border-radius:20px!important;background:rgba(255,255,255,.78)!important;box-shadow:var(--ls-finish-shadow)!important;backdrop-filter:blur(16px) saturate(145%)}
