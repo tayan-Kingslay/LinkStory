@@ -279,7 +279,7 @@ html[data-ls-theme="dark"] .edit-field input,html[data-ls-theme="dark"] .edit-fi
 @media(prefers-reduced-motion:reduce){.profile-content-tab,.profile-photo-grid a,#works .work{transition:none!important}}
 </style>
 
-<link rel="stylesheet" href="profile-experience-modernization.css?v=1"></head><body class="profile-loading"><div class="profile-loading-screen" id="profileLoadingScreen" role="status" aria-live="polite"><div class="profile-loader-orbit"><span class="profile-loader-core">LS</span></div><div class="profile-loader-label">Preparando perfil</div><div class="profile-loader-track"></div></div><div class="profile-page-title" id="profilePageTitle">Carregando perfil…</div><main><section class="profile profile-reordered"><div class="avatar" id="profileAvatar"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4"><circle cx="50" cy="34" r="13"/><path d="M24 82c3-20 14-30 26-30s23 10 26 30"/><circle cx="50" cy="50" r="46"/></svg></div><div class="profile-identity"><span class="ey">LINKSTORY · PERFIL</span><h1 id="name">Perfil</h1><div class="muted" id="handle">Entre para ver suas obras.</div></div><div class="social-inline" aria-label="Seguidores e seguindo"><button type="button" id="openMyFollowers" class="social-inline-count"><strong id="myFollowersCount">—</strong><span>seguidores</span></button><button type="button" id="openMyFollowing" class="social-inline-count"><strong id="myFollowingCount">—</strong><span>seguindo</span></button></div><div class="muted profile-bio" id="bio"></div></section>
+<link rel="stylesheet" href="profile-experience-modernization.css?v=1"></head><body><main><section class="profile profile-reordered"><div class="avatar" id="profileAvatar"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4"><circle cx="50" cy="34" r="13"/><path d="M24 82c3-20 14-30 26-30s23 10 26 30"/><circle cx="50" cy="50" r="46"/></svg></div><div class="profile-identity"><span class="ey">LINKSTORY · PERFIL</span><h1 id="name">Perfil</h1><div class="muted" id="handle">Entre para ver suas obras.</div></div><div class="social-inline" aria-label="Seguidores e seguindo"><button type="button" id="openMyFollowers" class="social-inline-count"><strong id="myFollowersCount">—</strong><span>seguidores</span></button><button type="button" id="openMyFollowing" class="social-inline-count"><strong id="myFollowingCount">—</strong><span>seguindo</span></button></div><div class="muted profile-bio" id="bio"></div></section>
 <nav class="profile-content-tabs" aria-label="Publicações do perfil"><button type="button" class="profile-content-tab active" data-content-tab="photos" aria-selected="true">Publicações</button><button type="button" class="profile-content-tab" data-content-tab="mangas" aria-selected="false">Mangás</button></nav>
 
 <style>
@@ -401,7 +401,7 @@ html[data-ls-theme="dark"] .ig-caption-more{color:#91baff}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script><script src="verification.js?v=2"></script><script src="manga-db.js"></script><script>
 (async()=>{
  const $=id=>document.getElementById(id),db=linkstorySupabase;
- const finishProfileLoading=()=>{const screen=$('profileLoadingScreen');if(screen)screen.classList.add('is-hidden');document.body.classList.remove('profile-loading')};
+ const finishProfileLoading=()=>{};
  let user=null,profile=null;
  const setStatus=(msg)=>$('editStatus').textContent=msg;
  async function loadVerification(){
@@ -426,8 +426,7 @@ html[data-ls-theme="dark"] .ig-caption-more{color:#91baff}
  };
 
  function renderProfile(p){
-  const pageTitle=$('profilePageTitle');pageTitle.textContent=p?.display_name||p?.username||'Perfil';if(window.LinkStoryVerification)LinkStoryVerification.decorate(pageTitle,p?.verification_type);
-  const profileName=$('name');profileName.replaceChildren();const profileNameText=document.createElement('span');profileNameText.textContent=p?.display_name||'Usuário';profileNameText.style.cssText='min-width:0;overflow-wrap:anywhere';profileName.append(profileNameText);if(window.LinkStoryVerification)LinkStoryVerification.decorate(profileName,p?.verification_type);
+    const profileName=$('name');profileName.replaceChildren();const profileNameText=document.createElement('span');profileNameText.textContent=p?.display_name||'Usuário';profileNameText.style.cssText='min-width:0;overflow-wrap:anywhere';profileName.append(profileNameText);if(window.LinkStoryVerification)LinkStoryVerification.decorate(profileName,p?.verification_type);
   $('handle').textContent=p?.username?'@'+p.username:'';
   $('bio').textContent=p?.bio||'';
   const avatar=$('profileAvatar');avatar.replaceChildren();
