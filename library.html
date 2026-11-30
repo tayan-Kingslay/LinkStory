@@ -171,8 +171,10 @@ html[data-ls-theme="dark"] .empty-icon{background:#20354d;border-color:#38516d}
  .library-page-title{height:56px;min-height:56px;font-size:16px}
  main{padding-top:13px!important}
  .tabs{gap:4px!important;padding:5px!important;margin-bottom:18px!important;border-radius:16px!important}
- .tabs button{min-height:43px!important;gap:5px!important;padding:0 8px!important;font-size:10px!important}
- .tabs button svg{width:15px;height:15px;flex-basis:15px}
+ .tabs button{min-height:43px!important;min-width:0!important;flex:1 1 0!important;gap:5px!important;padding:0 6px!important;font-size:10px!important;white-space:nowrap!important}
+ .tabs button:first-child{flex:1.55 1 0!important}
+ .tabs button span{white-space:nowrap!important}
+ .tabs button svg{width:15px;height:15px;flex:0 0 15px}
  .library-grid{gap:10px!important}
  .library-card{border-radius:16px!important}
  .library-info{padding:10px 10px 12px!important}
