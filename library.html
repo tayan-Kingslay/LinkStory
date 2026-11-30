@@ -98,12 +98,99 @@ html[data-ls-theme="dark"] .library-card,html[data-ls-theme="dark"] .continue-ca
 }
 </style>
 
+
+<style id="library-modernization-2026">
+/* Biblioteca — cabeçalho e acabamento visual alinhados às páginas Pra você e Mensagens. */
+.library-page-title{
+  min-height:60px;height:60px;display:flex;align-items:center;justify-content:center;
+  padding:0 16px;color:#1a2d45;font-size:18px;line-height:1.2;font-weight:850;
+  letter-spacing:-.35px;text-align:center;background:transparent;border:0;box-shadow:none;
+}
+main{padding-top:18px!important}
+.library-heading{display:none!important}
+.tabs{
+  gap:7px!important;padding:7px!important;margin:0 0 22px!important;
+  border:1px solid rgba(218,230,244,.9)!important;border-radius:18px!important;
+  background:rgba(255,255,255,.76)!important;
+  box-shadow:0 9px 25px rgba(25,54,88,.06),inset 0 1px 0 rgba(255,255,255,.9)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(175%)!important;backdrop-filter:blur(22px) saturate(175%)!important;
+}
+.tabs button{
+  min-height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:8px!important;padding:0 14px!important;border:1px solid transparent!important;border-radius:13px!important;
+  color:#718198!important;font-size:11px!important;font-weight:850!important;
+}
+.tabs button svg{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs button.active{
+  color:#1769d2!important;border-color:rgba(255,255,255,.96)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.99),rgba(237,246,255,.94))!important;
+  box-shadow:0 5px 14px rgba(32,75,125,.10),inset 0 1px 0 #fff!important;
+}
+.panel-top{margin:0 3px 14px!important;align-items:center!important}
+.panel-top h2{font-size:16px!important;letter-spacing:-.4px!important}
+.count{padding:5px 9px;border:1px solid #e3ebf4;border-radius:999px;background:rgba(255,255,255,.72);font-variant-numeric:tabular-nums}
+.library-grid{gap:16px!important}
+.library-card{
+  border:1px solid rgba(218,229,242,.88)!important;border-radius:19px!important;
+  background:linear-gradient(155deg,#fff,#fbfdff)!important;
+  box-shadow:0 9px 25px rgba(26,48,76,.065),inset 0 1px 0 rgba(255,255,255,.9)!important;
+}
+.library-cover{background:linear-gradient(145deg,#edf3fa,#f8fbff)!important}
+.library-cover img{object-fit:contain!important;background:transparent}
+.library-info{padding:13px 14px 15px!important}
+.library-info strong{font-size:13px!important;letter-spacing:-.15px}
+.library-info small{font-size:10px!important}
+.continue-card{
+  grid-template-columns:minmax(104px,132px) minmax(0,1fr)!important;gap:18px!important;
+  padding:14px!important;border-radius:21px!important;
+  border:1px solid rgba(218,229,242,.9)!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(246,250,255,.95))!important;
+  box-shadow:0 10px 28px rgba(26,48,76,.07),inset 0 1px 0 #fff!important;
+}
+.continue-card .library-cover{border-radius:13px!important}
+.continue-action{border-radius:12px!important;box-shadow:0 6px 15px rgba(8,119,237,.18);transition:transform .18s ease,box-shadow .18s ease}
+.empty{
+  padding:54px 22px 48px!important;border:1px dashed #d5e2f0!important;border-radius:21px!important;
+  background:linear-gradient(160deg,rgba(255,255,255,.94),rgba(247,250,255,.88))!important;
+}
+.empty-icon{border:1px solid #dceafb;box-shadow:0 7px 18px rgba(35,105,180,.08)}
+@media(hover:hover){
+ .library-card:hover,.continue-card:hover{transform:translateY(-3px);border-color:#b9d4f2!important;box-shadow:0 15px 32px rgba(26,70,120,.11)!important}
+ .continue-action:hover{transform:translateY(-1px);box-shadow:0 9px 19px rgba(8,119,237,.24)}
+}
+html[data-ls-theme="dark"] .library-page-title{color:#edf4fc}
+html[data-ls-theme="dark"] .tabs{background:rgba(20,31,47,.86)!important;border-color:#34465d!important;box-shadow:0 9px 25px #0002!important}
+html[data-ls-theme="dark"] .tabs button{color:#a8b8cc!important}
+html[data-ls-theme="dark"] .tabs button.active{background:linear-gradient(145deg,#2b4059,#20344b)!important;color:#a9cefa!important;border-color:#405a76!important}
+html[data-ls-theme="dark"] .count{background:#1b2b40;border-color:#3a5068;color:#a9b9cc}
+html[data-ls-theme="dark"] .library-card,html[data-ls-theme="dark"] .continue-card{background:linear-gradient(150deg,#1b293b,#152235)!important;border-color:#34465d!important;box-shadow:0 9px 25px #0003!important}
+html[data-ls-theme="dark"] .library-cover{background:#0f1b29!important}
+html[data-ls-theme="dark"] .empty{background:linear-gradient(160deg,#1b293b,#152235)!important;border-color:#3a5069!important}
+html[data-ls-theme="dark"] .empty-icon{background:#20354d;border-color:#38516d}
+@media(max-width:600px){
+ .library-page-title{height:56px;min-height:56px;font-size:16px}
+ main{padding-top:13px!important}
+ .tabs{gap:4px!important;padding:5px!important;margin-bottom:18px!important;border-radius:16px!important}
+ .tabs button{min-height:43px!important;gap:5px!important;padding:0 8px!important;font-size:10px!important}
+ .tabs button svg{width:15px;height:15px;flex-basis:15px}
+ .library-grid{gap:10px!important}
+ .library-card{border-radius:16px!important}
+ .library-info{padding:10px 10px 12px!important}
+ .continue-card{grid-template-columns:96px minmax(0,1fr)!important;gap:12px!important;padding:10px!important;border-radius:18px!important}
+ .continue-card .library-info{padding:4px 2px!important}
+ .continue-card .library-info strong{font-size:15px!important}
+ .continue-action{min-height:35px!important;padding:0 11px!important;font-size:10px!important}
+ .empty{padding:43px 17px 39px!important;border-radius:18px!important}
+}
+@media(max-width:370px){.tabs button{padding:0 6px!important;font-size:9px!important}.continue-card{grid-template-columns:86px minmax(0,1fr)!important}}
+@media(prefers-reduced-motion:reduce){.library-card,.continue-card,.continue-action{transition:none!important}}
+</style>
+
 </head>
 <body>
-<header class="topbar"><a class="logo" href="index.html" aria-label="LinkStory"><img src="assets/linkstory-logo.svg" alt="LinkStory"></a><button class="menu-btn" id="openMenu" aria-label="Abrir menu"></button></header>
+<div class="library-page-title">Biblioteca</div>
 <main>
-  <section class="library-heading"><div><span class="eyebrow">Seu espaço pessoal</span><h1>Biblioteca</h1><p>Suas histórias favoritas, leituras e descobertas em um só lugar.</p></div><div class="heading-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8M8 10h8"/></svg></div></section>
-  <nav class="tabs" aria-label="Seções da biblioteca"><button class="active" data-tab="reading">Continuar lendo</button><button data-tab="saved">Salvos</button><button data-tab="history">Histórico</button></nav>
+  <nav class="tabs" aria-label="Seções da biblioteca"><button class="active" data-tab="reading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/></svg><span>Continuar lendo</span></button><button data-tab="saved"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v17l-6-4-6 4z"/></svg><span>Salvos</span></button><button data-tab="history"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Histórico</span></button></nav>
   <section id="reading" class="panel active"><div class="panel-top"><h2>Retome de onde parou</h2><span class="count" id="readingCount"></span></div><div id="readingContent"><div class="status">Carregando suas leituras…</div></div></section>
   <section id="saved" class="panel"><div class="panel-top"><h2>Histórias guardadas</h2><span class="count" id="savedCount"></span></div><div id="savedContent"><div class="status">Carregando seus mangás salvos…</div></div></section>
   <section id="history" class="panel"><div class="panel-top"><h2>Leituras recentes</h2><span class="count" id="historyCount"></span></div><div id="historyContent"><div class="status">Carregando seu histórico…</div></div></section>
