@@ -205,3 +205,7 @@ html[data-ls-theme="dark"] body:has(#profilePhotosSection) .empty{background:rgb
 @media(prefers-reduced-motion:reduce){
   body:has(#profilePhotosSection) .profile-tab,body:has(#profilePhotosSection) .profile-photo{transition:none!important}
 }
+/* Remoção definitiva do cabeçalho do perfil visitado. */
+body:has(#profilePhotosSection)>header{display:none!important}
+body:has(#profilePhotosSection)>main{margin-top:22px!important}
+@media(max-width:560px){body:has(#profilePhotosSection)>main{margin-top:18px!important}}
