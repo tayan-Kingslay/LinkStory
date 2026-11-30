@@ -460,7 +460,7 @@ html[data-ls-theme="dark"] .ig-caption-more{color:#91baff}
  };
  try{
   const session=await db.auth.getSession();user=session.data.session?.user;
-  if(!user){$('name').textContent='Visitante';$('profilePageTitle').textContent='Visitante';$('handle').textContent='Entre para editar seu perfil.';return}
+  if(!user){$('name').textContent='Visitante';$('handle').textContent='Entre para editar seu perfil.';return}
   const result=await getLinkStoryProfile();if(result.error)throw result.error;profile=result.data;
   renderProfile(profile);$('editProfile').hidden=false;
   const [myFollowers,myFollowing]=await Promise.all([
