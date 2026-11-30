@@ -103,6 +103,68 @@ html[data-ls-theme="dark"] .request{border-bottom-color:#2d3d51!important}
  .preview{font-size:11px!important}
 }
 @media(prefers-reduced-motion:reduce){.search,.tab,.conversation{transition:none!important}}
+
+/* AT3 — modernização exclusiva da lista de conversas; pedidos e demais áreas não são afetados. */
+#content > .list:has(> .conversation){
+  display:grid!important;gap:10px!important;overflow:visible!important;
+  padding:2px!important;border:0!important;background:transparent!important;
+  box-shadow:none!important;
+}
+#content > .list:has(> .conversation) > .conversation{
+  position:relative!important;min-height:88px!important;gap:14px!important;
+  padding:14px 16px!important;border:1px solid #e2eaf4!important;
+  border-radius:20px!important;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(248,251,255,.94))!important;
+  box-shadow:0 7px 20px rgba(24,53,87,.055),inset 0 1px 0 rgba(255,255,255,.95)!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease!important;
+}
+#content > .list:has(> .conversation) > .conversation:hover{
+  transform:translateY(-2px)!important;border-color:#c8dcf2!important;
+  background:linear-gradient(145deg,#fff,#f3f8ff)!important;
+  box-shadow:0 12px 25px rgba(24,75,130,.09),inset 0 1px 0 #fff!important;
+}
+#content > .list:has(> .conversation) .avatar{
+  width:58px!important;height:58px!important;position:relative!important;
+  border:2px solid rgba(255,255,255,.98)!important;
+  box-shadow:0 0 0 1px #e2ebf5,0 5px 14px rgba(24,53,87,.12)!important;
+}
+#content > .list:has(> .conversation) .copy{padding:1px 0!important}
+#content > .list:has(> .conversation) .line1{gap:12px!important}
+#content > .list:has(> .conversation) .line1 strong{
+  font-size:14px!important;font-weight:850!important;letter-spacing:-.15px!important;color:#1a2d45!important;
+}
+#content > .list:has(> .conversation) .time{
+  padding:4px 7px!important;border-radius:8px!important;background:#f0f5fb!important;
+  color:#8291a4!important;font-size:10px!important;font-weight:750!important;
+}
+#content > .list:has(> .conversation) .preview{
+  margin-top:7px!important;color:#78899e!important;font-size:12px!important;line-height:1.4!important;
+}
+html[data-ls-theme="dark"] #content > .list:has(> .conversation) > .conversation{
+  border-color:#34465d!important;background:linear-gradient(145deg,#1d2c40,#18263a)!important;
+  box-shadow:0 8px 20px #0002,inset 0 1px 0 rgba(255,255,255,.035)!important;
+}
+html[data-ls-theme="dark"] #content > .list:has(> .conversation) > .conversation:hover{
+  border-color:#49627e!important;background:linear-gradient(145deg,#24374e,#1b2b40)!important;
+  box-shadow:0 12px 25px #0003!important;
+}
+html[data-ls-theme="dark"] #content > .list:has(> .conversation) .avatar{
+  border-color:#26384d!important;box-shadow:0 0 0 1px #40546b,0 5px 14px #0004!important;
+}
+html[data-ls-theme="dark"] #content > .list:has(> .conversation) .line1 strong{color:#edf4fc!important}
+html[data-ls-theme="dark"] #content > .list:has(> .conversation) .time{background:#293b51!important;color:#afc0d3!important}
+html[data-ls-theme="dark"] #content > .list:has(> .conversation) .preview{color:#a8b8cc!important}
+@media(max-width:560px){
+  #content > .list:has(> .conversation){gap:9px!important;padding:1px!important}
+  #content > .list:has(> .conversation) > .conversation{
+    min-height:82px!important;padding:12px 12px!important;gap:11px!important;border-radius:18px!important;
+  }
+  #content > .list:has(> .conversation) .avatar{width:53px!important;height:53px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #content > .list:has(> .conversation) > .conversation{transition:none!important}
+  #content > .list:has(> .conversation) > .conversation:hover{transform:none!important}
+}
+
 </style></head><body>
 <div class="messages-page-title">Mensagens</div>
 <main><p class="muted">Suas conversas, cada uma no seu espaço.</p>
