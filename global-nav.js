@@ -288,19 +288,29 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
       const compactStyle=document.createElement('style');
       compactStyle.id='lsCompactHeaderStyle';
       compactStyle.textContent=`
+        /* Cabeçalho interno: três colunas equilibradas, iguais ao princípio da home. */
         html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)){
-          position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
-          min-height:58px!important;height:58px!important;padding:6px 10px!important;gap:0!important;
+          position:relative!important;display:grid!important;
+          grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr)!important;
+          grid-template-rows:minmax(44px,auto)!important;
+          align-items:center!important;justify-content:initial!important;
+          min-height:58px!important;height:auto!important;
+          padding:7px clamp(12px,2.4vw,22px)!important;column-gap:12px!important;
           border-radius:0 0 16px 16px!important;overflow:visible!important;
         }
         html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header))>.logo,
-        html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header))>.brand{display:none!important}
-        html.ls-compact-header :is(.logo,.brand,.menu-logo,.menu-brand,.footer-logo,.ls-menu-brand){display:none!important}
-        html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)) :where(.header-actions,.top-actions,.actions){display:contents!important}
+        html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header))>.brand,
+        html.ls-compact-header :is(.logo,.brand,.menu-logo,.menu-brand,.footer-logo,.ls-menu-brand){
+          display:none!important;visibility:hidden!important
+        }
+        html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)) :where(.header-actions,.top-actions,.actions){
+          position:static!important;display:contents!important
+        }
         html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header))>.ls-header-promo{
-          position:absolute!important;left:10px!important;top:50%!important;transform:translateY(-50%)!important;
+          position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+          transform:none!important;grid-column:1!important;grid-row:1!important;justify-self:start!important;align-self:center!important;
           display:flex!important;align-items:center!important;justify-content:flex-start!important;
-          width:calc(50% - 38px)!important;max-width:280px!important;min-width:0!important;height:42px!important;
+          width:100%!important;max-width:280px!important;min-width:0!important;height:42px!important;
           margin:0!important;padding:5px 9px!important;box-sizing:border-box!important;overflow:hidden!important;
           border:1px solid rgba(112,164,220,.3)!important;border-radius:13px!important;
           background:linear-gradient(115deg,rgba(48,91,137,.17),rgba(107,153,199,.07))!important;
@@ -316,10 +326,11 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
         html[data-ls-theme="dark"].ls-compact-header .ls-header-promo-title{color:#e4edf8!important}
         html[data-ls-theme="dark"].ls-compact-header .ls-header-promo-kicker{color:#8fc6ff!important}
         html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)) :is(button#openMenu,button.menu-btn,button.menu,button.menu-button,button.ls-global-menu-btn,button#lsGlobalMenuButton){
-          position:absolute!important;left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;
-          transform:translate(-50%,-50%)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
-          width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
-          margin:0!important;padding:0!important;flex:0 0 40px!important;place-self:auto!important;z-index:3!important;
+          position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+          transform:none!important;grid-column:2!important;grid-row:1!important;justify-self:center!important;align-self:center!important;
+          display:inline-flex!important;align-items:center!important;justify-content:center!important;
+          width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+          margin:0!important;padding:0!important;flex:0 0 44px!important;z-index:3!important;
         }
         html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)) :is(button#openMenu,button.menu-btn,button.menu,button.menu-button,button.ls-global-menu-btn,button#lsGlobalMenuButton)::before{
           content:""!important;position:absolute!important;left:50%!important;top:50%!important;width:18px!important;height:2px!important;
@@ -327,13 +338,13 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
           box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor!important;transform:translate(-50%,-50%)!important;
         }
         html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)) :is(button#openMenu,button.menu-btn,button.menu,button.menu-button,button.ls-global-menu-btn,button#lsGlobalMenuButton)::after{content:none!important;display:none!important}
-        /* Cabeçalho interno: marca promocional à esquerda e menu no centro geométrico. */
-        html.ls-compact-header :where(header.top,header.header,.topbar,.top,.header){position:relative!important;display:block!important;overflow:visible!important}
-        html.ls-compact-header :where(header.top,header.header,.topbar,.top,.header) :is(.header-actions,.top-actions,.actions){position:static!important;display:contents!important}
-        html.ls-compact-header header.top button#openMenu,html.ls-compact-header header.header>.header-actions>button#openMenu,html.ls-compact-header .topbar button#lsGlobalMenuButton,html.ls-compact-header .top button#lsGlobalMenuButton,html.ls-compact-header .header button#lsGlobalMenuButton{position:absolute!important;left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;margin:0!important;z-index:6!important}
-        html.ls-compact-header :where(header.top,header.header,.topbar,.top,.header) :is(#openMenu,#lsGlobalMenuButton,.menu-btn,.menu,.menu-button){position:absolute!important;left:50%!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;margin:0!important;z-index:5!important}
-        html.ls-compact-header :where(header.top,header.header,.topbar,.top,.header)>.ls-header-promo{width:calc(50% - 58px)!important;max-width:calc(50% - 58px)!important;right:auto!important;}
-        html.ls-compact-header :where(header.top,header.header,.topbar,.top,.header) :is(.brand,.logo,.site-logo,.header-logo,.linkstory-logo){display:none!important;visibility:hidden!important}
+        @media(max-width:420px){
+          html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)){column-gap:8px!important;padding-left:10px!important;padding-right:10px!important;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr)!important}
+          html.ls-compact-header :where(.topbar,.top,.header,body>header:not(.chat-header)) :is(button#openMenu,button.menu-btn,button.menu,button.menu-button,button.ls-global-menu-btn,button#lsGlobalMenuButton){width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}
+          html.ls-compact-header .ls-header-promo{padding:4px 6px!important}
+          html.ls-compact-header .ls-header-promo-mark{flex-basis:24px!important;width:24px!important;height:24px!important;margin-right:5px!important}
+          html.ls-compact-header .ls-header-promo-title{font-size:9px!important}
+        }
         html[data-ls-theme="dark"] body .card{background:linear-gradient(145deg,#223247,#182330)!important;border-color:#344255!important;color:#edf3fa!important}
         html[data-ls-theme="dark"] body .empty-list,html[data-ls-theme="dark"] body .empty-state{background:#182330!important;border-color:#344255!important;color:#b8c7d8!important}
         html[data-ls-theme="dark"] body .empty-list strong,html[data-ls-theme="dark"] body .empty-state strong{color:#edf3fa!important}
