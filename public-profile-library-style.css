@@ -223,3 +223,7 @@ html[data-ls-theme="dark"] body:has(#profilePhotosSection) .empty strong{color:#
 @media(prefers-reduced-motion:reduce){
  body:has(#profilePhotosSection) .profile-photo,body:has(#profilePhotosSection) .profile-tab{transition:none!important}
 }
+
+/* Ajuste de enquadramento exclusivo do avatar ReportT_A. */
+body:has(#profilePhotosSection) .avatar.avatar-report-ta{overflow:hidden!important;border-radius:50%!important;isolation:isolate!important}
+body:has(#profilePhotosSection) .avatar.avatar-report-ta img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center center!important;border-radius:50%!important;transform:scale(1.2)!important;transform-origin:center!important}
