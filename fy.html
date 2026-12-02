@@ -847,7 +847,7 @@ html[data-ls-theme="dark"] #composeDialog .compose-media-preview:not(:empty){bac
 <div id="mediaPreview" class="composer-preview"></div>
 <div class="composer-mention-box" id="postMentionBox" hidden><input id="postMention" autocomplete="off" placeholder="Buscar pessoa por @usuário"><div id="postMentionResults" class="mention-results"></div></div>
 <div class="composer-toolbar"><button type="button" class="composer-tool" data-pick="postMedia" aria-label="Adicionar imagem ou vídeo" title="Adicionar imagem ou vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></button><button type="button" class="composer-tool" data-mention="postMentionBox" aria-label="Marcar pessoa" title="Marcar pessoa"><span>@</span></button><span class="composer-hint">Imagem, vídeo ou texto</span></div>
-<input id="postMedia" class="composer-file-input" type="file" accept="image/*,video/mp4,video/webm,video/quicktime">
+<input id="postMedia" class="composer-file-input" type="file" accept="image/*,video/*">
 </section>
 <section class="composer-stream" id="ideaPanel" data-compose-panel="idea" hidden>
 <div class="composer-author"><div class="avatar">✧</div><span>Ideia procurando criador</span></div>
@@ -861,10 +861,10 @@ html[data-ls-theme="dark"] #composeDialog .compose-media-preview:not(:empty){bac
 <section class="composer-stream composer-video-stream" id="videoPanel" data-compose-panel="video" hidden>
 <div class="composer-author"><div class="avatar">▶</div><span>Novo vídeo</span></div>
 <div class="video-drop-area" id="videoDropArea"><span>Escolha um vídeo para compartilhar</span><button type="button" class="composer-tool" data-pick="videoMedia" aria-label="Selecionar vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></button></div>
-<div id="videoMediaPreview" class="composer-preview"></div>
+<div id="videoMediaPreview" class="composer-preview"></div><div class="video-file-info" id="videoFileInfo">Vídeos originais, sem compressão · até 50 MB</div><div class="video-upload-progress" id="videoUploadProgress" hidden><div class="video-upload-meta"><span id="videoUploadLabel">Preparando envio…</span><strong id="videoUploadPercent">0%</strong></div><div class="video-upload-track"><span id="videoUploadBar"></span></div></div>
 <textarea id="videoBody" maxlength="2000" placeholder="Adicione uma legenda…" aria-label="Legenda do vídeo"></textarea>
 <div class="composer-toolbar"><button type="button" class="composer-tool" data-pick="videoMedia" aria-label="Selecionar vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></button><span class="composer-hint">Vídeos de até 40 segundos</span></div>
-<input id="videoMedia" class="composer-file-input" type="file" accept="video/mp4,video/webm,video/quicktime" required>
+<input id="videoMedia" class="composer-file-input" type="file" accept="video/*" required>
 </section>
 </form></dialog>
 <dialog id="commentsDialog" class="comments-screen"><div class="comments-screen-head"><button class="comments-back" type="button" data-close="commentsDialog" aria-label="Voltar">‹</button><strong>Comentários</strong><span></span></div><section id="commentPostContext" class="comment-post-context" hidden></section><div id="commentList" class="comment-list" aria-live="polite"></div><form id="commentForm" class="comment-composer"><div class="comment-compose-avatar" id="commentComposeAvatar">LS</div><div class="comment-compose-field"><div id="commentReplyingTo" class="comment-replying-to" hidden></div><label class="sr-only" for="commentBody">Escreva sua resposta</label><textarea id="commentBody" maxlength="1000" required placeholder="Escreva sua resposta…" aria-label="Escreva sua resposta"></textarea><div class="comment-compose-actions"><small>Até 1.000 caracteres</small><button type="submit" id="sendComment">Responder</button></div></div></form></dialog>
@@ -894,7 +894,7 @@ html[data-ls-theme="dark"] #composeDialog .compose-media-preview:not(:empty){bac
 <div class="modal-actions"><button type="button" class="btn" data-close="reportDialog">Cancelar</button><button type="submit" class="btn primary" id="sendReport">Enviar denúncia</button></div>
 </form></dialog>
 <div class="toast" id="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.3.1/dist/tus.min.js"></script>
 <script src="auth.js"></script>
 <script src="verification.js?v=20261109-2"></script>
 <script src="guard.js"></script>
@@ -1123,4 +1123,32 @@ html[data-ls-theme="light"] .post-menu button{color:#24364d}
 .feed-video-shell.controls-visible .video-sound-hint{opacity:0}
 @media(hover:hover){.feed-video-shell:hover .feed-video-controls{opacity:1;pointer-events:auto}.feed-video-shell:hover .video-sound-hint{opacity:0}}
 @media(prefers-reduced-motion:reduce){.feed-video-controls,.feed-video-controls button,.video-sound-hint{transition:none}}
+</style>
+<style id="linkstory-video-publish-workspace-v2">
+#composeDialog #videoPanel{width:100%;max-width:760px;height:100%;margin:0 auto;padding:clamp(10px,2.2vh,22px) clamp(14px,4vw,28px) calc(12px + env(safe-area-inset-bottom));overflow:hidden;display:flex;flex-direction:column;gap:clamp(7px,1.5vh,14px)}
+#composeDialog #videoPanel[hidden]{display:none!important}
+#composeDialog #videoPanel .composer-author{flex:0 0 auto;margin:0 0 2px}
+#composeDialog #videoPanel .video-drop-area{flex:1 1 150px;min-height:104px;max-height:24dvh;border:1px dashed var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(22,132,237,.08),transparent 62%);gap:10px}
+#composeDialog #videoPanel .video-drop-area .composer-tool{width:48px;height:48px;border-radius:50%;background:#1684ed;color:#fff}
+#composeDialog #videoPanel .video-drop-area .composer-tool svg{width:25px;height:25px;stroke:currentColor}
+#composeDialog #videoMediaPreview{flex:0 1 auto;min-height:0;max-height:36dvh;margin:0;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:16px}
+#composeDialog #videoMediaPreview:empty{display:none}
+#composeDialog #videoMediaPreview video{display:block;width:100%;height:auto;max-height:36dvh;object-fit:contain;border-radius:16px;background:#05080e}
+#composeDialog .video-file-info{flex:0 0 auto;min-height:18px;color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#composeDialog .video-upload-progress{flex:0 0 auto;display:grid;gap:7px;padding:10px 12px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+#composeDialog .video-upload-progress[hidden]{display:none}
+#composeDialog .video-upload-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted)}
+#composeDialog .video-upload-meta strong{color:#1684ed;font-variant-numeric:tabular-nums}
+#composeDialog .video-upload-track{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+#composeDialog .video-upload-track span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#1684ed,#58b5ff);transition:width .16s linear}
+#composeDialog #videoBody{flex:0 1 90px;min-height:58px;max-height:100px;resize:none;padding:9px 0;font-size:16px;line-height:1.4;overflow:auto}
+#composeDialog #videoPanel .composer-toolbar{flex:0 0 auto;margin:0;padding:9px 0 0}
+#composeDialog #videoPanel .composer-hint{margin-left:auto}
+#composeDialog .composer-topbar{padding-top:env(safe-area-inset-top);height:calc(58px + env(safe-area-inset-top));min-height:calc(58px + env(safe-area-inset-top))}
+#composeDialog .composer-page{height:100dvh;min-height:0;overflow:hidden}
+#composeDialog .composer-submit{min-width:94px}
+#composeDialog .composer-submit:disabled{opacity:.58}
+#composeDialog .composer-back{width:40px;height:40px;border-radius:50%;font-size:30px}
+@media(max-height:650px){#composeDialog #videoPanel{gap:6px;padding-top:7px}#composeDialog #videoPanel .video-drop-area{min-height:78px}#composeDialog #videoMediaPreview,#composeDialog #videoMediaPreview video{max-height:29dvh}#composeDialog #videoBody{min-height:48px;max-height:72px}}
+@media(prefers-reduced-motion:reduce){#composeDialog .video-upload-track span{transition:none}}
 </style>
