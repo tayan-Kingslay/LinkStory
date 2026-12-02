@@ -166,7 +166,7 @@ async function publishPost(e){
  if(type==='idea'&&!idea)return toast('Dê um título para sua ideia.');
  if(type==='idea'&&!body&&!file&&!oldMedia)return toast('Descreva sua ideia ou adicione uma imagem de referência.');
  if(type==='video'&&!file&&!oldMedia)return toast('Selecione o vídeo que deseja publicar.');
- if(type==='video'&&file&&!file.type.startsWith('video/'))return toast('Selecione um arquivo de vídeo.');
+ if(type==='video'&&file&&!file.type.startsWith('video/')&&!/\\.(mp4|mov|m4v|webm|3gp|mkv)$/i.test(file.name))return toast('Selecione um arquivo de vídeo compatível.');
  if(type==='idea'&&file&&!file.type.startsWith('image/'))return toast('A referência da ideia deve ser uma imagem.');
  if(file&&(file.type.startsWith('video/')||/\\.(mp4|mov|m4v|webm|3gp|mkv)$/i.test(file.name))){try{const duration=await videoDuration(file);if(!Number.isFinite(duration)||duration>40)return toast('Os vídeos do LinkStory podem ter no máximo 40 segundos.')}catch(error){return toast(error.message)}}
  const button=$('publishPost');button.disabled=true;button.textContent=editing?'Salvando…':'Publicando…';let uploaded=null;
