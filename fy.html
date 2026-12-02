@@ -1104,15 +1104,23 @@ html[data-ls-theme="light"] .post-menu button{color:#24364d}
 .edit-media-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}
 .edit-remove-media{border:1px solid rgba(220,55,78,.28);border-radius:999px;background:rgba(220,55,78,.08);color:#d9435b;padding:9px 13px;font-weight:750}
 </style>
-<style id="linkstory-video-controls-v2">
-.feed-video-controls{gap:12px;padding:42px 14px 16px;align-items:center;justify-content:center;flex-wrap:wrap}
-.feed-video-controls button{width:48px;height:48px;flex:0 0 48px;border:1px solid rgba(255,255,255,.24);border-radius:16px;background:rgba(12,20,34,.82);box-shadow:0 5px 20px rgba(0,0,0,.22);font-size:21px;line-height:1;transition:background .18s ease,transform .18s ease}
-.feed-video-controls button:active{transform:scale(.94);background:rgba(40,115,220,.92)}
-.feed-video-controls button[data-video-action="toggle"]{width:54px;height:54px;flex-basis:54px;border-radius:18px;background:rgba(35,112,220,.92);font-size:23px}
-.feed-video-controls button[data-video-action="mute"]{font-size:19px}
-.feed-video-controls button small{display:block;margin-top:1px;font-size:9px;font-weight:800}
-.video-sound-hint{position:absolute;right:12px;top:12px;padding:7px 10px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(10,16,28,.65);color:white;font-size:11px;font-weight:650;opacity:0;pointer-events:none;transition:opacity .18s ease}
-.feed-video-shell:not(.controls-visible) .video-sound-hint{opacity:1}
+<style id="linkstory-video-controls-v3">
+.feed-video-shell{isolation:isolate;border-radius:16px;background:#05080e;overflow:hidden;touch-action:pan-y}
+.feed-video-shell .media{display:block;width:100%;border-radius:16px}
+.feed-video-controls{position:absolute;inset:auto 0 0;z-index:3;display:flex;align-items:center;justify-content:center;gap:clamp(17px,4vw,30px);min-height:92px;padding:34px 16px 15px;background:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.22) 28%,rgba(0,0,0,.76) 100%);opacity:0;pointer-events:none;transition:opacity .2s ease}
+.feed-video-shell.controls-visible .feed-video-controls{opacity:1;pointer-events:auto}
+.feed-video-controls button{appearance:none;display:grid;place-items:center;flex:0 0 auto;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:rgba(10,15,24,.34);color:#fff;box-shadow:none;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .16s ease,background .16s ease}
+.feed-video-controls button:active{transform:scale(.9);background:rgba(255,255,255,.2)}
+.feed-video-controls button svg{display:block;width:25px;height:25px;overflow:visible}
+.feed-video-controls button.video-skip{width:39px;height:39px;background:transparent}
+.feed-video-controls button.video-skip svg{width:35px;height:35px}
+.feed-video-controls button.video-play-toggle{width:49px;height:49px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35)}
+.feed-video-controls button.video-play-toggle svg{width:25px;height:25px}
+.feed-video-controls button.video-mute-toggle{position:absolute;right:14px;bottom:18px;width:37px;height:37px;background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.18)}
+.feed-video-controls button.video-mute-toggle svg{width:20px;height:20px}
+.video-sound-hint{position:absolute;right:12px;top:12px;z-index:2;padding:6px 9px;border:1px solid rgba(255,255,255,.15);border-radius:999px;background:rgba(0,0,0,.42);color:#fff;font-size:10px;font-weight:650;opacity:0;pointer-events:none;transition:opacity .2s ease;backdrop-filter:blur(10px)}
+.feed-video-shell:not(.controls-visible) .video-sound-hint{opacity:.72}
 .feed-video-shell.controls-visible .video-sound-hint{opacity:0}
-@media(hover:hover){.feed-video-shell:hover .video-sound-hint{opacity:0}}
+@media(hover:hover){.feed-video-shell:hover .feed-video-controls{opacity:1;pointer-events:auto}.feed-video-shell:hover .video-sound-hint{opacity:0}}
+@media(prefers-reduced-motion:reduce){.feed-video-controls,.feed-video-controls button,.video-sound-hint{transition:none}}
 </style>
