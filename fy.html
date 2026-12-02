@@ -859,11 +859,13 @@ html[data-ls-theme="dark"] #composeDialog .compose-media-preview:not(:empty){bac
 <input id="ideaMedia" class="composer-file-input" type="file" accept="image/*">
 </section>
 <section class="composer-stream composer-video-stream" id="videoPanel" data-compose-panel="video" hidden>
-<div class="composer-author"><div class="avatar">▶</div><span>Novo vídeo</span></div>
-<div class="video-drop-area" id="videoDropArea"><span>Escolha um vídeo para compartilhar</span><button type="button" class="composer-tool" data-pick="videoMedia" aria-label="Selecionar vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></button></div>
-<div id="videoMediaPreview" class="composer-preview"></div><div class="video-file-info" id="videoFileInfo">Vídeos originais, sem compressão · até 50 MB</div><div class="video-upload-progress" id="videoUploadProgress" hidden><div class="video-upload-meta"><span id="videoUploadLabel">Preparando envio…</span><strong id="videoUploadPercent">0%</strong></div><div class="video-upload-track"><span id="videoUploadBar"></span></div></div>
-<textarea id="videoBody" maxlength="2000" placeholder="Adicione uma legenda…" aria-label="Legenda do vídeo"></textarea>
-<div class="composer-toolbar"><button type="button" class="composer-tool" data-pick="videoMedia" aria-label="Selecionar vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></button><span class="composer-hint">Vídeos de até 40 segundos</span></div>
+<div class="video-composer-identity"><div class="composer-author"><div class="avatar" id="videoComposerAvatar">▶</div><span id="videoComposerUsername">Novo vídeo</span></div><span class="video-composer-note">Vídeo · até 40 segundos</span></div>
+<div class="video-compose-caption"><textarea id="videoBody" maxlength="2000" placeholder="O que está acontecendo?" aria-label="Legenda do vídeo"></textarea></div>
+<div class="video-drop-area" id="videoDropArea"><span>Adicione um vídeo à publicação</span><button type="button" class="composer-tool" data-pick="videoMedia" aria-label="Escolher vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z"/></svg></button></div>
+<div id="videoMediaPreview" class="composer-preview"></div><div class="video-file-info" id="videoFileInfo">Arquivo original · sem compressão</div>
+<div class="video-upload-progress" id="videoUploadProgress" hidden><div class="video-upload-meta"><span id="videoUploadLabel">Preparando envio…</span><strong id="videoUploadPercent">0%</strong></div><div class="video-upload-track"><span id="videoUploadBar"></span></div></div>
+<div class="composer-mention-box" id="videoMentionBox" hidden><input id="videoMention" autocomplete="off" placeholder="Buscar pessoa por @usuário"><div id="videoMentionResults" class="mention-results"></div></div>
+<div class="video-compose-tools"><button type="button" class="video-compose-tool" data-pick="videoMedia" aria-label="Trocar vídeo"><svg viewBox="0 0 24 24"><path d="M4 7h16M7 4l-3 3 3 3M17 14l3 3-3 3M4 17h16"/></svg><span>Vídeo</span></button><button type="button" class="video-compose-tool" data-mention="videoMentionBox" aria-label="Marcar pessoas"><span class="video-at">@</span><span>Marcar pessoas</span></button></div>
 <input id="videoMedia" class="composer-file-input" type="file" accept="video/*" required>
 </section>
 </form></dialog>
@@ -1155,4 +1157,54 @@ html[data-ls-theme="light"] .post-menu button{color:#24364d}
 .feed-video-shell .feed-video.media{display:block;width:100%;height:auto;max-height:none;object-fit:contain;aspect-ratio:auto}
 #composeDialog #videoMediaPreview video{width:100%;height:auto;max-height:36dvh;object-fit:contain;aspect-ratio:auto}
 @media(max-height:650px){#composeDialog #videoMediaPreview video{max-height:29dvh}}
+</style><style id="linkstory-x-inspired-video-composer-v3">
+#composeDialog.composer-workspace{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:hidden!important;background:var(--page,#fff)!important;color:var(--text,#17263a)!important}
+#composeDialog.composer-workspace::backdrop{background:rgba(0,0,0,.58)!important;backdrop-filter:blur(8px)}
+#composeDialog .composer-page{height:100dvh!important;min-height:0!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
+#composeDialog .composer-topbar{flex:0 0 calc(58px + env(safe-area-inset-top))!important;height:calc(58px + env(safe-area-inset-top))!important;min-height:calc(58px + env(safe-area-inset-top))!important;padding:calc(8px + env(safe-area-inset-top)) 16px 8px!important;display:grid!important;grid-template-columns:42px 1fr auto!important;align-items:center!important;gap:12px!important;background:var(--panel,#fff)!important;border-bottom:1px solid var(--line)!important}
+#composeDialog .composer-topbar strong{font-size:16px!important;font-weight:800!important;text-align:center}
+#composeDialog .composer-back{width:40px!important;height:40px!important;border:0!important;border-radius:50%!important;background:transparent!important;color:var(--text)!important;font-size:30px!important}
+#composeDialog .composer-submit{min-width:82px!important;height:40px!important;padding:0 17px!important;border:0!important;border-radius:999px!important;background:#1684ed!important;color:#fff!important;font-size:14px!important;font-weight:800!important}
+#composeDialog .composer-stream{min-height:0!important;flex:1 1 auto!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:18px 18px calc(18px + env(safe-area-inset-bottom))!important}
+#composeDialog .composer-stream[hidden]{display:none!important}
+#composeDialog .composer-video-stream{display:flex!important;flex-direction:column!important;gap:12px!important}
+#composeDialog .composer-video-stream[hidden]{display:none!important}
+#composeDialog .video-composer-identity{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#composeDialog .video-composer-note{font-size:11px;color:var(--muted);white-space:nowrap}
+#composeDialog .video-compose-caption textarea{display:block;width:100%;min-height:76px;max-height:150px;resize:vertical;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:17px;line-height:1.45;padding:12px 0}
+#composeDialog .video-drop-area{flex:1 0 150px;min-height:130px;max-height:22dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:1px dashed var(--line);border-radius:17px;background:rgba(120,145,180,.055);color:var(--muted);font-size:13px}
+#composeDialog .video-drop-area[hidden]{display:none!important}
+#composeDialog #videoMediaPreview{width:100%;min-height:0;max-height:54dvh;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:17px;background:#05080e}
+#composeDialog #videoMediaPreview:empty{display:none}
+#composeDialog #videoMediaPreview video{display:block;width:100%;height:auto;max-height:54dvh;object-fit:contain;border-radius:17px;background:#05080e}
+#composeDialog .video-file-info{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#composeDialog .video-compose-tools{display:flex;align-items:center;gap:9px;padding-top:4px}
+#composeDialog .video-compose-tool{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 13px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);font-size:12px;font-weight:750}
+#composeDialog .video-compose-tool svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#composeDialog .video-at{font-size:18px;color:#1684ed;font-weight:800}
+#composeDialog .video-upload-progress{flex:0 0 auto}
+#composeDialog .composer-mention-box{width:100%}
+@media(max-height:700px){#composeDialog .composer-stream{padding-top:12px!important;gap:8px!important}#composeDialog #videoMediaPreview,#composeDialog #videoMediaPreview video{max-height:43dvh}#composeDialog .video-drop-area{min-height:95px}}
+html[data-ls-theme="dark"] #composeDialog.composer-workspace{background:#080b10!important;color:#f2f5fa!important}
+html[data-ls-theme="dark"] #composeDialog .composer-topbar{background:#080b10!important}
+html[data-ls-theme="dark"] #composeDialog .video-drop-area{background:#101720!important;border-color:#334253!important}
+html[data-ls-theme="dark"] #composeDialog .video-compose-tool{border-color:#334253!important;color:#e7eef8!important}
+</style>
+<style id="linkstory-feed-video-minimal-v4">
+.feed-video-shell{position:relative!important;overflow:hidden!important;border-radius:16px!important;background:#05080e!important}
+.feed-video-shell .feed-video{display:block!important;width:100%!important;height:auto!important;max-height:76vh!important;object-fit:contain!important;aspect-ratio:auto!important;background:#05080e!important}
+.feed-video-controls{position:absolute!important;inset:auto 0 0!important;z-index:4!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;min-height:54px!important;padding:22px 12px 9px!important;background:linear-gradient(180deg,transparent,rgba(0,0,0,.66))!important;opacity:0!important;pointer-events:none!important;transition:opacity .18s ease!important}
+.feed-video-shell.controls-visible .feed-video-controls{opacity:1!important;pointer-events:auto!important}
+.feed-video-controls .video-control-main{display:flex;align-items:center;gap:8px;color:#fff;font-size:12px;font-variant-numeric:tabular-nums}
+.feed-video-controls .video-control-expanded{display:flex;align-items:center;gap:5px;opacity:0;transition:opacity .15s ease}
+.feed-video-shell.controls-visible .video-control-expanded{opacity:1}
+.feed-video-controls button{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;padding:0!important;border:0!important;border-radius:50%!important;background:rgba(0,0,0,.34)!important;color:#fff!important;box-shadow:none!important;backdrop-filter:blur(10px)!important}
+.feed-video-controls button.video-play-toggle{width:30px!important;height:30px!important}
+.feed-video-controls button.video-skip{width:32px!important;height:32px!important;background:transparent!important}
+.feed-video-controls button.video-skip svg{width:29px!important;height:29px!important}
+.feed-video-controls button.video-mute-toggle{width:34px!important;height:34px!important}
+.feed-video-controls button svg{width:20px!important;height:20px!important}
+.feed-video-shell .video-sound-hint{display:none!important}
+@media(hover:hover){.feed-video-shell:hover .feed-video-controls{opacity:1!important;pointer-events:auto!important}.feed-video-shell:hover .video-control-expanded{opacity:1!important}}
+@media(prefers-reduced-motion:reduce){.feed-video-controls,.feed-video-controls .video-control-expanded{transition:none!important}}
 </style>
