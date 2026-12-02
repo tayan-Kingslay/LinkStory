@@ -874,6 +874,8 @@ html[data-ls-theme="dark"] #composeDialog .compose-media-preview:not(:empty){bac
 <button class="comment-action" data-comment-action="share"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Compartilhar</span></button>
 <button class="comment-action danger" data-comment-action="report"><svg viewBox="0 0 24 24"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.9 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg><span>Denunciar</span></button>
 </div></dialog>
+<dialog id="actionConfirmDialog" class="ls-native-replacement"><div class="ls-confirm-mark">!</div><h2 id="actionConfirmTitle">Confirmar ação</h2><p id="actionConfirmDescription"></p><div class="ls-confirm-actions"><button type="button" id="actionConfirmCancel">Cancelar</button><button type="button" id="actionConfirmOk">Confirmar</button></div></dialog>
+<dialog id="commentEditDialog" class="ls-native-replacement ls-edit-dialog"><form id="commentEditForm"><div class="ls-dialog-eyebrow">SEU COMENTÁRIO</div><h2>Editar comentário</h2><textarea id="commentEditText" maxlength="1000" required placeholder="Escreva seu comentário…"></textarea><div class="ls-confirm-actions"><button type="button" data-close="commentEditDialog">Cancelar</button><button type="submit" id="saveCommentEdit">Salvar alterações</button></div></form></dialog>
 <dialog id="reportDialog" class="report-dialog"><div class="modal-head"><strong>Denunciar conteúdo</strong><button class="close" data-close="reportDialog" aria-label="Fechar">×</button></div><form class="modal-body" id="reportForm">
 <p style="margin:0 0 13px;color:#64758a;font-size:12px">Selecione o motivo que melhor descreve o problema. A denúncia será enviada em particular para análise.</p>
 <div class="report-options">
@@ -1089,4 +1091,16 @@ html[data-ls-theme="dark"] #composeDialog .composer-topbar,html[data-theme="dark
 html[data-ls-theme="light"] .post-menu{background:#fff;border-color:#dce6f1}
 html[data-ls-theme="light"] .post-menu button{color:#24364d}
 @media(hover:hover){.feed-video-shell:hover .feed-video-controls{opacity:1;pointer-events:auto}}
+</style>
+<style id="linkstory-custom-action-screens">
+.ls-native-replacement{width:min(440px,calc(100% - 32px));border:1px solid var(--line);border-radius:24px;padding:26px;background:var(--panel);color:var(--text);box-shadow:0 24px 80px rgba(0,0,0,.28)}
+.ls-native-replacement::backdrop{background:rgba(5,12,24,.58);backdrop-filter:blur(9px)}
+.ls-native-replacement h2{margin:8px 0;font-size:21px;letter-spacing:-.03em}.ls-native-replacement p{margin:0;color:var(--muted);line-height:1.55;font-size:14px}
+.ls-confirm-mark{width:42px;height:42px;border-radius:14px;background:rgba(45,125,235,.12);color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:20px}
+.ls-confirm-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}.ls-confirm-actions button{min-height:44px;padding:0 17px;border:1px solid var(--line);border-radius:13px;background:transparent;color:var(--text);font-weight:750}
+.ls-confirm-actions #actionConfirmOk,.ls-confirm-actions #saveCommentEdit{background:var(--blue);color:#09203e;border-color:transparent}.ls-confirm-actions #actionConfirmOk.danger{background:#d93852;color:white}
+.ls-edit-dialog form{display:grid;gap:14px}.ls-dialog-eyebrow{font-size:10px;letter-spacing:.12em;color:var(--muted);font-weight:850}.ls-edit-dialog textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line);border-radius:15px;padding:14px;background:rgba(120,145,180,.08);color:var(--text);outline:none}
+.edit-existing-media{display:grid;gap:10px;margin:12px 0}.edit-existing-media img,.edit-existing-media video{display:block;width:min(100%,420px);max-height:320px;object-fit:contain;border-radius:16px;background:#080d16}
+.edit-media-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}
+.edit-remove-media{border:1px solid rgba(220,55,78,.28);border-radius:999px;background:rgba(220,55,78,.08);color:#d9435b;padding:9px 13px;font-weight:750}
 </style>
