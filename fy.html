@@ -837,25 +837,29 @@ html[data-ls-theme="dark"] #composeDialog .optional-tag{background:#26384d;color
 html[data-ls-theme="dark"] #composeDialog .compose-media-preview:not(:empty){background:#20334a;color:#c8d7e8}
 @media(max-width:560px){#composeDialog .compose-type-panel{padding:13px;border-radius:17px}#composeDialog .compose-panel-heading{gap:10px;margin-bottom:16px}#composeDialog .compose-panel-heading strong{font-size:15px}#composeDialog .compose-panel-icon{width:38px;height:38px;flex-basis:38px;border-radius:12px}}
 </style>
-<dialog id="composeDialog"><div class="modal-head"><strong>Nova publicação</strong><button class="close" data-close="composeDialog" aria-label="Fechar">×</button></div><form class="modal-body" id="composeForm">
- <div class="field compose-type-picker"><label for="postType">TIPO DE CONTEÚDO</label><select id="postType"><option value="post">Publicação</option><option value="idea">Ideia procurando criador</option><option value="video">Vídeo</option></select></div>
- <section class="compose-type-panel" id="postPanel" data-compose-panel="post">
-  <div class="compose-panel-heading"><span class="compose-panel-icon">✦</span><div><strong>Compartilhe com a comunidade</strong><small>Uma publicação para expressar o que você quiser.</small></div></div>
-  <div class="field"><label for="postBody">SEU TEXTO</label><textarea id="postBody" maxlength="2000" placeholder="O que você gostaria de compartilhar?"></textarea></div>
-  <div class="field"><label for="postMedia">ADICIONAR IMAGEM OU VÍDEO <span class="optional-tag">OPCIONAL</span></label><input id="postMedia" type="file" accept="image/*,video/mp4,video/webm,video/quicktime"><span class="file-note">Até 50 MB por arquivo. Vídeos com duração máxima de 40 segundos.</span><div id="mediaPreview" class="compose-media-preview"></div></div>
- </section>
- <section class="compose-type-panel" id="ideaPanel" data-compose-panel="idea" hidden>
-  <div class="compose-panel-heading idea-heading"><span class="compose-panel-icon">✧</span><div><strong>Apresente sua ideia</strong><small>Encontre pessoas para transformar seu projeto em realidade.</small></div></div>
-  <div class="field"><label for="ideaTitle">TÍTULO DA IDEIA</label><input id="ideaTitle" maxlength="120" placeholder="Dê um nome à sua ideia"></div>
-  <div class="field"><label for="ideaBody">DESCRIÇÃO DO PROJETO</label><textarea id="ideaBody" maxlength="2000" placeholder="Conte como é sua ideia, o que você imagina e quem gostaria de encontrar…"></textarea></div>
-  <div class="field"><label for="ideaMedia">IMAGEM DE REFERÊNCIA <span class="optional-tag">OPCIONAL</span></label><input id="ideaMedia" type="file" accept="image/*"><span class="file-note">Adicione uma imagem que ajude a visualizar sua ideia. Limite de 50 MB.</span><div id="ideaMediaPreview" class="compose-media-preview"></div></div>
- </section>
- <section class="compose-type-panel" id="videoPanel" data-compose-panel="video" hidden>
-  <div class="compose-panel-heading video-heading"><span class="compose-panel-icon">▶</span><div><strong>Publique seu vídeo</strong><small>Mostre seu conteúdo em movimento para a comunidade.</small></div></div>
-  <div class="field"><label for="videoBody">LEGENDA <span class="optional-tag">OPCIONAL</span></label><textarea id="videoBody" maxlength="2000" placeholder="Escreva uma legenda para seu vídeo…"></textarea></div>
-  <div class="field"><label for="videoMedia">SELECIONE SEU VÍDEO</label><input id="videoMedia" type="file" accept="video/mp4,video/webm,video/quicktime" required><span class="file-note">Vídeo obrigatório · Até 40 segundos · Limite de 50 MB.</span><div id="videoMediaPreview" class="compose-media-preview"></div></div>
- </section>
- <div class="modal-actions"><button type="button" class="btn" data-close="composeDialog">Cancelar</button><button type="submit" class="btn primary" id="publishPost">Publicar</button></div>
+<dialog id="composeDialog" class="composer-workspace">
+<div class="modal-head"><div class="workspace-title"><strong id="composerTitle">Nova publicação</strong><small id="composerSubtitle">Compartilhe com a comunidade</small></div><button class="close" data-close="composeDialog" aria-label="Fechar">×</button></div>
+<form class="modal-body" id="composeForm">
+<input type="hidden" id="postType" value="post">
+<section class="compose-type-panel" id="postPanel" data-compose-panel="post">
+<div class="compose-panel-heading"><span class="compose-panel-icon">✦</span><div><strong>Publicação</strong><small>Compartilhe um pensamento, uma imagem ou um vídeo.</small></div></div>
+<div class="field"><label for="postBody">O QUE VOCÊ QUER COMPARTILHAR?</label><textarea id="postBody" maxlength="2000" placeholder="Escreva sua publicação…"></textarea></div>
+<div class="mention-area"><label for="postMention">MARCAR PESSOA <span>@</span></label><input id="postMention" autocomplete="off" placeholder="Buscar por @nome de usuário"><div id="postMentionResults" class="mention-results"></div></div>
+<div class="field"><label for="postMedia">ADICIONAR IMAGEM OU VÍDEO <span class="optional-tag">OPCIONAL</span></label><input id="postMedia" type="file" accept="image/*,video/mp4,video/webm,video/quicktime"><span class="file-note">Vídeos de até 40 segundos.</span><div id="mediaPreview" class="compose-media-preview"></div></div>
+</section>
+<section class="compose-type-panel" id="ideaPanel" data-compose-panel="idea" hidden>
+<div class="compose-panel-heading idea-heading"><span class="compose-panel-icon">✧</span><div><strong>Ideia procurando criador</strong><small>Apresente o que imaginou e encontre quem possa construir isso com você.</small></div></div>
+<div class="field"><label for="ideaTitle">NOME DA IDEIA</label><input id="ideaTitle" maxlength="120" placeholder="Como sua ideia se chama?"></div>
+<div class="field"><label for="ideaBody">APRESENTE SUA IDEIA</label><textarea id="ideaBody" maxlength="2000" placeholder="Explique sua ideia, o que você já imaginou e que tipo de criador procura…"></textarea></div>
+<div class="mention-area"><label for="ideaMention">MARCAR PESSOA <span>@</span></label><input id="ideaMention" autocomplete="off" placeholder="Buscar por @nome de usuário"><div id="ideaMentionResults" class="mention-results"></div></div>
+<div class="field"><label for="ideaMedia">IMAGEM DO DESENHO OU REFERÊNCIA <span class="optional-tag">OPCIONAL</span></label><input id="ideaMedia" type="file" accept="image/*"><span class="file-note">Mostre um desenho seu ou uma imagem que ajude a explicar a ideia.</span><div id="ideaMediaPreview" class="compose-media-preview"></div></div>
+</section>
+<section class="compose-type-panel video-composer-panel" id="videoPanel" data-compose-panel="video" hidden>
+<div class="compose-panel-heading video-heading"><span class="compose-panel-icon">▶</span><div><strong>Publicar vídeo</strong><small>Um vídeo direto no feed, sem etapas desnecessárias.</small></div></div>
+<div class="field"><label for="videoMedia">SELECIONE O VÍDEO</label><input id="videoMedia" type="file" accept="video/mp4,video/webm,video/quicktime" required><span class="file-note">Até 40 segundos · limite de 50 MB.</span><div id="videoMediaPreview" class="compose-media-preview"></div></div>
+<div class="field"><label for="videoBody">LEGENDA <span class="optional-tag">OPCIONAL</span></label><textarea id="videoBody" maxlength="2000" placeholder="Adicione uma legenda…"></textarea></div>
+</section>
+<div class="modal-actions"><button type="button" class="btn" data-close="composeDialog">Cancelar</button><button type="submit" class="btn primary" id="publishPost">Publicar</button></div>
 </form></dialog>
 <dialog id="commentsDialog" class="comments-screen"><div class="comments-screen-head"><button class="comments-back" type="button" data-close="commentsDialog" aria-label="Voltar">‹</button><strong>Comentários</strong><span></span></div><section id="commentPostContext" class="comment-post-context" hidden></section><div id="commentList" class="comment-list" aria-live="polite"></div><form id="commentForm" class="comment-composer"><div class="comment-compose-avatar" id="commentComposeAvatar">LS</div><div class="comment-compose-field"><div id="commentReplyingTo" class="comment-replying-to" hidden></div><label class="sr-only" for="commentBody">Escreva sua resposta</label><textarea id="commentBody" maxlength="1000" required placeholder="Escreva sua resposta…" aria-label="Escreva sua resposta"></textarea><div class="comment-compose-actions"><small>Até 1.000 caracteres</small><button type="submit" id="sendComment">Responder</button></div></div></form></dialog>
 <dialog id="commentActionsDialog" class="comment-action-dialog"><div class="modal-head"><strong>Ações do comentário</strong><button class="close" data-close="commentActionsDialog" aria-label="Fechar">×</button></div><div class="comment-action-list">
@@ -993,4 +997,32 @@ html[data-ls-theme="dark"] .fy-header-title-only{color:#edf4fc!important}
 html[data-ls-theme="dark"] .actions .action[data-action="like"],html[data-ls-theme="dark"] .actions .action[data-action="like"].liked{color:#a9b8cc!important;background:transparent!important}
 html[data-ls-theme="dark"] .actions .action[data-action="like"] .action-icon svg path{fill:#a9b8cc!important;stroke:#a9b8cc!important}
 html[data-ls-theme="dark"] .actions .action[data-action="like"].liked .action-icon svg path{fill:#ff526b!important;stroke:#ff526b!important}
+</style>
+
+<style id="dedicated-composer-workspace">
+#composeDialog.composer-workspace{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:var(--bg,#f7f9fc);color:var(--text,#17263a);display:none;flex-direction:column;overflow:hidden}
+#composeDialog.composer-workspace[open]{display:flex!important}
+#composeDialog.composer-workspace::backdrop{background:transparent}
+#composeDialog.composer-workspace .modal-head{width:100%;min-height:76px;padding:14px max(18px,calc((100vw - 720px)/2));flex:none;background:var(--panel,#fff);border-bottom:1px solid var(--line,#e2e8f0)}
+#composeDialog .workspace-title{display:grid;gap:4px}.workspace-title strong{font-size:19px}.workspace-title small{font-size:12px;color:var(--muted,#66788d)}
+#composeDialog.composer-workspace .modal-body{width:min(720px,100%);margin:0 auto;flex:1;min-height:0;max-height:none;overflow-y:auto;padding:clamp(18px,4vw,34px) 18px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+#composeDialog .compose-type-panel{border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+#composeDialog .compose-panel-heading{padding-bottom:18px;margin-bottom:22px}
+#composeDialog .compose-panel-heading strong{font-size:20px}
+#composeDialog .field{margin-bottom:20px!important}
+#composeDialog .field textarea{min-height:155px!important}
+#composeDialog .mention-area{display:grid;gap:8px;margin:0 0 20px}
+#composeDialog .mention-area label{font-size:12px;font-weight:850;color:var(--muted,#66788d)}
+#composeDialog .mention-area label span{color:var(--blue,#0b72e7)}
+#composeDialog .mention-area input{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line,#dbe5ef);border-radius:13px;background:var(--panel,#fff);color:var(--text,#17263a);font:inherit}
+#composeDialog .mention-results{display:grid;gap:6px}
+#composeDialog .mention-result{display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);text-align:left}
+#composeDialog .mention-result img,.mention-avatar{width:34px;height:34px;flex:none;border-radius:50%;object-fit:cover;background:#eaf2fc;display:grid;place-items:center;font-weight:850}
+#composeDialog .mention-result span{display:grid;gap:2px}.mention-result strong{font-size:12px}.mention-result small{font-size:10px;color:var(--muted)}
+#composeDialog .modal-actions{position:sticky;bottom:0;margin:18px -18px -24px!important;padding:14px 18px calc(14px + env(safe-area-inset-bottom))!important;background:var(--panel,#fff)!important;border-top:1px solid var(--line)!important}
+#composeDialog .modal-actions .btn{min-height:48px;border-radius:13px}
+#composeDialog .compose-type-panel[hidden]{display:none!important}
+html[data-ls-theme="dark"] #composeDialog.composer-workspace{background:#0d1725;color:#edf3fa}
+html[data-ls-theme="dark"] #composeDialog.composer-workspace .modal-head,html[data-ls-theme="dark"] #composeDialog .modal-actions{background:#111e2e!important;border-color:#2a3b50!important}
+html[data-ls-theme="dark"] #composeDialog .mention-area input,html[data-ls-theme="dark"] #composeDialog .mention-result{background:#152438;color:#edf3fa;border-color:#344a63}
 </style>
