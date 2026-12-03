@@ -311,6 +311,19 @@ main#main{padding-top:24px!important}
 }
 html[data-ls-theme="dark"] .manga-bio .manga-description{color:#c0ccda}
 </style>
+
+<style id="manga-page-title-header">
+/* Mesmo tratamento de título compacto adotado na Biblioteca/Pra você/Mensagens. */
+header.top,.top{display:none!important;visibility:hidden!important;pointer-events:none!important;height:0!important;min-height:0!important;max-height:0!important;margin:0!important;padding:0!important;border:0!important;overflow:hidden!important}
+.library-page-title.manga-page-title{
+  min-height:60px!important;height:60px!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:0 16px!important;color:#1a2d45!important;font-size:18px!important;line-height:1.2!important;font-weight:850!important;
+  letter-spacing:-.35px!important;text-align:center!important;background:transparent!important;border:0!important;box-shadow:none!important;
+}
+html[data-ls-theme="dark"] .library-page-title.manga-page-title{color:#eaf1fa!important}
+main#main{padding-top:18px!important}
+@media(max-width:600px){.library-page-title.manga-page-title{min-height:58px!important;height:58px!important}}
+</style>
 </head>
 <body>
 <header class="top">
@@ -319,6 +332,7 @@ html[data-ls-theme="dark"] .manga-bio .manga-description{color:#c0ccda}
 <button class="menu" aria-label="Menu"></button>
 </header>
 
+<div class="library-page-title manga-page-title">Mangá</div>
 <main id="main"><div class="empty">Carregando mangá…</div></main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
