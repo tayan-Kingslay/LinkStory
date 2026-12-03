@@ -946,6 +946,30 @@ html[data-ls-theme="dark"] .modal-head{background:linear-gradient(145deg,#1d2a3b
 }
 </style>
 
+
+<style id="linkstory-video-doubletap-feedback-v10">
+.feed-video-shell{position:relative}
+.video-gesture-feedback{
+ position:absolute;left:50%;top:50%;z-index:8;pointer-events:none;
+ display:flex;align-items:center;justify-content:center;
+ min-width:76px;height:76px;padding:0 16px;border-radius:50%;
+ color:#fff;font-size:25px;font-weight:850;
+ background:rgba(12,20,32,.48);
+ border:1px solid rgba(255,255,255,.2);
+ box-shadow:0 8px 28px rgba(0,0,0,.2);
+ opacity:0;transform:translate(-50%,-42%) scale(.72);
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+}
+.video-gesture-feedback.is-visible{animation:videoGesturePop .65s ease both}
+@keyframes videoGesturePop{
+ 0%{opacity:0;transform:translate(-50%,-42%) scale(.72)}
+ 18%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 72%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+ 100%{opacity:0;transform:translate(-50%,-58%) scale(.92)}
+}
+@media(prefers-reduced-motion:reduce){.video-gesture-feedback.is-visible{animation:none;opacity:1;transform:translate(-50%,-50%)}}
+</style>
+
 </head>
 <body>
 <div class="fy-page-title-only">Pra você</div>
