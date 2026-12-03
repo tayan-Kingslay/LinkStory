@@ -8,7 +8,7 @@ function showActionConfirm(title,description,actionLabel='Confirmar',danger=fals
 function finishActionConfirm(value){if(!$('actionConfirmDialog').open)return;$('actionConfirmDialog').close();const resolve=pendingActionResolve;pendingActionResolve=null;if(resolve)resolve(value)}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2800)}
 function avatar(p){return p?.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="">':esc((p?.display_name||p?.username||'LS').slice(0,2).toUpperCase())}
-async function init(){try{const create=$('openFyComposer');if(create)create.addEventListener('click',()=>{const opener=$('openComposer');if(opener)opener.click()});const{data,error}=await sb().auth.getUser();if(error)throw error;state.user=data.user||null;if(state.user){const p=await sb().from('profiles').select('id,username,display_name,avatar_url,role').eq('id',state.user.id).maybeSingle();if(p.error)throw p.error;state.profile=p.data||null;const network=await sb().from('follows').select('following_id').eq('follower_id',state.user.id);if(network.error)throw network.error;state.followedIds=new Set((network.data||[]).map(x=>x.following_id));const reportProbe=await sb().from('content_reports').select('id',{head:true,count:'exact'});state.reportsEnabled=!reportProbe.error;$('myAvatar').innerHTML=avatar(state.profile)}else{$('myAvatar').textContent='LS';$('openComposer').textContent='Entre para publicar na comunidade';$('composer').querySelectorAll('button').forEach(b=>b.disabled=true)}await loadFeed(true)}catch(e){console.error('FY init:',e);$('feedStatus').textContent='Não foi possível conectar à página Pra você. Recarregue a página.'}}
+async function init(){try{const create=$('openFyComposer');if(create)create.addEventListener('click',()=>{const opener=$('openComposer');if(opener)opener.click()});const{data,error}=await sb().auth.getUser();if(error)throw error;state.user=data.user||null;if(state.user){const p=await sb().from('profiles').select('id,username,display_name,avatar_url,role').eq('id',state.user.id).maybeSingle();if(p.error)throw p.error;state.profile=p.data||null;const network=await sb().from('follows').select('following_id').eq('follower_id',state.user.id);if(network.error)throw network.error;state.followedIds=new Set((network.data||[]).map(x=>x.following_id));const reportProbe=await sb().from('content_reports').select('id',{head:true,count:'exact'});state.reportsEnabled=!reportProbe.error;$('myAvatar').innerHTML=avatar(state.profile)}else{$('myAvatar').textContent='LS';$('openComposer').textContent='Entre para publicar na comunidade';$('composer').querySelectorAll('button').forEach(b=>b.disabled=true)}await loadFeed(true);await resumePendingVideos()}catch(e){console.error('FY init:',e);$('feedStatus').textContent='Não foi possível conectar à página Pra você. Recarregue a página.'}}
 function setTab(tab){state.tab=tab;document.querySelectorAll('[data-feed]').forEach(b=>b.classList.toggle('active',b.dataset.feed===tab));loadFeed(true)}
 async function loadFeed(reset=false){
  if(state.loading)return;
@@ -126,7 +126,67 @@ function updateVideoUploadProgress(percent,label){
  const wrap=$('videoUploadProgress'),bar=$('videoUploadBar'),value=$('videoUploadPercent'),status=$('videoUploadLabel');
  if(wrap)wrap.hidden=false;if(bar)bar.style.width=Math.max(0,Math.min(100,percent))+'%';if(value)value.textContent=Math.round(percent)+'%';if(status)status.textContent=label||'Enviando vídeo…';
 }
-async function uploadMedia(file){
+
+const pendingVideoJobs=new Map();let pendingVideoDbPromise=null;
+function openPendingVideoDb(){
+ if(pendingVideoDbPromise)return pendingVideoDbPromise;
+ pendingVideoDbPromise=new Promise((resolve,reject)=>{
+  if(!('indexedDB'in window)){reject(new Error('Este navegador não permite guardar o envio para continuar depois.'));return}
+  const request=indexedDB.open('linkstory-video-uploads',1);
+  request.onupgradeneeded=()=>{const db=request.result;if(!db.objectStoreNames.contains('queue'))db.createObjectStore('queue',{keyPath:'id'})};
+  request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error||new Error('Não foi possível preparar a fila de vídeos.'));
+ });
+ return pendingVideoDbPromise;
+}
+async function savePendingVideo(job){const db=await openPendingVideoDb();return new Promise((resolve,reject)=>{const tx=db.transaction('queue','readwrite');tx.objectStore('queue').put(job);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+async function removePendingVideo(id){const db=await openPendingVideoDb();return new Promise((resolve,reject)=>{const tx=db.transaction('queue','readwrite');tx.objectStore('queue').delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+async function readPendingVideos(){const db=await openPendingVideoDb();return new Promise((resolve,reject)=>{const tx=db.transaction('queue','readonly'),req=tx.objectStore('queue').getAll();req.onsuccess=()=>resolve(req.result||[]);req.onerror=()=>reject(req.error)})}
+function renderPendingVideo(job){
+ const host=$('pendingVideoQueue');if(!host)return;
+ let card=host.querySelector('[data-pending-video="'+job.id+'"]');
+ if(!card){card=document.createElement('article');card.className='pending-video-card';card.dataset.pendingVideo=job.id;host.prepend(card)}
+ const percent=Math.max(0,Math.min(100,Number(job.progress)||0));
+ const status=job.status==='error'?'Envio interrompido':job.status==='saving'?'Finalizando publicação':job.status==='queued'?'Na fila de envio':'Enviando vídeo';
+ card.innerHTML='<div class="pending-video-top"><span class="pending-video-mark">▶</span><div class="pending-video-copy"><strong>'+esc(job.file?.name||'Vídeo selecionado')+'</strong><small>'+status+' · '+(job.file?(job.file.size/1024/1024).toFixed(1)+' MB':'')+'</small></div><span class="pending-video-percent">'+Math.round(percent)+'%</span></div><div class="pending-video-track"><span style="width:'+percent+'%"></span></div><div class="pending-video-bottom"><span>'+esc(job.status==='error'?(job.error||'Verifique sua conexão e tente novamente.'):'Você pode continuar usando o LinkStory.')+'</span>'+(job.status==='error'?'<button type="button" data-pending-retry="'+job.id+'">Tentar novamente</button>':'<span class="pending-video-live">Em andamento</span>')+'</div>';
+}
+function clearPendingVideoCard(id){const card=$('pendingVideoQueue')?.querySelector('[data-pending-video="'+id+'"]');if(card)card.remove()}
+async function processPendingVideo(job){
+ if(pendingVideoJobs.has(job.id))return;
+ pendingVideoJobs.set(job.id,true);job.status='uploading';job.error='';await savePendingVideo(job);renderPendingVideo(job);
+ let uploaded=null;
+ try{
+  uploaded=await uploadMedia(job.file,(percent,label)=>{job.progress=percent;job.status='uploading';renderPendingVideo(job);});
+  job.status='saving';job.progress=100;renderPendingVideo(job);
+  const row={body:job.body,post_type:'video',idea_title:null,media_url:uploaded.url,media_type:'video',author_id:job.userId};
+  const{error}=await sb().from('posts').insert(row);if(error)throw error;
+  await removePendingVideo(job.id);clearPendingVideoCard(job.id);
+  toast('Vídeo publicado! Você já pode continuar navegando.');
+  await loadFeed(true);
+ }catch(error){
+  if(uploaded?.path)await sb().storage.from('linkstory-media').remove([uploaded.path]).catch(()=>{});
+  job.status='error';job.error=error?.message||'Não foi possível enviar o vídeo.';await savePendingVideo(job);renderPendingVideo(job);
+  console.error('Pending video upload:',error);toast('O vídeo ficou salvo na fila. Você pode tentar novamente.');
+ }finally{pendingVideoJobs.delete(job.id)}
+}
+async function resumePendingVideos(){
+ if(!state.user)return;
+ try{const jobs=(await readPendingVideos()).filter(job=>job.userId===state.user.id);
+  jobs.forEach(job=>{renderPendingVideo(job);if(job.status!=='error')processPendingVideo(job)});
+ }catch(error){console.warn('Pending video queue unavailable:',error)}
+}
+async function queueVideoPublication(file,body){
+ const job={id:(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2)),userId:state.user.id,file,body,createdAt:Date.now(),status:'queued',progress:0,error:''};
+ await savePendingVideo(job);renderPendingVideo(job);
+ $('composeDialog').close();$('composeForm').reset();syncComposerType('post');
+ ['mediaPreview','ideaMediaPreview','videoMediaPreview','postMentionResults','ideaMentionResults','videoMentionResults'].forEach(id=>$(id)?.replaceChildren());
+ ['postMention','ideaMention','videoMention'].forEach(id=>{if($(id))$(id).value=''});
+ ['postMentionBox','ideaMentionBox','videoMentionBox'].forEach(id=>{if($(id))$(id).hidden=true});
+ $('videoDropArea').hidden=false;if($('videoUploadProgress'))$('videoUploadProgress').hidden=true;
+ toast('Vídeo adicionado à fila. Você pode continuar usando o LinkStory.');
+ processPendingVideo(job);
+}
+
+async function uploadMedia(file,onProgress){
  if(!state.user)throw new Error('Entre na sua conta para publicar.');
  const ext=(file.name.split('.').pop()||'').toLowerCase().replace(/[^a-z0-9]/g,'');
  const video=file.type.startsWith('video/')||['mp4','mov','m4v','webm','3gp','mkv'].includes(ext);
@@ -149,10 +209,10 @@ async function uploadMedia(file){
     chunkSize:6*1024*1024,
     metadata:{bucketName:'linkstory-media',objectName:path,contentType,cacheControl:'3600'},
     onError:error=>reject(error),
-    onProgress:(sent,total)=>updateVideoUploadProgress(total?sent/total*100:0,'Enviando vídeo original…'),
+    onProgress:(sent,total)=>{const percent=total?sent/total*100:0;updateVideoUploadProgress(percent,'Enviando vídeo original…');if(onProgress)onProgress(percent,'Enviando vídeo original…')},
     onSuccess:()=>{updateVideoUploadProgress(100,'Vídeo enviado. Finalizando publicação…');resolve()}
    });
-   upload.start();
+   upload.findPreviousUploads().then(previous=>{if(previous.length)upload.resumeFromPreviousUpload(previous[0]);upload.start()}).catch(reject);
   });
  }else{
   const {error}=await bucket.upload(path,file,{contentType,upsert:false});
@@ -171,6 +231,10 @@ async function publishPost(e){
  if(type==='video'&&file&&!file.type.startsWith('video/')&&!/\\.(mp4|mov|m4v|webm|3gp|mkv)$/i.test(file.name))return toast('Selecione um arquivo de vídeo compatível.');
  if(type==='idea'&&file&&!file.type.startsWith('image/'))return toast('A referência da ideia deve ser uma imagem.');
  if(file&&(file.type.startsWith('video/')||/\\.(mp4|mov|m4v|webm|3gp|mkv)$/i.test(file.name))){try{const duration=await videoDuration(file);if(!Number.isFinite(duration)||duration>40)return toast('Os vídeos do LinkStory podem ter no máximo 40 segundos.')}catch(error){return toast(error.message)}}
+ if(type==='video'&&!editing&&file){
+  try{await queueVideoPublication(file,body)}catch(error){console.error('Queue video:',error);toast(error.message||'Não foi possível preparar o envio.')}
+  return;
+ }
  const button=$('publishPost');button.disabled=true;button.textContent=editing?'Salvando…':'Publicando…';let uploaded=null;
  try{if(file)uploaded=await uploadMedia(file);const keepOld=!!oldMedia&&!uploaded;
  const row={body,post_type:type,idea_title:type==='idea'?idea:null,media_url:uploaded?.url||(keepOld?editing.media_url:null),media_type:uploaded?.type||(keepOld?editing.media_type:null)};
@@ -323,6 +387,7 @@ async function deletePost(postId,card,button){if(!state.user)return toast('Entre
 async function reportPost(postId){if(!state.reportsEnabled)return toast('Denúncias serão ativadas junto com a proteção do banco.');if(!state.user)return toast('Entre na sua conta para denunciar.');if(!window.LinkStoryGuard)return toast('Sistema de denúncia indisponível.');state.activeReportPost=postId;$('reportForm').reset();$('reportDialog').showModal()}
 async function submitPostReport(e){e.preventDefault();const reason=$('reportForm').querySelector('input[name="reportReason"]:checked')?.value;if(!reason)return toast('Selecione um motivo.');const button=$('sendReport');button.disabled=true;try{await window.LinkStoryGuard.submitReport({target_type:'post',target_id:state.activeReportPost,reason,details:$('reportDetails').value.trim()});$('reportDialog').close();toast('Denúncia enviada para análise.')}catch(error){toast(error.message||'Não foi possível denunciar.')}finally{button.disabled=false}}
 document.querySelectorAll('[data-feed]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.feed)));
+$('pendingVideoQueue')?.addEventListener('click',async event=>{const button=event.target.closest('[data-pending-retry]');if(!button)return;try{const jobs=await readPendingVideos(),job=jobs.find(item=>item.id===button.dataset.pendingRetry);if(job){job.status='queued';job.progress=0;job.error='';processPendingVideo(job)}}catch(error){toast(error.message||'Não foi possível retomar o envio.')}});
 function syncComposerType(type=$('postType').value){$('postType').value=type;document.querySelectorAll('[data-compose-panel]').forEach(panel=>{panel.hidden=panel.dataset.composePanel!==type});const videoInput=$('videoMedia');if(videoInput)videoInput.required=type==='video';$('composerTitle').textContent=type==='idea'?'Nova ideia':type==='video'?'Novo vídeo':'Nova publicação';$('publishPost').textContent=type==='video'?'Publicar vídeo':type==='idea'?'Publicar ideia':'Publicar';$('composerAvatar').textContent=state.profile?.display_name?.slice(0,1)||'LS';$('composerUsername').textContent=state.profile?.display_name||state.user?.email||'Sua publicação';const videoAvatar=$('videoComposerAvatar');if(videoAvatar)videoAvatar.innerHTML=state.profile?avatar(state.profile):'▶';const videoName=$('videoComposerUsername');if(videoName)videoName.textContent=state.profile?.display_name||state.user?.email||'Novo vídeo';$('videoDropArea').hidden=false}
 function openComposerAs(type){if(!state.user)return location.href='login.html';syncComposerType(type);$('composeDialog').showModal()}
 $('openComposer').onclick=()=>openComposerAs('post');
