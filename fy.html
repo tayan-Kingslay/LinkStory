@@ -933,6 +933,19 @@ html[data-ls-theme="dark"] .modal-head{background:linear-gradient(145deg,#1d2a3b
 .feed-video-shell .feed-video-controls button{pointer-events:auto!important}
 </style>
 
+
+<style id="linkstory-video-controls-autohide-fix-v9">
+/* Override the older always-visible fallback with a true whole-control fade. */
+.feed-video-shell:not(.controls-visible) .feed-video-controls{
+ opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+ transform:translateY(5px)!important;
+}
+.feed-video-shell.controls-visible .feed-video-controls{
+ opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+ transform:translateY(0)!important;
+}
+</style>
+
 </head>
 <body>
 <div class="fy-page-title-only">Pra você</div>
