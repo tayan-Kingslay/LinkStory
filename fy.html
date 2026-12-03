@@ -861,6 +861,66 @@ html[data-ls-theme="dark"] .modal-head{background:linear-gradient(145deg,#1d2a3b
 @media(prefers-reduced-motion:reduce){.feed-video-controls{transition:none!important}}
 </style>
 
+
+<style id="linkstory-video-player-refinement-v7">
+/* Controles minimalistas: sem barra translúcida, sem placas atrás dos ícones. */
+.video-post .feed-video-shell,
+.video-post .feed-video-shell .feed-video,
+.video-post .feed-video-shell video,
+.video-post video.feed-video,
+.video-post .media{
+ border:0!important;outline:0!important;border-radius:0!important;
+ box-shadow:none!important;background:transparent!important;
+}
+.feed-video-controls{
+ inset:auto 14px 14px!important;display:flex!important;align-items:center!important;
+ justify-content:space-between!important;gap:8px!important;
+ min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+.feed-video-controls .video-control-main{gap:9px!important}
+.feed-video-controls .video-control-main .video-play-toggle,
+.feed-video-controls .video-skip,
+.feed-video-controls .video-mute-toggle{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
+ padding:0!important;border:0!important;border-radius:50%!important;
+ background:transparent!important;box-shadow:none!important;color:#fff!important;
+ filter:drop-shadow(0 1px 3px rgba(0,0,0,.72))!important;
+}
+.feed-video-controls .video-control-main .video-play-toggle svg,
+.feed-video-controls .video-skip svg,
+.feed-video-controls .video-mute-toggle svg{
+ width:25px!important;height:25px!important;
+}
+.feed-video-controls .video-current-time{
+ color:#fff!important;font-size:13px!important;font-weight:800!important;
+ text-shadow:0 1px 4px rgba(0,0,0,.85)!important;
+}
+.feed-video-controls .video-control-expanded{gap:5px!important}
+.feed-video-controls .video-mute-toggle{
+ position:static!important;flex:0 0 34px!important;margin:0!important;
+}
+.feed-video-controls .video-play-toggle:active,
+.feed-video-controls .video-skip:active,
+.feed-video-controls .video-mute-toggle:active{transform:scale(.9)!important}
+@media(max-width:600px){
+ .feed-video-controls{inset:auto 13px 13px!important;gap:6px!important}
+ .feed-video-controls .video-control-main{gap:7px!important}
+ .feed-video-controls .video-control-main .video-play-toggle,
+ .feed-video-controls .video-skip,
+ .feed-video-controls .video-mute-toggle{
+  width:31px!important;height:31px!important;min-width:31px!important;min-height:31px!important;
+ }
+ .feed-video-controls .video-control-main .video-play-toggle svg,
+ .feed-video-controls .video-skip svg,
+ .feed-video-controls .video-mute-toggle svg{width:23px!important;height:23px!important}
+ .feed-video-controls .video-current-time{font-size:12px!important}
+ .feed-video-controls .video-mute-toggle{flex-basis:31px!important}
+}
+</style>
+
 </head>
 <body>
 <div class="fy-page-title-only">Pra você</div>
