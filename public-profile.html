@@ -257,26 +257,40 @@ html[data-ls-theme="dark"] .hero.hero-reordered>.bio-card .bio{color:#c0cad7!imp
  function updatePhotoCounts(postId){
   const count=photoState.counts[postId]||{likes:0,comments:0};
   const slide=viewerScroll.querySelector('[data-photo-id="'+postId+'"]');if(!slide)return;
-  const stats=slide.querySelector('.photo-viewer-meta');if(stats)stats.textContent=count.likes+' curtidas · '+count.comments+' comentários';
-  const like=slide.querySelector('[data-photo-like]');if(like)like.classList.toggle('liked',photoState.liked.has(postId))
+  const stats=slide.querySelector('.photo-viewer-meta');if(stats){const strong=stats.querySelector('strong');const comments=stats.querySelector('[data-open-comments]');if(strong)strong.textContent=count.likes+' curtidas';if(comments)comments.textContent=count.comments+' comentários'}
+  const like=slide.querySelector('[data-photo-like]');if(like){like.classList.toggle('liked',photoState.liked.has(postId));like.setAttribute('aria-pressed',String(photoState.liked.has(postId)));const label=like.querySelector('span');if(label)label.textContent=(photoState.liked.has(postId)?'Curtido · ':'Curtir · ')+count.likes}
+  const comment=slide.querySelector('[data-photo-comments] span');if(comment)comment.textContent='Comentários · '+count.comments
  }
  async function openPhotoViewer(postId){
   viewerScroll.replaceChildren();
   const index=photoPosts.findIndex(post=>post.id===postId);
   for(const post of photoPosts){
    const slide=document.createElement('article');slide.className='photo-viewer-slide';slide.dataset.photoId=post.id;
+   const author=document.createElement('div');author.className='photo-viewer-author';
+   const avatar=p.avatar_url?document.createElement('img'):document.createElement('span');
+   if(p.avatar_url){avatar.src=p.avatar_url;avatar.alt='';}else{avatar.className='photo-viewer-avatar-fallback';avatar.textContent=(p.display_name||p.username||'U').slice(0,1).toUpperCase();}
+   const identity=document.createElement('div');identity.className='photo-viewer-identity';
+   const name=document.createElement('strong');name.textContent=p.display_name||p.username||'Usuário';
+   if(window.LinkStoryVerification)window.LinkStoryVerification.decorate(name,p.verification_type);
+   const handle=document.createElement('small');handle.textContent='@'+(p.username||'usuário');
+   identity.append(name,handle);author.append(avatar,identity);
    const wrap=document.createElement('div');wrap.className='photo-viewer-image-wrap';
-   const img=document.createElement('img');img.className='photo-viewer-image';img.src=post.media_url;img.alt=post.body||'Foto publicada';wrap.append(img);
+   const img=document.createElement('img');img.className='photo-viewer-image';img.src=post.media_url;img.alt=post.body||'Foto publicada';img.loading=post.id===postId?'eager':'lazy';wrap.append(img);
    const caption=document.createElement('div');caption.className='photo-viewer-caption';caption.textContent=post.body||'';
    const actions=document.createElement('div');actions.className='photo-viewer-actions';
-   const like=document.createElement('button');like.type='button';like.dataset.photoLike='';like.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.7 4.7 0 0 1 8.8-2.1 4.7 4.7 0 0 1 8.8 2.1Z"/></svg><span>Curtir</span>';like.classList.toggle('liked',photoState.liked.has(post.id));
+   const like=document.createElement('button');like.type='button';like.dataset.photoLike='';like.classList.toggle('liked',photoState.liked.has(post.id));
+   like.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.7 4.7 0 0 1 8.8-2.1 4.7 4.7 0 0 1 8.8 2.1Z"/></svg><span>Curtir · '+(photoState.counts[post.id]?.likes||0)+'</span>';
+   like.setAttribute('aria-pressed',String(photoState.liked.has(post.id)));
    like.addEventListener('click',()=>togglePhotoLike(post,like));
-   const comment=document.createElement('button');comment.type='button';comment.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.8 8.8 0 0 1-4-.9L4 20l1.4-3.5A7.2 7.2 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 3.1 8 7Z"/></svg><span>Comentários</span>';comment.addEventListener('click',()=>openPhotoComments(post));
+   const comment=document.createElement('button');comment.type='button';comment.dataset.photoComments='';comment.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.8 8.8 0 0 1-4-.9L4 20l1.4-3.5A7.2 7.2 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 3.1 8 7Z"/></svg><span>Comentários · '+(photoState.counts[post.id]?.comments||0)+'</span>';
+   comment.addEventListener('click',()=>openPhotoComments(post));
    const share=document.createElement('button');share.type='button';share.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Compartilhar</span>';share.addEventListener('click',()=>sharePhoto(post));
    const link=document.createElement('button');link.type='button';link.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copiar link</span>';link.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(photoUrl(post));link.querySelector('span').textContent='Copiado!'}catch(error){prompt('Copie o link da publicação:',photoUrl(post))}});
    actions.append(like,comment,share,link);
-   const meta=document.createElement('div');meta.className='photo-viewer-meta';meta.textContent=photoState.counts[post.id].likes+' curtidas · '+photoState.counts[post.id].comments+' comentários';
-   slide.append(wrap,caption,actions,meta);viewerScroll.append(slide);
+   const meta=document.createElement('div');meta.className='photo-viewer-meta';meta.innerHTML='<strong>'+ (photoState.counts[post.id]?.likes||0) +' curtidas</strong><span> · </span><button type="button" data-open-comments>'+ (photoState.counts[post.id]?.comments||0) +' comentários</button>';
+   meta.querySelector('[data-open-comments]').addEventListener('click',()=>openPhotoComments(post));
+   const date=document.createElement('small');date.className='photo-viewer-date';date.textContent=post.created_at?new Date(post.created_at).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}):'';
+   slide.append(author,wrap,caption,actions,meta,date);viewerScroll.append(slide);
   }
   $('photoViewerCount').textContent=(index+1)+' / '+photoPosts.length;
   viewerDialog.showModal();
@@ -353,5 +367,39 @@ html[data-ls-theme="dark"] .hero.hero-reordered>.bio-card .bio{color:#c0cad7!imp
  if(collaborations.length){$('collabSection').hidden=false;collaborations.forEach(item=>{if(item.mangas)collabBox.append(cardFor(item.mangas,item.role+' · Colaborador'))})}
  if(viewer===p.id){const invites=await LinkStoryManga.myCollaborationInvites();if(invites.length){$('invitesSection').hidden=false;const inviteBox=$('invites');invites.forEach(invite=>{const row=document.createElement('div');row.className='invite-card';const cover=invite.mangas?.cover_url?document.createElement('img'):document.createElement('div');if(invite.mangas?.cover_url){cover.src=invite.mangas.cover_url;cover.alt=''}else{cover.className='invite-cover';cover.textContent='Mangá'}const info=document.createElement('div');info.className='invite-info';const title=document.createElement('strong');title.textContent=invite.mangas?.title||'Mangá';const by=document.createElement('small');by.textContent='Convite de '+(invite.inviter?.display_name||invite.inviter?.username||'criador')+' · '+invite.role;info.append(title,by);const actions=document.createElement('div');actions.className='invite-actions';const accept=document.createElement('button');accept.className='accept';accept.textContent='Aceitar';const decline=document.createElement('button');decline.textContent='Recusar';async function respond(status,button){button.disabled=true;button.textContent='Salvando…';try{await LinkStoryManga.respondToCollaboration(invite.id,status);row.remove();if(status==='accepted'){const fresh=await LinkStoryManga.collaborationsForUser(p.id);collabBox.replaceChildren();$('collabSection').hidden=!fresh.length;fresh.forEach(item=>{if(item.mangas)collabBox.append(cardFor(item.mangas,item.role+' · Colaborador'))})}if(!inviteBox.children.length)$('invitesSection').hidden=true}catch(error){button.disabled=false;button.textContent=status==='accepted'?'Aceitar':'Recusar';alert(error.message||'Não foi possível responder ao convite.')}}accept.onclick=()=>respond('accepted',accept);decline.onclick=()=>respond('declined',decline);actions.append(accept,decline);row.append(cover,info,actions);inviteBox.append(row)})}}
 })().catch(e=>{$('name').textContent='Não foi possível carregar o perfil';$('profileHeaderTitle').textContent='Perfil indisponível';$('handle').textContent=e.message||'Tente novamente.'}).finally(()=>{});
-</script></body></html>
+</script>
+<style id="public-profile-instagram-viewer-v2">
+/* Publicação em tela cheia — experiência consistente para dono e visitantes */
+.photo-viewer-dialog{background:#080d16!important;color:#f4f7fc!important}
+.photo-viewer-top{height:calc(66px + env(safe-area-inset-top))!important;padding:env(safe-area-inset-top) 18px 0!important;background:linear-gradient(180deg,#080d16 65%,rgba(8,13,22,.72) 85%,transparent)!important}
+.photo-viewer-slide{grid-template-rows:auto minmax(180px,1fr) auto auto auto auto!important;gap:10px!important;padding:calc(76px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom))!important}
+.photo-viewer-author{display:flex;align-items:center;gap:11px;min-width:0;padding:4px 3px 9px}
+.photo-viewer-author>img,.photo-viewer-avatar-fallback{width:42px;height:42px;flex:none;border-radius:50%;object-fit:cover;background:#25364d;display:grid;place-items:center;color:#fff;font-weight:850}
+.photo-viewer-identity{display:flex;flex-direction:column;gap:3px;min-width:0}
+.photo-viewer-identity strong{font-size:14px;font-weight:850;color:#f6f8fc}
+.photo-viewer-identity small{font-size:11px;color:#a7b4c6}
+.photo-viewer-image-wrap{min-height:180px!important;max-height:none!important;padding:0!important;border-radius:16px;overflow:hidden;background:#05080e;border:1px solid rgba(255,255,255,.09)}
+.photo-viewer-image{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:0!important}
+.photo-viewer-caption{max-height:100px!important;padding:2px 3px 0!important;color:#e5ebf4!important;font-size:14px!important;line-height:1.5!important}
+.photo-viewer-actions{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding:9px!important;gap:7px!important;border-radius:17px!important;background:linear-gradient(145deg,#1b2636,#121a27)!important}
+.photo-viewer-actions button{min-height:46px!important;border-radius:13px!important;font-size:12px!important}
+.photo-viewer-meta{display:flex;align-items:center;gap:4px;padding:0 4px!important;color:#aebbd0!important;font-size:13px!important}
+.photo-viewer-meta strong{color:#fff;font-weight:850}
+.photo-viewer-meta button{border:0;background:transparent;color:#aebbd0;padding:0;font:inherit;cursor:pointer}
+.photo-viewer-date{padding:0 4px;color:#8190a5;font-size:10px}
+.photo-viewer-slide:has(.photo-viewer-caption:empty){grid-template-rows:auto minmax(180px,1fr) auto auto auto auto!important}
+.photo-comments-dialog{z-index:30!important}
+.photo-comments-head{font-weight:850}
+.photo-comments-list{max-height:54dvh!important;overflow:auto!important;padding:14px 16px!important}
+.photo-comment{padding:12px 2px!important;border-bottom:1px solid #edf1f6}
+.photo-comment strong{font-size:13px!important;color:#17263a}
+.photo-comment p{margin:5px 0 0!important;color:#45566c;font-size:13px;line-height:1.5}
+.photo-comment small{font-size:10px;color:#8997a8}
+.photo-comment-form{padding:12px 14px calc(14px + env(safe-area-inset-bottom))!important}
+.photo-comment-form input{min-height:44px!important;border-radius:13px!important}
+.photo-comment-form button{min-height:44px!important;border-radius:13px!important;background:#176bd4!important;color:#fff!important;font-weight:850!important}
+@media(min-width:700px){.photo-viewer-slide{width:min(760px,100%);margin:0 auto;padding-left:26px!important;padding-right:26px!important}.photo-viewer-image-wrap{max-height:calc(100dvh - 330px)!important}}
+@media(max-width:560px){.photo-viewer-slide{padding-left:12px!important;padding-right:12px!important;gap:9px!important}.photo-viewer-image-wrap{border-radius:13px}.photo-viewer-actions{padding:8px!important}}
+</style>
+</body></html>
 <style id="public-photo-like-heart-only">.photo-viewer-actions [data-photo-like]{color:inherit!important;background:transparent!important;display:inline-flex;align-items:center;gap:7px}.photo-viewer-actions [data-photo-like] svg{width:19px;height:19px;flex:none}.photo-viewer-actions [data-photo-like] svg path{fill:#8794a8;stroke:#8794a8;stroke-width:1.2;transition:fill .15s ease,stroke .15s ease}.photo-viewer-actions [data-photo-like].liked svg path{fill:#e53955;stroke:#e53955}.photo-viewer-actions [data-photo-like].liked{color:inherit!important;background:transparent!important}</style>
