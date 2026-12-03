@@ -1208,12 +1208,27 @@ html[data-ls-theme="dark"] #composeDialog .video-compose-tool{border-color:#3342
 @media(hover:hover){.feed-video-shell:hover .feed-video-controls{opacity:1!important;pointer-events:auto!important}.feed-video-shell:hover .video-control-expanded{opacity:1!important}}
 @media(prefers-reduced-motion:reduce){.feed-video-controls,.feed-video-controls .video-control-expanded{transition:none!important}}
 </style><style id="linkstory-video-composer-no-scroll-v4">#composeDialog #videoPanel{overflow:hidden!important;overscroll-behavior:none!important}#composeDialog #videoPanel .video-drop-area{flex:1 1 100px!important;min-height:82px!important;max-height:18dvh!important}#composeDialog #videoPanel #videoMediaPreview,#composeDialog #videoPanel #videoMediaPreview video{max-height:43dvh!important}#composeDialog #videoPanel .video-compose-caption textarea{min-height:58px!important;max-height:105px!important}#composeDialog #videoPanel .video-upload-progress{max-height:58px!important}#composeDialog #videoPanel .video-compose-tools{flex:0 0 auto!important}#composeDialog #videoPanel .video-file-info{flex:0 0 auto!important}@media(max-height:650px){#composeDialog #videoPanel #videoMediaPreview,#composeDialog #videoPanel #videoMediaPreview video{max-height:35dvh!important}#composeDialog #videoPanel .video-compose-caption textarea{min-height:44px!important;max-height:68px!important}}</style><style id="linkstory-video-persistent-basic-controls-v5">.feed-video-shell .feed-video-controls{opacity:1!important;pointer-events:none!important}.feed-video-shell .video-control-main,.feed-video-shell .video-mute-toggle{pointer-events:auto!important}.feed-video-shell .video-control-expanded{opacity:0!important;pointer-events:none!important}.feed-video-shell.controls-visible .video-control-expanded{opacity:1!important;pointer-events:auto!important}.feed-video-shell .video-control-main .video-current-time{color:#fff;text-shadow:0 1px 4px #000;font-size:12px;font-weight:650}.feed-video-shell .video-mute-toggle{margin-left:auto!important}@media(hover:hover){.feed-video-shell:hover .video-control-expanded{opacity:1!important;pointer-events:auto!important}}</style>
-<style id="linkstory-background-video-queue-v1">
-.pending-video-queue{display:grid;gap:9px;margin:0 12px 12px}
-.pending-video-card{padding:13px 14px;border:1px solid #d7e5f5;border-radius:16px;background:#f8fbff;color:#17263a;box-shadow:0 6px 20px rgba(20,65,110,.06)}
-.pending-video-top{display:flex;align-items:center;gap:10px}.pending-video-mark{width:35px;height:35px;display:grid;place-items:center;border-radius:50%;background:#e5f1ff;color:#1474dc;font-size:14px}
-.pending-video-copy{flex:1;min-width:0;display:grid;gap:3px}.pending-video-copy strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.pending-video-copy small,.pending-video-bottom{font-size:10px;color:#718096}.pending-video-percent{font-size:12px;font-weight:850;color:#1769d2;font-variant-numeric:tabular-nums}
-.pending-video-track{height:5px;margin:10px 0 8px;border-radius:99px;background:#e3ebf4;overflow:hidden}.pending-video-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#1474dc,#69b6ff);transition:width .2s linear}
-.pending-video-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}.pending-video-bottom button{border:0;border-radius:999px;padding:7px 12px;background:#1769d2;color:#fff;font-size:10px;font-weight:850}.pending-video-live{color:#168866;font-weight:800}
-html[data-ls-theme="dark"] .pending-video-card{background:#152337;color:#f3f7fc;border-color:#344b66}html[data-ls-theme="dark"] .pending-video-copy small,html[data-ls-theme="dark"] .pending-video-bottom{color:#a9bacd}html[data-ls-theme="dark"] .pending-video-track{background:#30445c}html[data-ls-theme="dark"] .pending-video-mark{background:#203c5d;color:#9dc8ff}
+<style id="linkstory-background-video-queue-v2">
+.pending-video-queue{display:grid;gap:10px;margin:0 12px 14px}
+.pending-video-card{position:relative;isolation:isolate;overflow:hidden;padding:15px 16px;border:1px solid #dce7f4;border-radius:22px;background:linear-gradient(145deg,#fff 0%,#f7faff 100%);color:#17263a;box-shadow:0 8px 26px rgba(35,75,120,.075);transition:border-color .2s,box-shadow .2s}
+.pending-video-card:before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#2b8cff,#70baff)}
+.pending-video-top{display:flex;align-items:center;gap:12px}
+.pending-video-mark{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:15px;background:#eaf3ff;color:#1675df}
+.pending-video-mark svg{width:20px;height:20px;fill:currentColor}
+.pending-video-copy{flex:1;min-width:0;display:grid;gap:4px}
+.pending-video-copy strong{font-size:14px;line-height:1.2;font-weight:760;letter-spacing:-.02em}
+.pending-video-copy small{font-size:11px;line-height:1.35;color:#7c8da5;font-weight:550}
+.pending-video-percent{font-size:16px;font-weight:800;color:#176fd4;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.pending-video-track{height:6px;margin:13px 0 10px;border-radius:99px;background:#e8eef6;overflow:hidden}
+.pending-video-track span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#1678e8,#62b2ff);box-shadow:0 0 10px rgba(38,132,255,.2);transition:width .24s ease}
+.pending-video-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;line-height:1.35;color:#8090a6}
+.pending-video-bottom button{border:0;border-radius:999px;padding:8px 13px;background:#176fd4;color:#fff;font-size:11px;font-weight:750;white-space:nowrap}
+.pending-video-live{display:inline-flex;align-items:center;gap:6px;color:#168b70;font-size:11px;font-weight:750;white-space:nowrap}
+.pending-video-live i{width:7px;height:7px;border-radius:50%;background:#21ae87;box-shadow:0 0 0 3px rgba(33,174,135,.12)}
+html[data-ls-theme="dark"] .pending-video-card{background:linear-gradient(145deg,#17263a,#122033);color:#f3f7fc;border-color:#30445d;box-shadow:0 8px 26px rgba(0,0,0,.18)}
+html[data-ls-theme="dark"] .pending-video-mark{background:#203b5b;color:#8fc2ff}
+html[data-ls-theme="dark"] .pending-video-copy small,html[data-ls-theme="dark"] .pending-video-bottom{color:#a7b8cc}
+html[data-ls-theme="dark"] .pending-video-track{background:#30445c}
+@media(max-width:390px){.pending-video-card{padding:13px 13px;border-radius:19px}.pending-video-mark{width:39px;height:39px;flex-basis:39px}.pending-video-copy strong{font-size:13px}.pending-video-bottom{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.pending-video-card,.pending-video-track span{transition:none}}
 </style>
