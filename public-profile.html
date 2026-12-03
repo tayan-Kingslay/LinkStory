@@ -414,3 +414,30 @@ body:has(#profilePhotosSection) .profile-photo:focus-visible .profile-photo-stat
 .photo-viewer-meta [data-open-comments]{font-weight:700}
 </style></body></html>
 <style id="public-photo-like-heart-only">.photo-viewer-actions [data-photo-like]{color:inherit!important;background:transparent!important;display:inline-flex;align-items:center;gap:7px}.photo-viewer-actions [data-photo-like] svg{width:19px;height:19px;flex:none}.photo-viewer-actions [data-photo-like] svg path{fill:#8794a8;stroke:#8794a8;stroke-width:1.2;transition:fill .15s ease,stroke .15s ease}.photo-viewer-actions [data-photo-like].liked svg path{fill:#e53955;stroke:#e53955}.photo-viewer-actions [data-photo-like].liked{color:inherit!important;background:transparent!important}</style>
+
+<style id="public-profile-photo-viewer-fit-v3">
+/* Ajuste da mídia: proporção natural, sem quadro preto alto e vazio. */
+.photo-viewer-slide{
+  height:auto!important;min-height:100dvh!important;
+  grid-template-rows:auto auto auto auto auto auto!important;
+  align-content:start!important;gap:12px!important;
+  padding-top:calc(76px + env(safe-area-inset-top))!important;
+  padding-bottom:calc(20px + env(safe-area-inset-bottom))!important;
+}
+.photo-viewer-image-wrap{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:auto!important;min-height:0!important;max-height:62dvh!important;
+  padding:0!important;overflow:hidden!important;background:transparent!important;
+  border:0!important;border-radius:14px!important;
+}
+.photo-viewer-image{
+  display:block!important;width:100%!important;height:auto!important;
+  max-width:100%!important;max-height:62dvh!important;object-fit:contain!important;
+  object-position:center!important;border-radius:14px!important;background:transparent!important;
+}
+.photo-viewer-caption{max-height:110px!important}
+@media(max-width:560px){
+ .photo-viewer-slide{gap:10px!important}
+ .photo-viewer-image-wrap,.photo-viewer-image{max-height:58dvh!important}
+}
+</style>
