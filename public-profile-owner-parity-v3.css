@@ -433,3 +433,79 @@ html[data-ls-theme="dark"] body:has(#profilePhotosSection) .work{background:line
 html[data-ls-theme="dark"] body:has(#profilePhotosSection) .profile-photo{background:#0f1b29!important}
 html[data-ls-theme="dark"] body:has(#profilePhotosSection) .empty{background:linear-gradient(155deg,#1b293b,#152235)!important;border-color:#3a5069!important;color:#a8b8cc!important}
 @media(prefers-reduced-motion:reduce){body:has(#profilePhotosSection) .profile-photo,body:has(#profilePhotosSection) .profile-tab{transition:none!important}}
+
+
+/* CORREÇÃO URGENTE — largura e alinhamento integral das áreas de conteúdo.
+   Evita que estilos herdados transformem os posts em colunas estreitas. */
+body:has(#profilePhotosSection) #profileFeedPanel,
+body:has(#profilePhotosSection) #profileMangaPanel{
+ display:block!important;width:100%!important;max-width:none!important;
+ min-width:0!important;margin-left:0!important;margin-right:0!important;
+ padding:0!important;float:none!important;clear:both!important;
+}
+body:has(#profilePhotosSection) #profileFeedPanel[hidden],
+body:has(#profilePhotosSection) #profileMangaPanel[hidden]{display:none!important}
+body:has(#profilePhotosSection) #profilePhotosSection{
+ display:grid!important;width:100%!important;max-width:none!important;
+ min-width:0!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:stretch!important;justify-items:stretch!important;
+ margin:0!important;padding:0!important;float:none!important;
+}
+body:has(#profilePhotosSection) #profileOtherPosts{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ align-items:stretch!important;justify-items:stretch!important;
+ width:100%!important;max-width:none!important;min-width:0!important;
+ margin:14px 0 0!important;padding:0!important;float:none!important;
+}
+body:has(#profilePhotosSection) #profileOtherPosts>.profile-other-post{
+ display:block!important;position:relative!important;
+ width:100%!important;max-width:none!important;min-width:0!important;
+ box-sizing:border-box!important;margin:0!important;float:none!important;
+ overflow:hidden!important;
+}
+body:has(#profilePhotosSection) #profileOtherPosts>.profile-other-post>video{
+ display:block!important;width:100%!important;max-width:100%!important;
+ max-height:min(72vh,620px)!important;height:auto!important;
+ object-fit:contain!important;margin:12px auto 0!important;
+}
+body:has(#profilePhotosSection) #profileOtherPosts>.profile-other-post>p,
+body:has(#profilePhotosSection) #profileOtherPosts>.profile-other-post>strong,
+body:has(#profilePhotosSection) #profileOtherPosts>.profile-other-post>small{
+ display:block!important;width:100%!important;max-width:100%!important;
+ overflow-wrap:anywhere!important;
+}
+body:has(#profilePhotosSection) #profileMangaPanel #works,
+body:has(#profilePhotosSection) #collabSection .works{
+ display:grid!important;width:100%!important;max-width:none!important;
+ min-width:0!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ align-items:stretch!important;justify-items:stretch!important;
+}
+body:has(#profilePhotosSection) #profileMangaPanel #works>.work,
+body:has(#profilePhotosSection) #collabSection .works>.work{
+ width:100%!important;max-width:none!important;min-width:0!important;
+ box-sizing:border-box!important;margin:0!important;
+}
+@media(max-width:600px){
+ body:has(#profilePhotosSection) #profilePhotosSection{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;
+ }
+ body:has(#profilePhotosSection) #profileOtherPosts{
+  grid-template-columns:minmax(0,1fr)!important;gap:12px!important;
+ }
+ body:has(#profilePhotosSection) #profileOtherPosts>.profile-other-post{
+  width:100%!important;max-width:none!important;padding:14px!important;
+ }
+ body:has(#profilePhotosSection) #profileOtherPosts>.profile-other-post>video{
+  max-height:65vh!important;
+ }
+ body:has(#profilePhotosSection) #profileMangaPanel #works,
+ body:has(#profilePhotosSection) #collabSection .works{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;
+ }
+}
+@media(max-width:370px){
+ body:has(#profilePhotosSection) #profileMangaPanel #works,
+ body:has(#profilePhotosSection) #collabSection .works{
+  grid-template-columns:minmax(0,1fr)!important;
+ }
+}
