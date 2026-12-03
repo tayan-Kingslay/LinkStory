@@ -121,7 +121,7 @@ function observeFeedVideos(){
    if(!feedVideoObserver)feedVideoObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{const v=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>=.6){if(v.dataset.userPaused!=='true'){v.muted=true;v.play().catch(()=>{})}}else{v.pause();v.muted=true;syncFeedVideoControls(v)}}),{threshold:[0,.25,.6,.85]});
    feedVideoObserver.observe(video);
   }else{video.muted=true;video.play().catch(()=>{})}
-  video.addEventListener('click',()=>{if(video.paused){video.dataset.userPaused='false';video.play().catch(()=>{});scheduleFeedVideoControls(video)}else{scheduleFeedVideoControls(video,3200)}});
+  video.addEventListener('click',()=>{if(video.paused){video.dataset.userPaused='false';video.play().catch(()=>{});scheduleFeedVideoControls(video)}else{video.dataset.userPaused='true';video.pause();const shell=video.closest('.feed-video-shell');if(shell)shell.classList.add('controls-visible')}});
   video.addEventListener('timeupdate',()=>{const stamp=video.closest('.feed-video-shell')?.querySelector('.video-current-time');if(stamp)stamp.textContent=formatVideoTime(video.currentTime)});
   video.addEventListener('play',()=>{syncFeedVideoControls(video);scheduleFeedVideoControls(video)});
   video.addEventListener('pause',()=>{clearTimeout(video.closest('.feed-video-shell')?._controlsTimer);const shell=video.closest('.feed-video-shell');if(shell)shell.classList.add('controls-visible');syncFeedVideoControls(video)});
