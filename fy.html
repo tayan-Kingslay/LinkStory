@@ -1231,4 +1231,12 @@ html[data-ls-theme="dark"] .pending-video-copy small,html[data-ls-theme="dark"] 
 html[data-ls-theme="dark"] .pending-video-track{background:#30445c}
 @media(max-width:390px){.pending-video-card{padding:13px 13px;border-radius:19px}.pending-video-mark{width:39px;height:39px;flex-basis:39px}.pending-video-copy strong{font-size:13px}.pending-video-bottom{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.pending-video-card,.pending-video-track span{transition:none}}
+
+/* Instant video publication placeholder */
+.feed-video-pending{min-height:190px;margin:14px 0;padding:24px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;border:1px solid #d9e6f5;border-radius:20px;background:linear-gradient(145deg,#f7faff,#edf4fd);color:#263b55}
+.feed-video-pending strong{font-size:14px;font-weight:750}.feed-video-pending small{max-width:300px;font-size:12px;line-height:1.5;color:#7588a2}
+.pending-video-spinner{width:26px;height:26px;border:3px solid #d5e5f8;border-top-color:#2684ff;border-radius:50%;animation:ls-video-spin .8s linear infinite}
+@keyframes ls-video-spin{to{transform:rotate(360deg)}}
+html[data-ls-theme="dark"] .feed-video-pending{background:#17263a;border-color:#30445d;color:#f3f7fc}html[data-ls-theme="dark"] .feed-video-pending small{color:#a7b8cc}html[data-ls-theme="dark"] .pending-video-spinner{border-color:#30445c;border-top-color:#62b2ff}
+@media(prefers-reduced-motion:reduce){.pending-video-spinner{animation:none}}
 </style>
