@@ -1,7 +1,7 @@
 const LINKSTORY_SUPABASE_URL='https://qwhpikyxilzwazeneddw.supabase.co';
 const LINKSTORY_SUPABASE_KEY='sb_publishable_FjocCd5CH-v6Un0Qg_HBdQ_ujxKhD9q';
 const LINKSTORY_SITE_URL='https://linkstorysite.vercel.app';
-const linkstorySupabase=window.supabase.createClient(LINKSTORY_SUPABASE_URL,LINKSTORY_SUPABASE_KEY);
+const linkstorySupabase=window.supabase.createClient(LINKSTORY_SUPABASE_URL,LINKSTORY_SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const KX_AUTH_URL=LINKSTORY_SUPABASE_URL+'/functions/v1/kx-auth';
 function authRedirect(){return LINKSTORY_SITE_URL+'/index.html'}
 async function callKxAuth(payload){
