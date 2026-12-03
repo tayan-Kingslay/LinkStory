@@ -177,3 +177,36 @@ html[data-ls-theme="dark"] body:has(#profilePhotosSection) .hero.hero-reordered>
 html[data-ls-theme="dark"] body:has(#profilePhotosSection) .hero.hero-reordered>.bio-card .bio{color:#c0cede!important}
 html[data-ls-theme="dark"] body:has(#profilePhotosSection) .profile-tabs{background:#1a2a3e!important;border-color:#30445c!important}
 html[data-ls-theme="dark"] body:has(#profilePhotosSection) .profile-tab{color:#a9bad0!important}
+
+/* v4 — o controle Seguindo/Seguir fica integrado ao hero, sem cartão externo. */
+body:has(#profilePhotosSection) .hero.hero-reordered>.follow-actions{
+ grid-column:1/-1!important;grid-row:3!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:center!important;gap:0!important;
+ width:100%!important;min-height:0!important;height:auto!important;
+ margin:16px 0 0!important;padding:0!important;
+ border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+body:has(#profilePhotosSection) .hero.hero-reordered>.follow-actions .follow-button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:min(100%,430px)!important;min-width:0!important;max-width:430px!important;
+ min-height:52px!important;margin:0!important;padding:0 24px!important;
+ border:1px solid #176fdb!important;border-radius:16px!important;
+ background:linear-gradient(135deg,#176bd4,#398ce9)!important;color:#fff!important;
+ box-shadow:0 8px 20px rgba(23,105,210,.16)!important;
+ font-size:15px!important;font-weight:850!important;
+}
+body:has(#profilePhotosSection) .hero.hero-reordered>.follow-actions .follow-button.following{
+ background:#fff!important;color:#176fdb!important;border-color:#cbdcf0!important;
+ box-shadow:none!important;
+}
+body:has(#profilePhotosSection) .hero.hero-reordered>.follow-actions .follow-status{
+ width:100%!important;margin:0!important;padding:0!important;text-align:center!important;
+}
+@media(max-width:600px){
+ body:has(#profilePhotosSection) .hero.hero-reordered>.follow-actions{margin-top:13px!important}
+ body:has(#profilePhotosSection) .hero.hero-reordered>.follow-actions .follow-button{
+  width:100%!important;max-width:none!important;min-height:48px!important;border-radius:14px!important;
+ }
+}
