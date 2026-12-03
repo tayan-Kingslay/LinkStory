@@ -921,6 +921,18 @@ html[data-ls-theme="dark"] .modal-head{background:linear-gradient(145deg,#1d2a3b
 }
 </style>
 
+
+<style id="linkstory-video-controls-autohide-v8">
+.feed-video-shell .feed-video-controls{
+ opacity:0!important;pointer-events:none!important;transform:translateY(5px)!important;
+ transition:opacity .2s ease,transform .2s ease!important;
+}
+.feed-video-shell.controls-visible .feed-video-controls{
+ opacity:1!important;pointer-events:auto!important;transform:translateY(0)!important;
+}
+.feed-video-shell .feed-video-controls button{pointer-events:auto!important}
+</style>
+
 </head>
 <body>
 <div class="fy-page-title-only">Pra você</div>
