@@ -127,23 +127,31 @@ function observeFeedVideos(){
    if(!feedVideoObserver)feedVideoObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{const v=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>=.6){if(v.dataset.userPaused!=='true'){v.muted=true;v.play().catch(()=>{})}}else{v.pause();v.muted=true;syncFeedVideoControls(v)}}),{threshold:[0,.25,.6,.85]});
    feedVideoObserver.observe(video);
   }else{video.muted=true;video.play().catch(()=>{})}
-  video.addEventListener('click',event=>{
+  video.addEventListener('pointerup',event=>{
+   if(event.pointerType==='mouse'&&event.button!==0)return;
    const shell=video.closest('.feed-video-shell');if(!shell)return;
-   if(event.detail>=2){
-    clearTimeout(shell._tapTimer);shell._tapTimer=null;
-    const rect=video.getBoundingClientRect(),x=event.clientX-rect.left,ratio=x/Math.max(1,rect.width);
-    if(ratio<.34){video.currentTime=Math.max(0,video.currentTime-10);showVideoGesture(shell,'−10');}
-    else if(ratio>.66){video.currentTime=Math.min(video.duration||Infinity,video.currentTime+10);showVideoGesture(shell,'+10');}
-    else{const likeButton=shell.closest('.post')?.querySelector('[data-action="like"]');if(likeButton){toggleLike(likeButton.closest('.post').dataset.id,likeButton);showVideoGesture(shell,'♥');}}
+   const now=Date.now(),rect=video.getBoundingClientRect();
+   const x=event.clientX-rect.left,ratio=x/Math.max(1,rect.width);
+   const zone=ratio<.34?'left':ratio>.66?'right':'center';
+   const last=shell._lastVideoTap;
+   if(last&&now-last.time<360&&last.zone===zone){
+    clearTimeout(shell._tapTimer);shell._tapTimer=null;shell._lastVideoTap=null;
+    if(zone==='left'){video.currentTime=Math.max(0,video.currentTime-10);showVideoGesture(shell,'−10');}
+    else if(zone==='right'){video.currentTime=Math.min(Number.isFinite(video.duration)?video.duration:video.currentTime+10,video.currentTime+10);showVideoGesture(shell,'+10');}
+    else{
+     const post=shell.closest('.post'),likeButton=post?.querySelector('[data-action="like"]');
+     if(likeButton){toggleLike(post.dataset.id,likeButton);showVideoGesture(shell,'♥');}
+    }
     return;
    }
+   shell._lastVideoTap={time:now,zone};
    clearTimeout(shell._tapTimer);
    shell._tapTimer=setTimeout(()=>{
-    shell._tapTimer=null;
+    shell._tapTimer=null;shell._lastVideoTap=null;
     if(video.paused){video.dataset.userPaused='false';video.play().catch(()=>{});scheduleFeedVideoControls(video)}
     else{video.dataset.userPaused='true';video.pause();shell.classList.add('controls-visible')}
-   },280);
-  });
+   },360);
+  },{passive:true});
   video.addEventListener('timeupdate',()=>{const stamp=video.closest('.feed-video-shell')?.querySelector('.video-current-time');if(stamp)stamp.textContent=formatVideoTime(video.currentTime)});
   video.addEventListener('play',()=>{syncFeedVideoControls(video);scheduleFeedVideoControls(video)});
   video.addEventListener('pause',()=>{clearTimeout(video.closest('.feed-video-shell')?._controlsTimer);const shell=video.closest('.feed-video-shell');if(shell)shell.classList.add('controls-visible');syncFeedVideoControls(video)});
