@@ -106,6 +106,12 @@ function scheduleFeedVideoControls(video,delay=2600){
  if(video.paused)return;
  shell._controlsTimer=setTimeout(()=>shell.classList.remove('controls-visible'),delay);
 }
+function showVideoGesture(shell,label){
+ let feedback=shell.querySelector('.video-gesture-feedback');
+ if(!feedback){feedback=document.createElement('div');feedback.className='video-gesture-feedback';feedback.setAttribute('aria-hidden','true');shell.appendChild(feedback)}
+ feedback.textContent=label;feedback.classList.remove('is-visible');void feedback.offsetWidth;feedback.classList.add('is-visible');
+ clearTimeout(shell._gestureTimer);shell._gestureTimer=setTimeout(()=>feedback.classList.remove('is-visible'),650);
+}
 function syncFeedVideoControls(video){
  const shell=video.closest('.feed-video-shell');if(!shell)return;
  const toggle=shell.querySelector('[data-video-action="toggle"]'),mute=shell.querySelector('[data-video-action="mute"]');
@@ -121,7 +127,23 @@ function observeFeedVideos(){
    if(!feedVideoObserver)feedVideoObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{const v=entry.target;if(entry.isIntersecting&&entry.intersectionRatio>=.6){if(v.dataset.userPaused!=='true'){v.muted=true;v.play().catch(()=>{})}}else{v.pause();v.muted=true;syncFeedVideoControls(v)}}),{threshold:[0,.25,.6,.85]});
    feedVideoObserver.observe(video);
   }else{video.muted=true;video.play().catch(()=>{})}
-  video.addEventListener('click',()=>{if(video.paused){video.dataset.userPaused='false';video.play().catch(()=>{});scheduleFeedVideoControls(video)}else{video.dataset.userPaused='true';video.pause();const shell=video.closest('.feed-video-shell');if(shell)shell.classList.add('controls-visible')}});
+  video.addEventListener('click',event=>{
+   const shell=video.closest('.feed-video-shell');if(!shell)return;
+   if(event.detail>=2){
+    clearTimeout(shell._tapTimer);shell._tapTimer=null;
+    const rect=video.getBoundingClientRect(),x=event.clientX-rect.left,ratio=x/Math.max(1,rect.width);
+    if(ratio<.34){video.currentTime=Math.max(0,video.currentTime-10);showVideoGesture(shell,'−10');}
+    else if(ratio>.66){video.currentTime=Math.min(video.duration||Infinity,video.currentTime+10);showVideoGesture(shell,'+10');}
+    else{const likeButton=shell.closest('.post')?.querySelector('[data-action="like"]');if(likeButton){toggleLike(likeButton.closest('.post').dataset.id,likeButton);showVideoGesture(shell,'♥');}}
+    return;
+   }
+   clearTimeout(shell._tapTimer);
+   shell._tapTimer=setTimeout(()=>{
+    shell._tapTimer=null;
+    if(video.paused){video.dataset.userPaused='false';video.play().catch(()=>{});scheduleFeedVideoControls(video)}
+    else{video.dataset.userPaused='true';video.pause();shell.classList.add('controls-visible')}
+   },280);
+  });
   video.addEventListener('timeupdate',()=>{const stamp=video.closest('.feed-video-shell')?.querySelector('.video-current-time');if(stamp)stamp.textContent=formatVideoTime(video.currentTime)});
   video.addEventListener('play',()=>{syncFeedVideoControls(video);scheduleFeedVideoControls(video)});
   video.addEventListener('pause',()=>{clearTimeout(video.closest('.feed-video-shell')?._controlsTimer);const shell=video.closest('.feed-video-shell');if(shell)shell.classList.add('controls-visible');syncFeedVideoControls(video)});
