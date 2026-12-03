@@ -224,12 +224,15 @@ html[data-ls-theme="dark"] .hero.hero-reordered>.bio-card .bio{color:#c0cad7!imp
    db.from('comments').select('post_id').in('post_id',ids),
    viewer?db.from('post_likes').select('post_id').eq('user_id',viewer).in('post_id',ids):Promise.resolve({data:[],error:null})
   ]);
-  if(!likes.error&&!comments.error){
-   const countBy=rows=>rows.reduce((counts,row)=>(counts[row.post_id]=(counts[row.post_id]||0)+1,counts),{});
-   const likeCounts=countBy(likes.data||[]),commentCounts=countBy(comments.data||[]);
-   photoPosts.forEach(post=>{photoState.counts[post.id]={likes:likeCounts[post.id]||0,comments:commentCounts[post.id]||0}});
-  }else{photoPosts.forEach(post=>{photoState.counts[post.id]={likes:0,comments:0}})}
+  const countBy=rows=>rows.reduce((counts,row)=>(counts[row.post_id]=(counts[row.post_id]||0)+1,counts),{});
+  const likeCounts=likes.error?{}:countBy(likes.data||[]),commentCounts=comments.error?{}:countBy(comments.data||[]);
+  photoPosts.forEach(post=>{photoState.counts[post.id]={likes:likeCounts[post.id]||0,comments:commentCounts[post.id]||0}});
   (mine.data||[]).forEach(row=>photoState.liked.add(row.post_id));
+  photoPosts.forEach(post=>{
+   const tile=photoGrid.querySelector('[data-post-id="'+post.id+'"]');if(!tile)return;
+   const stats=document.createElement('span');stats.className='profile-photo-stats';
+   stats.innerHTML='<span>♥ '+photoState.counts[post.id].likes+'</span><span>▢ '+photoState.counts[post.id].comments+'</span>';tile.append(stats);
+  });
  }
  if(photoPosts.length){
   photoPosts.forEach(post=>{
@@ -259,7 +262,8 @@ html[data-ls-theme="dark"] .hero.hero-reordered>.bio-card .bio{color:#c0cad7!imp
   const slide=viewerScroll.querySelector('[data-photo-id="'+postId+'"]');if(!slide)return;
   const stats=slide.querySelector('.photo-viewer-meta');if(stats){const strong=stats.querySelector('strong');const comments=stats.querySelector('[data-open-comments]');if(strong)strong.textContent=count.likes+' curtidas';if(comments)comments.textContent=count.comments+' comentários'}
   const like=slide.querySelector('[data-photo-like]');if(like){like.classList.toggle('liked',photoState.liked.has(postId));like.setAttribute('aria-pressed',String(photoState.liked.has(postId)));const label=like.querySelector('span');if(label)label.textContent=(photoState.liked.has(postId)?'Curtido · ':'Curtir · ')+count.likes}
-  const comment=slide.querySelector('[data-photo-comments] span');if(comment)comment.textContent='Comentários · '+count.comments
+  const comment=slide.querySelector('[data-photo-comments] span');if(comment)comment.textContent='Comentários · '+count.comments;
+  const tile=photoGrid.querySelector('[data-post-id="'+postId+'"] .profile-photo-stats');if(tile)tile.innerHTML='<span>♥ '+count.likes+'</span><span>▢ '+count.comments+'</span>'
  }
  async function openPhotoViewer(postId){
   viewerScroll.replaceChildren();
@@ -348,6 +352,7 @@ html[data-ls-theme="dark"] .hero.hero-reordered>.bio-card .bio{color:#c0cad7!imp
    });
   }catch(error){list.textContent='Não foi possível carregar os comentários: '+(error.message||'tente novamente')}
  }
+ if(!viewer){$('photoCommentInput').placeholder='Entre na sua conta para comentar…';$('photoCommentInput').setAttribute('aria-label','Entre na sua conta para comentar');}
  $('closePhotoComments').onclick=()=>commentsDialog.close();
  commentsDialog.addEventListener('click',event=>{if(event.target===commentsDialog)commentsDialog.close()});
  $('photoCommentForm').addEventListener('submit',async event=>{
@@ -401,5 +406,11 @@ html[data-ls-theme="dark"] .hero.hero-reordered>.bio-card .bio{color:#c0cad7!imp
 @media(min-width:700px){.photo-viewer-slide{width:min(760px,100%);margin:0 auto;padding-left:26px!important;padding-right:26px!important}.photo-viewer-image-wrap{max-height:calc(100dvh - 330px)!important}}
 @media(max-width:560px){.photo-viewer-slide{padding-left:12px!important;padding-right:12px!important;gap:9px!important}.photo-viewer-image-wrap{border-radius:13px}.photo-viewer-actions{padding:8px!important}}
 </style>
-</body></html>
+<style id="public-profile-photo-grid-social-v1">
+body:has(#profilePhotosSection) .profile-photo{position:relative!important;isolation:isolate!important}
+body:has(#profilePhotosSection) .profile-photo-stats{position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:center;gap:14px;padding:18px 5px 7px;background:linear-gradient(transparent,rgba(5,12,22,.72));color:#fff;font-size:11px;font-weight:850;opacity:0;transition:opacity .18s ease;pointer-events:none}
+body:has(#profilePhotosSection) .profile-photo:focus-visible .profile-photo-stats{opacity:1}
+@media(hover:hover){body:has(#profilePhotosSection) .profile-photo:hover .profile-photo-stats{opacity:1}}
+.photo-viewer-meta [data-open-comments]{font-weight:700}
+</style></body></html>
 <style id="public-photo-like-heart-only">.photo-viewer-actions [data-photo-like]{color:inherit!important;background:transparent!important;display:inline-flex;align-items:center;gap:7px}.photo-viewer-actions [data-photo-like] svg{width:19px;height:19px;flex:none}.photo-viewer-actions [data-photo-like] svg path{fill:#8794a8;stroke:#8794a8;stroke-width:1.2;transition:fill .15s ease,stroke .15s ease}.photo-viewer-actions [data-photo-like].liked svg path{fill:#e53955;stroke:#e53955}.photo-viewer-actions [data-photo-like].liked{color:inherit!important;background:transparent!important}</style>
