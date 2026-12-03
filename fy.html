@@ -970,6 +970,39 @@ html[data-ls-theme="dark"] .modal-head{background:linear-gradient(145deg,#1d2a3b
 @media(prefers-reduced-motion:reduce){.video-gesture-feedback.is-visible{animation:none;opacity:1;transform:translate(-50%,-50%)}}
 </style>
 
+
+<style id="linkstory-feed-header-alignment-v11">
+/* Alinhamento consistente do avatar, identificação e menu em cada publicação. */
+#feedList .post-head{
+ display:flex!important;align-items:center!important;gap:14px!important;
+ min-height:54px!important;
+}
+#feedList .post-head>.profile-avatar-link{
+ display:flex!important;flex:0 0 auto!important;align-items:center!important;
+ justify-content:center!important;margin:0!important;padding:0!important;
+}
+#feedList .post-head>.profile-avatar-link .avatar{
+ display:block!important;flex:0 0 46px!important;width:46px!important;height:46px!important;
+ margin:0!important;
+}
+#feedList .post-head>.author{
+ display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+ justify-content:center!important;align-self:center!important;
+ min-width:0!important;margin:0!important;padding:0!important;
+}
+#feedList .post-head>.author .profile-name-link,
+#feedList .post-head>.author>small,
+#feedList .post-head>.author>.kind{margin-top:0!important}
+#feedList .post-head>.post-menu-wrap,
+#feedList .post-head>button.more{
+ align-self:center!important;flex:0 0 auto!important;margin:0 0 0 auto!important;
+}
+#feedList .post-head>.post-menu-wrap>.more{margin:0!important}
+#feedList .feed-video-shell video.feed-video{
+ touch-action:manipulation!important;-webkit-user-select:none!important;user-select:none!important;
+}
+</style>
+
 </head>
 <body>
 <div class="fy-page-title-only">Pra você</div>
