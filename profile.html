@@ -326,7 +326,7 @@ html[data-ls-theme="dark"] body{background:#101b29!important;color:#e7eef8!impor
 <label class="edit-field"><span>Foto do perfil</span><input id="editAvatarFile" type="file" accept="image/*"><small id="avatarFileHint">Escolha uma foto da galeria ou tire uma nova.</small></label>
 <label class="edit-field"><span>Biografia</span><textarea id="editBio" maxlength="500" placeholder="Conte um pouco sobre você…"></textarea></label>
 <div class="edit-status" id="editStatus" role="status"></div><div class="edit-actions"><button type="button" class="profile-action" id="cancelEdit">Cancelar</button><button type="submit" class="profile-action primary" id="saveProfile">Salvar alterações</button></div></form></dialog>
-<dialog id="myPhotoViewer" class="my-photo-viewer" aria-label="Publicações do perfil"><header class="ig-post-top glass-top"><button type="button" id="closeMyPhotoViewer" aria-label="Voltar">‹</button><div><strong>Publicações</strong><span id="myPhotoTopUsername"></span></div><span id="myPhotoPosition"></span></header><div id="myPhotoStream" class="my-photo-stream"></div></dialog>
+<dialog id="myPhotoViewer" class="my-photo-viewer" aria-label="Publicações do perfil"><header class="photo-viewer-controls"><button type="button" id="closeMyPhotoViewer" aria-label="Fechar publicações">×</button><span id="myPhotoPosition" aria-live="polite"></span></header><div id="myPhotoStream" class="my-photo-stream"></div></dialog>
 <dialog id="myPhotoCommentsDialog" class="my-photo-comments"><header><button type="button" id="closeMyPhotoComments" aria-label="Voltar">‹</button><strong>Comentários</strong></header><div id="myPhotoCommentList" class="my-photo-comment-list" aria-live="polite"></div><form id="myPhotoCommentForm"><div id="myPhotoReplyingTo" hidden></div><textarea id="myPhotoCommentBody" maxlength="1000" required placeholder="Adicione um comentário…"></textarea><button id="myPhotoSendComment" type="submit">Publicar</button></form></dialog>
 <dialog id="myPhotoShareDialog" class="my-photo-share"><header><strong>Compartilhar publicação</strong><button type="button" id="closeMyPhotoShare">×</button></header><button type="button" id="myPhotoShareFriend">Enviar para um amigo no LinkStory</button><button type="button" id="myPhotoShareExternal">Compartilhar em outro aplicativo</button><button type="button" id="myPhotoCopyLink">Copiar link</button></dialog>
 <style>
@@ -551,8 +551,7 @@ html[data-ls-theme="dark"] .ig-caption-more{color:#91baff}
    photoPosts.forEach(item=>{const thumb=document.createElement('button');thumb.type='button';thumb.className='profile-photo';thumb.setAttribute('aria-label',item.body||'Abrir foto publicada');const thumbImg=document.createElement('img');thumbImg.src=item.media_url;thumbImg.alt=item.body||'Foto publicada';thumbImg.loading='lazy';thumb.append(thumbImg);thumb.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openViewer(item)});grid.append(thumb)});
    const openViewer=post=>{
     stream.replaceChildren();
-    $('myPhotoTopUsername').textContent='@'+(profile?.username||'');
-    $('myPhotoPosition').textContent=photoPosts.length+' fotos';
+    $('myPhotoPosition').textContent='1 / '+photoPosts.length;
     photoPosts.forEach((item,index)=>{
      const card=document.createElement('article');card.className='ig-post';card.dataset.postId=item.id;
      const author=document.createElement('div');author.className='ig-post-author';
@@ -620,4 +619,27 @@ html[data-ls-theme="dark"] .ig-caption-more{color:#91baff}
   }else{$('myVideosEmpty').hidden=false}
  }catch(e){console.error(e);$('handle').textContent=e.message||'Não foi possível carregar o perfil.'}finally{finishProfileLoading()}
 })();
-</script><script src="global-nav.js?v=images-2"></script></body></html>
+</script><script src="global-nav.js?v=images-2"></script><style id="global-profile-publication-viewer-v1">
+/* Visual global do leitor de publicações: cabeçalho integrado ao primeiro post. */
+.my-photo-viewer{overflow:hidden!important;background:#eef2f8!important;color:#1c3048!important}
+.my-photo-viewer .photo-viewer-controls{position:absolute!important;z-index:20!important;top:calc(env(safe-area-inset-top) + 10px)!important;left:14px!important;right:14px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;pointer-events:none!important}
+.my-photo-viewer .photo-viewer-controls>*{pointer-events:auto!important}
+.my-photo-viewer .photo-viewer-controls button{width:44px!important;height:44px!important;border:1px solid #dce6f2!important;border-radius:15px!important;background:rgba(255,255,255,.96)!important;color:#263b55!important;font-size:27px!important;line-height:1!important;box-shadow:0 5px 20px rgba(30,55,85,.13)!important}
+.my-photo-viewer .photo-viewer-controls span{padding:8px 12px!important;border:1px solid #dce6f2!important;border-radius:999px!important;background:rgba(255,255,255,.96)!important;color:#71839b!important;font-size:12px!important;font-weight:800!important}
+.my-photo-stream{height:100%!important;max-height:100%!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;scroll-behavior:smooth!important;padding:0 0 calc(18px + env(safe-area-inset-bottom))!important;box-sizing:border-box!important}
+.my-photo-stream .ig-post{width:100%!important;max-width:900px!important;margin:0 auto 12px!important;border:0!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;overflow:hidden!important}
+.my-photo-stream .ig-post-author{height:auto!important;min-height:66px!important;padding:calc(env(safe-area-inset-top) + 60px) 16px 12px!important;display:flex!important;align-items:center!important;gap:12px!important;background:#fff!important;border:0!important}
+.my-photo-stream .ig-post-author img{width:44px!important;height:44px!important;flex:none!important;border-radius:50%!important;object-fit:cover!important}
+.my-photo-stream .ig-post-author strong{font-size:15px!important;color:#1c3048!important;font-weight:800!important}
+.my-photo-stream .ig-post-author small{display:block!important;margin-top:3px!important;color:#7b8da5!important;font-size:12px!important}
+.my-photo-stream .ig-post-media{padding:0!important;margin:0!important;background:#eef2f8!important;min-height:0!important}
+.my-photo-stream .ig-post-media img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important;object-position:center!important;border-radius:0!important}
+.my-photo-stream .ig-post-insights{padding:13px 16px 5px!important;background:#fff!important}
+.my-photo-stream .ig-post-actions{padding:5px 14px!important;background:#fff!important}
+.my-photo-stream .ig-post-caption{margin:0!important;padding:12px 16px 18px!important;background:#fff!important;border:0!important;border-radius:0!important}
+html[data-ls-theme="dark"] .my-photo-viewer{background:#0d1622!important;color:#eef4fc!important}
+html[data-ls-theme="dark"] .my-photo-stream .ig-post,html[data-ls-theme="dark"] .my-photo-stream .ig-post-author,html[data-ls-theme="dark"] .my-photo-stream .ig-post-insights,html[data-ls-theme="dark"] .my-photo-stream .ig-post-actions,html[data-ls-theme="dark"] .my-photo-stream .ig-post-caption{background:#111d2c!important;color:#eef4fc!important}
+html[data-ls-theme="dark"] .my-photo-stream .ig-post-author strong{color:#eef4fc!important}
+html[data-ls-theme="dark"] .my-photo-stream .ig-post-author small{color:#a9bad0!important}
+@media(max-width:560px){.my-photo-stream .ig-post{margin-bottom:8px!important}.my-photo-stream .ig-post-media img{width:100%!important}}
+</style></body></html>
