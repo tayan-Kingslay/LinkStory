@@ -310,17 +310,15 @@ body:has(#profilePhotosSection) .hero .avatar{border:0!important;outline:0!impor
  }
  async function openPhotoViewer(postId){
   viewerScroll.replaceChildren();
-  const index=photoPosts.findIndex(post=>post.id===postId);
-  for(const post of photoPosts){
+for(const post of photoPosts){
    const slide=document.createElement('article');slide.className='photo-viewer-slide';slide.dataset.photoId=post.id;
-   const author=document.createElement('div');author.className='photo-viewer-author';
-   const avatar=p.avatar_url?document.createElement('img'):document.createElement('span');
+   const author=document.createElement('div');author.className='photo-viewer-author';const back=document.createElement('button');back.type='button';back.className='photo-viewer-back';back.setAttribute('aria-label','Voltar ao perfil');back.textContent='‹';back.addEventListener('click',()=>viewerDialog.close());const avatar=p.avatar_url?document.createElement('img'):document.createElement('span');
    if(p.avatar_url){avatar.src=p.avatar_url;avatar.alt='';}else{avatar.className='photo-viewer-avatar-fallback';avatar.textContent=(p.display_name||p.username||'U').slice(0,1).toUpperCase();}
    const identity=document.createElement('div');identity.className='photo-viewer-identity';
    const name=document.createElement('strong');name.textContent=p.display_name||p.username||'Usuário';
    if(window.LinkStoryVerification)window.LinkStoryVerification.decorate(name,p.verification_type);
    const handle=document.createElement('small');handle.textContent='@'+(p.username||'usuário');
-   identity.append(name,handle);author.append(avatar,identity);
+   identity.append(name,handle);author.append(back,avatar,identity);
    const wrap=document.createElement('div');wrap.className='photo-viewer-image-wrap';
    const img=document.createElement('img');img.className='photo-viewer-image';img.src=post.media_url;img.alt=post.body||'Foto publicada';img.loading=post.id===postId?'eager':'lazy';wrap.append(img);
    const caption=document.createElement('div');caption.className='photo-viewer-caption';caption.textContent=post.body||'';
@@ -339,17 +337,9 @@ body:has(#profilePhotosSection) .hero .avatar{border:0!important;outline:0!impor
    const date=document.createElement('small');date.className='photo-viewer-date';date.textContent=post.created_at?new Date(post.created_at).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}):'';
    slide.append(author,wrap,caption,actions,meta,date);viewerScroll.append(slide);
   }
-  $('photoViewerCount').textContent=(index+1)+' / '+photoPosts.length;
   viewerDialog.showModal();
   requestAnimationFrame(()=>{const target=viewerScroll.querySelector('[data-photo-id="'+postId+'"]');if(target)target.scrollIntoView({block:'start'})});
- }
- viewerScroll.addEventListener('scroll',()=>{
-  const slides=[...viewerScroll.querySelectorAll('.photo-viewer-slide')];if(!slides.length)return;
-  const top=viewerScroll.getBoundingClientRect().top;let nearest=slides[0],distance=Infinity;
-  slides.forEach(slide=>{const d=Math.abs(slide.getBoundingClientRect().top-top);if(d<distance){distance=d;nearest=slide}});
-  const idx=photoPosts.findIndex(post=>post.id===nearest.dataset.photoId);$('photoViewerCount').textContent=(idx+1)+' / '+photoPosts.length;
- },{passive:true});
- // Intercepta o toque no nível do documento, antes de qualquer navegação delegada.
+ }// Intercepta o toque no nível do documento, antes de qualquer navegação delegada.
  // A grade de fotos do perfil nunca deve encaminhar o usuário ao Feed "Pra você".
  document.addEventListener('click',event=>{
   const target=event.target instanceof Element?event.target:null;
@@ -359,7 +349,6 @@ body:has(#profilePhotosSection) .hero .avatar{border:0!important;outline:0!impor
   const postId=photoButton.dataset.postId;
   if(postId)openPhotoViewer(postId);
  },true);
- $('closePhotoViewer').onclick=()=>viewerDialog.close();
  async function togglePhotoLike(post,button){
   if(!viewer)return location.href='login.html';
   button.disabled=true;
@@ -568,7 +557,7 @@ html[data-ls-theme="dark"] .photo-viewer-dialog{background:#0d1622!important}
 html[data-ls-theme="dark"] .photo-viewer-slide,html[data-ls-theme="dark"] .photo-viewer-author,html[data-ls-theme="dark"] .photo-viewer-caption,html[data-ls-theme="dark"] .photo-viewer-actions,html[data-ls-theme="dark"] .photo-viewer-meta,html[data-ls-theme="dark"] .photo-viewer-date{background:#111d2c!important;color:#eef4fc!important}
 </style></html>
 <style id="profile-post-caption-and-back-v2">
-.photo-viewer-author{display:flex!important;align-items:center!important;gap:11px!important}
+.photo-viewer-author{display:flex!important;align-items:center!important;gap:11px!important}.photo-viewer-slide:first-child .photo-viewer-author{padding-top:12px!important}
 .photo-viewer-back{order:3!important;margin-left:auto!important;flex:none!important;width:40px!important;height:40px!important;display:grid!important;place-items:center!important;border:1px solid #dce6f2!important;border-radius:13px!important;background:#f3f7fc!important;color:#29415f!important;font-size:30px!important;line-height:1!important;cursor:pointer!important}
 .photo-viewer-caption{max-height:none!important;overflow:visible!important;white-space:normal!important}
 .photo-caption-text{display:block!important;white-space:pre-wrap!important;overflow-wrap:anywhere!important}
