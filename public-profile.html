@@ -121,6 +121,10 @@ body:has(#profilePhotosSection){overflow-x:hidden}
 body:has(#profilePhotosSection) .hero .avatar{border:0!important;outline:0!important;box-shadow:none!important;padding:0!important;background:transparent!important}
 @media(max-width:560px){.profile-video-grid{gap:3px}.profile-video-card video{border-radius:0}.profile-photo-grid{gap:2px!important}}
 @media(prefers-reduced-motion:no-preference){.profile-photo img{transition:transform .22s ease}.profile-photo:active img{transform:scale(.985)}}
+.profile-photo-grid,.profile-video-grid{overscroll-behavior:contain;scroll-margin-top:18px;-webkit-overflow-scrolling:touch}
+.profile-photo-grid{align-items:start}.profile-photo{touch-action:pan-y;contain:paint}
+@media(hover:none){body:has(#profilePhotosSection) .profile-photo-stats{opacity:1!important;padding:16px 4px 5px!important;font-size:10px!important}}
+.profile-video-card{content-visibility:auto;contain-intrinsic-size:360px}.profile-video-card video{object-fit:contain}
 </style></main>
 <dialog class="photo-viewer-dialog" id="photoViewer" aria-label="Feed de fotos"><div class="photo-viewer-top"><button type="button" id="closePhotoViewer" aria-label="Fechar">×</button><strong>Publicações</strong><span id="photoViewerCount"></span></div><div class="photo-viewer-scroll" id="photoViewerScroll"></div></dialog><dialog class="photo-comments-dialog" id="photoCommentsDialog"><div class="photo-comments-head"><strong>Comentários</strong><button type="button" id="closePhotoComments" aria-label="Fechar comentários">×</button></div><div id="photoCommentsList" class="photo-comments-list"></div><form id="photoCommentForm" class="photo-comment-form"><input id="photoCommentInput" maxlength="1000" placeholder="Adicione um comentário…" aria-label="Escreva um comentário" required><button type="submit">Publicar</button></form></dialog><style>
 .photo-viewer-dialog{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#080d16;color:#fff;overflow:hidden}
@@ -232,7 +236,7 @@ body:has(#profilePhotosSection) .hero .avatar{border:0!important;outline:0!impor
  const postsResult=await db.from('posts').select('id,author_id,body,post_type,idea_title,media_url,media_type,created_at').eq('author_id',p.id).order('created_at',{ascending:false}).limit(60);
  const profilePosts=postsResult.error?[]:(postsResult.data||[]);
  const photoPosts=profilePosts.filter(post=>post.media_type==='image'&&post.media_url);
- const photoGrid=$('profilePhotosSection'),feedEmpty=$('profileFeedEmpty');
+ const photoGrid=$('profilePhotosSection');
  const photoState={activePost:null,liked:new Set(),counts:{},commentTarget:null};
  const photoUrl=post=>location.origin+'/fy.html?post='+encodeURIComponent(post.id);
  const escPhoto=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
