@@ -822,3 +822,40 @@ html[data-ls-theme="dark"] .photo-comment-form input{background:#1d1d1d!importan
  .photo-viewer-slide{border-left:1px solid #efefef!important;border-right:1px solid #efefef!important}
 }
 @media(prefers-reduced-motion:reduce){.photo-viewer-actions button{transition:none!important}}
+
+
+/* Hotfix: keep all four Instagram-style action icons on ONE horizontal row. */
+dialog.photo-viewer-dialog .photo-viewer-actions{
+ display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+ justify-content:flex-start!important;gap:20px!important;
+ width:100%!important;min-height:48px!important;height:auto!important;
+ box-sizing:border-box!important;margin:0!important;padding:8px 14px!important;
+ border:0!important;border-radius:0!important;background:#fff!important;
+ box-shadow:none!important;overflow:visible!important;
+}
+dialog.photo-viewer-dialog .photo-viewer-actions button{
+ display:inline-flex!important;flex:0 0 32px!important;flex-shrink:0!important;
+ align-items:center!important;justify-content:center!important;
+ width:32px!important;min-width:32px!important;max-width:32px!important;
+ height:38px!important;min-height:38px!important;max-height:38px!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;color:#262626!important;box-shadow:none!important;
+ font-size:0!important;line-height:1!important;
+}
+dialog.photo-viewer-dialog .photo-viewer-actions button span{display:none!important}
+dialog.photo-viewer-dialog .photo-viewer-actions button svg{
+ display:block!important;width:25px!important;height:25px!important;
+ max-width:25px!important;max-height:25px!important;flex:none!important;
+ fill:none!important;stroke:currentColor!important;stroke-width:1.9!important;
+ stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+dialog.photo-viewer-dialog .photo-viewer-actions button[data-photo-like].liked,
+dialog.photo-viewer-dialog .photo-viewer-actions button[data-photo-like].liked svg{
+ color:#ff3040!important;stroke:#ff3040!important;fill:#ff3040!important;
+}
+html[data-ls-theme="dark"] dialog.photo-viewer-dialog .photo-viewer-actions{
+ background:#000!important;
+}
+html[data-ls-theme="dark"] dialog.photo-viewer-dialog .photo-viewer-actions button{
+ color:#f5f5f5!important;background:transparent!important;
+}
