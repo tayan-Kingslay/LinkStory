@@ -645,4 +645,86 @@ html[data-ls-theme="dark"] .my-photo-stream .ig-post-author small{color:#a9bad0!
 .ig-caption-more{display:block!important;margin:5px 0 0!important;padding:0!important;border:0!important;background:transparent!important;color:#347fe5!important;font:inherit!important;font-weight:800!important;cursor:pointer!important}
 html[data-ls-theme="dark"] .my-photo-stream .ig-post-back{background:#22364d!important;border-color:#3a5069!important;color:#e5effa!important}
 html[data-ls-theme="dark"] .ig-caption-more{color:#91baff!important}
-</style></body></html>
+</style>
+<style id="profile-publication-header-modernization-v2">
+/* Leitor de publicação: menu e retorno integrados à linha do autor, sem controles flutuantes. */
+.my-photo-stream .ig-post{position:relative!important;isolation:isolate!important}
+.my-photo-stream .ig-post-author{
+ position:relative!important;z-index:12!important;display:flex!important;align-items:center!important;
+ gap:12px!important;min-height:72px!important;padding:12px clamp(14px,3vw,22px)!important;
+ background:#fff!important;border:0!important;border-bottom:1px solid #edf1f6!important;
+}
+.my-photo-stream .ig-post-author>div{min-width:0!important;flex:1 1 auto!important}
+.my-photo-stream .ig-post-author>div strong{display:block!important;font-size:15px!important;line-height:1.25!important;font-weight:850!important;color:#192d46!important}
+.my-photo-stream .ig-post-author>div small{display:block!important;margin-top:3px!important;font-size:12px!important;color:#7b8da5!important}
+.my-photo-stream .ig-post-author .ig-post-menu{
+ order:3!important;position:relative!important;z-index:15!important;flex:0 0 auto!important;
+ margin:0 0 0 auto!important;
+}
+.my-photo-stream .ig-post-author .ig-post-menu>button{
+ display:grid!important;place-items:center!important;width:42px!important;height:42px!important;
+ min-width:42px!important;min-height:42px!important;padding:0!important;margin:0!important;
+ border:0!important;border-radius:50%!important;background:transparent!important;
+ box-shadow:none!important;color:#53677f!important;font-size:0!important;line-height:1!important;
+}
+.my-photo-stream .ig-post-author .ig-post-menu>button::before{
+ content:"•••"!important;display:block!important;font-size:21px!important;
+ font-weight:900!important;letter-spacing:1px!important;line-height:1!important;
+}
+.my-photo-stream .ig-post-author .ig-post-menu>button:active{background:#edf4fc!important}
+.my-photo-stream .ig-post-author .ig-post-menu-pop{
+ position:absolute!important;top:calc(100% + 7px)!important;right:0!important;left:auto!important;
+ z-index:30!important;display:none;grid-template-columns:1fr!important;gap:4px!important;
+ width:min(190px,calc(100vw - 32px))!important;min-width:0!important;padding:7px!important;
+ border:1px solid #e0e8f2!important;border-radius:17px!important;
+ background:rgba(255,255,255,.98)!important;
+ box-shadow:0 14px 38px rgba(23,43,68,.18)!important;
+ -webkit-backdrop-filter:blur(18px)!important;backdrop-filter:blur(18px)!important;
+}
+.my-photo-stream .ig-post-author .ig-post-menu.open .ig-post-menu-pop{display:grid!important}
+.my-photo-stream .ig-post-author .ig-post-menu-pop button{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ width:100%!important;min-height:44px!important;padding:0 13px!important;margin:0!important;
+ border:0!important;border-radius:11px!important;background:transparent!important;
+ box-shadow:none!important;color:#304761!important;font-size:14px!important;font-weight:750!important;
+ text-align:left!important;
+}
+.my-photo-stream .ig-post-author .ig-post-menu-pop button:active,
+.my-photo-stream .ig-post-author .ig-post-menu-pop button:hover{background:#f0f5fb!important}
+.my-photo-stream .ig-post-author .ig-post-menu-pop button:last-child{color:#d83b50!important}
+.my-photo-stream .ig-post-author .ig-post-back{
+ order:4!important;flex:0 0 42px!important;margin:0!important;
+ display:grid!important;place-items:center!important;width:42px!important;height:42px!important;
+ min-width:42px!important;padding:0!important;border:1px solid #dce6f2!important;
+ border-radius:14px!important;background:#f5f8fc!important;color:#304761!important;
+ font-size:27px!important;line-height:1!important;box-shadow:none!important;
+}
+.my-photo-stream .ig-post-author .ig-post-back:active{background:#eaf2fc!important}
+.my-photo-stream .ig-post-media{background:#f1f4f8!important}
+.my-photo-stream .ig-post-media img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
+.my-photo-stream .ig-post-insights{border:0!important;padding:14px 18px 5px!important;color:#347fe5!important}
+.my-photo-stream .ig-post-actions{display:flex!important;align-items:center!important;gap:22px!important;padding:5px 14px 8px!important}
+.my-photo-stream .ig-post-actions .action,
+.my-photo-stream .ig-post-actions button{
+ min-width:42px!important;min-height:42px!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;color:inherit!important;
+}
+.my-photo-stream .ig-post-actions .action.liked{color:#e63858!important}
+.my-photo-stream .ig-post-caption{padding:10px 18px 22px!important;line-height:1.6!important}
+html[data-ls-theme="dark"] .my-photo-stream .ig-post-author{background:#111d2c!important;border-color:#304258!important}
+html[data-ls-theme="dark"] .my-photo-stream .ig-post-author>div strong{color:#eef4fc!important}
+html[data-ls-theme="dark"] .my-photo-stream .ig-post-author .ig-post-menu>button{color:#d7e4f4!important}
+html[data-ls-theme="dark"] .my-photo-stream .ig-post-author .ig-post-menu-pop{background:rgba(24,38,56,.98)!important;border-color:#3a5069!important}
+html[data-ls-theme="dark"] .my-photo-stream .ig-post-author .ig-post-menu-pop button{color:#e4edf8!important}
+html[data-ls-theme="dark"] .my-photo-stream .ig-post-author .ig-post-menu-pop button:last-child{color:#ff8795!important}
+html[data-ls-theme="dark"] .my-photo-stream .ig-post-author .ig-post-back{background:#22364d!important;border-color:#3a5069!important;color:#e5effa!important}
+@media(max-width:560px){
+ .my-photo-stream .ig-post-author{min-height:66px!important;padding:10px 13px!important;gap:9px!important}
+ .my-photo-stream .ig-post-author img{width:42px!important;height:42px!important}
+ .my-photo-stream .ig-post-author .ig-post-menu>button,
+ .my-photo-stream .ig-post-author .ig-post-back{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important}
+ .my-photo-stream .ig-post-author .ig-post-menu-pop{top:calc(100% + 5px)!important}
+}
+</style>
+</body></html>
