@@ -1,4 +1,4 @@
-/* LinkStory · selos de verificação. As imagens podem ser substituídas mantendo os nomes dos arquivos. */
+/* LinkStory · selos de verificação — renderização resiliente e alinhamento consistente. */
 (function(){
  'use strict';
  if(window.LinkStoryVerification)return;
@@ -9,25 +9,28 @@
  function valid(type){return typeof type==='string'&&Object.prototype.hasOwnProperty.call(BADGES,type)}
  function label(type){return valid(type)?BADGES[type].label:''}
  var style=document.createElement('style');
- style.textContent='.ls-vbadge{position:relative;isolation:isolate;display:inline-flex;flex:none;box-sizing:border-box;width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;max-width:20px!important;max-height:20px!important;margin-left:2px!important;vertical-align:middle!important;top:0!important;align-self:center;cursor:help;line-height:0;-webkit-tap-highlight-color:transparent;filter:saturate(1.55) brightness(1.12) drop-shadow(0 0 4px rgba(65,155,255,.55))}.ls-vbadge img{position:relative;z-index:1;display:block!important;box-sizing:border-box;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;border-radius:0;background:none;margin:0!important;padding:0!important}.ls-vbadge--lg{width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;max-width:28px!important;max-height:28px!important}.ls-vbadge--lg{width:32px;height:32px;margin-left:0}.ls-vbadge:after{content:"";position:absolute;z-index:2;inset:-35% -65%;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,0) 43%,rgba(255,255,255,.95) 50%,rgba(255,255,255,0) 57%,transparent 63%);transform:translateX(-115%) rotate(8deg);animation:lsBadgeShine 3.8s ease-in-out infinite;mix-blend-mode:screen}.ls-vbadge--kairox{filter:saturate(1.8) brightness(1.18) drop-shadow(0 0 6px rgba(255,193,70,.62))}.ls-vbadge--influencer{filter:saturate(1.75) brightness(1.16) drop-shadow(0 0 6px rgba(55,155,255,.65))}@keyframes lsBadgeShine{0%,62%{transform:translateX(-115%) rotate(8deg);opacity:0}70%{opacity:1}90%,100%{transform:translateX(115%) rotate(8deg);opacity:0}}@media(prefers-reduced-motion:reduce){.ls-vbadge:after{animation:none;display:none}}.ls-vtip{position:fixed;z-index:2147483000;max-width:calc(100vw - 24px);padding:7px 10px;border-radius:9px;background:#102033;color:#fff;font:700 12px/1.2 Inter,-apple-system,"Segoe UI",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.28);pointer-events:none}';
+ style.textContent='.ls-vbadge{position:relative;isolation:isolate;display:inline-flex!important;align-items:center!important;justify-content:center!important;vertical-align:middle!important;flex:0 0 21px!important;box-sizing:border-box!important;width:21px!important;height:21px!important;min-width:21px!important;min-height:21px!important;max-width:21px!important;max-height:21px!important;margin:0 0 0 5px!important;padding:0!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;line-height:0!important;cursor:help!important;-webkit-tap-highlight-color:transparent!important}.ls-vbadge img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;border:0!important;border-radius:0!important;background:transparent!important;margin:0!important;padding:0!important;filter:drop-shadow(0 2px 4px rgba(24,50,82,.2))!important}.ls-vbadge--lg{flex-basis:29px!important;width:29px!important;height:29px!important;min-width:29px!important;min-height:29px!important;max-width:29px!important;max-height:29px!important}.ls-vbadge--fallback{border-radius:50%!important;background:linear-gradient(135deg,#1a80ed,#53b6ff)!important;box-shadow:0 3px 9px rgba(24,119,220,.25)!important}.ls-vbadge--fallback:before{content:"✓";display:block;color:#fff;font:900 13px/1 system-ui,sans-serif}.ls-vbadge:after{content:"";position:absolute;z-index:2;inset:-30% -55%;pointer-events:none;background:linear-gradient(110deg,transparent 38%,rgba(255,255,255,0) 43%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 57%,transparent 63%);transform:translateX(-115%) rotate(8deg);animation:lsBadgeShine 4.8s ease-in-out infinite;mix-blend-mode:screen}.ls-vbadge--kairox img{filter:saturate(1.7) brightness(1.12) drop-shadow(0 2px 5px rgba(255,180,48,.35))!important}.ls-vbadge--influencer img{filter:saturate(1.55) brightness(1.08) drop-shadow(0 2px 5px rgba(45,145,255,.35))!important}@keyframes lsBadgeShine{0%,68%{transform:translateX(-115%) rotate(8deg);opacity:0}74%{opacity:1}92%,100%{transform:translateX(115%) rotate(8deg);opacity:0}}.ls-vtip{position:fixed;z-index:2147483000;max-width:calc(100vw - 24px);padding:9px 12px;border:1px solid rgba(170,198,232,.35);border-radius:12px;background:linear-gradient(145deg,#183451,#10233a);color:#fff;font:750 12px/1.25 Inter,-apple-system,"Segoe UI",sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);pointer-events:none}@media(prefers-reduced-motion:reduce){.ls-vbadge:after{animation:none;display:none}}';
  (document.head||document.documentElement).appendChild(style);
  function element(type,opts){
   if(!valid(type))return null;
   var cfg=BADGES[type],span=document.createElement('span'),img=document.createElement('img');
   span.className='ls-vbadge ls-vbadge--'+type+(opts&&opts.size==='lg'?' ls-vbadge--lg':'');
-  span.setAttribute('role','img');span.setAttribute('aria-label',cfg.label);span.title=cfg.label;span.dataset.label=cfg.label;
-  img.src=cfg.src;img.alt='';img.width=20;img.height=20;img.decoding='async';img.loading='lazy';
-  img.onerror=function(){if(span.parentNode)span.remove()};
+  span.setAttribute('role','img');span.setAttribute('aria-label',cfg.label);span.title=cfg.label;span.dataset.label=cfg.label;span.dataset.type=type;
+  img.src=cfg.src;img.alt='';img.width=20;img.height=20;img.decoding='async';img.loading='eager';
+  img.onerror=function(){span.classList.add('ls-vbadge--fallback');img.remove()};
   span.appendChild(img);return span;
  }
  function html(type,opts){
   if(!valid(type))return '';
   var cfg=BADGES[type],size=opts&&opts.size==='lg'?' ls-vbadge--lg':'';
-  return '<span class="ls-vbadge ls-vbadge--'+type+size+'" role="img" aria-label="'+cfg.label+'" title="'+cfg.label+'" data-label="'+cfg.label+'"><img src="'+cfg.src+'" alt="" width="20" height="20" decoding="async" loading="lazy"></span>';
+  return '<span class="ls-vbadge ls-vbadge--'+type+size+'" role="img" aria-label="'+cfg.label+'" title="'+cfg.label+'" data-label="'+cfg.label+'" data-type="'+type+'"><img src="'+cfg.src+'" alt="" width="20" height="20" decoding="async"></span>';
  }
  function decorate(node,type){
   if(!node)return node;
-  Array.from(node.children||[]).filter(function(child){return child.classList&&child.classList.contains('ls-vbadge')}).forEach(function(child){child.remove()});
+  var existing=node.querySelector(':scope > .ls-vbadge');
+  if(!valid(type)){if(existing)existing.remove();return node}
+  if(existing&&existing.dataset.type===type)return node;
+  if(existing)existing.remove();
   var badge=element(type);if(badge)node.appendChild(badge);return node;
  }
  var tip=null,timer=0;
@@ -39,9 +42,9 @@
   tip=document.createElement('div');tip.className='ls-vtip';tip.setAttribute('role','status');tip.textContent=target.dataset.label||target.title||'';
   document.body.appendChild(tip);
   var rect=target.getBoundingClientRect(),left=Math.max(12,Math.min(rect.left+rect.width/2-tip.offsetWidth/2,window.innerWidth-tip.offsetWidth-12));
-  var top=rect.top-tip.offsetHeight-8;if(top<8)top=rect.bottom+8;
+  var top=rect.top-tip.offsetHeight-9;if(top<8)top=rect.bottom+9;
   tip.style.left=left+'px';tip.style.top=top+'px';
-  timer=setTimeout(function(){if(tip){tip.remove();tip=null}},2200);
+  timer=setTimeout(function(){if(tip){tip.remove();tip=null}},2400);
  },true);
  window.LinkStoryVerification={BADGES:BADGES,isValid:valid,label:label,element:element,html:html,decorate:decorate};
 })();
