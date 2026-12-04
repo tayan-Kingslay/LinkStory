@@ -136,16 +136,16 @@ body:has(#profilePhotosSection) .hero .avatar{border:0!important;outline:0!impor
 .photo-viewer-scroll{height:100%;height:100dvh;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none}
 .photo-viewer-scroll::-webkit-scrollbar{display:none}
 .photo-viewer-slide{box-sizing:border-box;position:relative;min-height:100%;height:100%;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto auto;align-content:stretch;gap:0;scroll-snap-align:start;scroll-snap-stop:always;padding:calc(72px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom))}
-.photo-viewer-image-wrap{min-height:0;width:100%;display:grid;place-items:center;overflow:hidden;padding:2px 0 12px;box-sizing:border-box}
-.photo-viewer-image{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
+.photo-viewer-image-wrap{min-height:0;width:100%;display:block;overflow:visible;padding:2px 0 12px;box-sizing:border-box}
+.photo-viewer-image{display:block;width:100%;height:auto;max-width:100%;max-height:none;object-fit:contain;border-radius:12px}
 .photo-viewer-caption{max-height:54px;overflow:auto;padding:0 3px 10px;color:#e1e8f2;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
 .photo-viewer-caption:empty{display:none}
-.photo-viewer-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px;border:1px solid #ffffff16;border-radius:19px 19px 14px 14px;background:linear-gradient(145deg,#1b2534,#121a27);box-shadow:0 10px 30px #0003}
-.photo-viewer-actions button{display:flex;align-items:center;justify-content:center;gap:9px;min-width:0;min-height:45px;padding:0 10px;border:1px solid #ffffff17;border-radius:12px;background:#ffffff09;color:#e8edf5;font-size:13px;font-weight:750;white-space:nowrap;transition:background .16s ease,border-color .16s ease}
-.photo-viewer-actions button svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.photo-viewer-actions{display:flex;align-items:center;justify-content:flex-start;gap:24px;padding:10px 4px;border:0;border-radius:0;background:transparent;box-shadow:none}
+.photo-viewer-actions button{display:inline-flex;align-items:center;justify-content:center;gap:0;min-width:42px;min-height:42px;padding:0;border:0;border-radius:0;background:transparent!important;color:inherit;font-size:0;font-weight:700;box-shadow:none!important;white-space:nowrap}
+.photo-viewer-actions button svg{width:27px;height:27px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.photo-viewer-actions button span{display:none}.photo-viewer-actions button[data-photo-like].liked{background:transparent!important}
 .photo-viewer-actions button[data-photo-like] svg{fill:#a6b2c2;stroke:#a6b2c2;stroke-width:1.1}
 .photo-viewer-actions button[data-photo-like].liked svg{fill:#ff4968;stroke:#ff4968}
-.photo-viewer-actions button[data-photo-like].liked{color:#fff;border-color:#ffffff17;background:#ffffff09}
+.photo-viewer-actions button[data-photo-like].liked{color:#ff4968;border:0;background:transparent!important}
 .photo-viewer-meta{padding:9px 4px 0;color:#9eacc0;font-size:12px;font-weight:600;letter-spacing:.1px}
 .photo-comments-dialog{position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:78dvh;margin:0;padding:0;border:1px solid #dbe5ef;border-radius:22px 22px 0 0;background:#fff;color:#17263a;box-shadow:0 -15px 55px #0005}
 .photo-comments-dialog::backdrop{background:#0008}
@@ -159,8 +159,8 @@ body:has(#profilePhotosSection) .hero .avatar{border:0!important;outline:0!impor
 .photo-comment-form{display:flex;gap:8px;padding:11px 13px calc(11px + env(safe-area-inset-bottom));border-top:1px solid #e8edf4}
 .photo-comment-form input{flex:1;min-width:0;border:1px solid #dce5ef;border-radius:22px;padding:11px 14px;font:inherit;font-size:13px}
 .photo-comment-form button{border:0;border-radius:22px;padding:0 16px;background:#1769d2;color:#fff;font-weight:850}
-@media(min-width:700px){.photo-viewer-slide{max-width:760px;margin:0 auto;padding-left:28px;padding-right:28px}.photo-viewer-image-wrap{padding-bottom:18px}.photo-viewer-actions{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-height:650px){.photo-viewer-slide{padding-top:66px;padding-bottom:8px}.photo-viewer-actions{padding:8px;gap:6px}.photo-viewer-actions button{min-height:39px;font-size:11px}.photo-viewer-meta{padding-top:6px}.photo-viewer-caption{max-height:38px}}
+@media(min-width:700px){.photo-viewer-slide{max-width:760px;margin:0 auto;padding-left:28px;padding-right:28px}.photo-viewer-image-wrap{padding-bottom:18px}}
+@media(max-height:650px){.photo-viewer-slide{padding-top:66px;padding-bottom:8px}.photo-viewer-actions{padding:6px 2px;gap:18px}.photo-viewer-actions button{min-height:38px}.photo-viewer-meta{padding-top:6px}.photo-viewer-caption{max-height:38px}}
 @media(prefers-reduced-motion:reduce){.photo-viewer-scroll{scroll-behavior:auto}}
 </style><dialog class="network-dialog" id="networkDialog"><div class="network-head"><h2 id="networkTitle">Seguidores</h2><button class="network-close" id="closeNetwork" type="button" aria-label="Fechar">×</button></div><div class="network-list" id="networkList"><div class="network-empty">Carregando…</div></div></dialog><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script><script src="verification.js?v=2"></script><script src="manga-db.js"></script><script src="global-nav.js?v=images-2"></script>
 <script>
@@ -243,7 +243,7 @@ body:has(#profilePhotosSection) .hero .avatar{border:0!important;outline:0!impor
  const all=await LinkStoryManga.publishedMangas(),works=all.filter(m=>m.creator_id===p.id),box=$('works');box.replaceChildren();
  if(!works.length){const empty=document.createElement('div');empty.className='empty';empty.innerHTML='<strong>Nenhuma obra criada ainda.</strong>Quando este perfil publicar uma obra, ela aparecerá aqui.';box.append(empty)}
  else{works.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).forEach(m=>box.append(cardFor(m,'Autor principal')))}
- const postsResult=await db.from('posts').select('id,author_id,body,post_type,idea_title,media_url,media_type,created_at').eq('author_id',p.id).order('created_at',{ascending:false}).limit(60);
+ const postsResult=await db.from('posts').select('id,author_id,body,post_type,idea_title,media_url,media_type,created_at,archived_at').eq('author_id',p.id).is('archived_at',null).order('created_at',{ascending:false}).limit(60);
  const profilePosts=postsResult.error?[]:(postsResult.data||[]);
  const photoPosts=profilePosts.filter(post=>post.media_type==='image'&&post.media_url);
  const photoGrid=$('profilePhotosSection');
@@ -318,7 +318,7 @@ for(const post of photoPosts){
    const name=document.createElement('strong');name.textContent=p.display_name||p.username||'Usuário';
    if(window.LinkStoryVerification)window.LinkStoryVerification.decorate(name,p.verification_type);
    const handle=document.createElement('small');handle.textContent='@'+(p.username||'usuário');
-   identity.append(name,handle);author.append(back,avatar,identity);
+   identity.append(name,handle);if(viewer===p.id){const postMenu=document.createElement('div');postMenu.className='ig-post-menu';const menuTrigger=document.createElement('button');menuTrigger.type='button';menuTrigger.setAttribute('aria-label','Opções da publicação');menuTrigger.textContent='•••';const menuPanel=document.createElement('div');menuPanel.className='ig-post-menu-pop';const editPost=document.createElement('button');editPost.type='button';editPost.textContent='Editar';const archivePost=document.createElement('button');archivePost.type='button';archivePost.textContent='Arquivar';const deletePost=document.createElement('button');deletePost.type='button';deletePost.textContent='Excluir';menuPanel.append(editPost,archivePost,deletePost);postMenu.append(menuTrigger,menuPanel);menuTrigger.addEventListener('click',()=>postMenu.classList.toggle('open'));editPost.addEventListener('click',async()=>{postMenu.classList.remove('open');const next=prompt('Editar legenda da publicação:',post.body||'');if(next===null)return;const result=await db.from('posts').update({body:next.trim()}).eq('id',post.id).eq('author_id',viewer);if(result.error){alert(result.error.message||'Não foi possível editar.');return}location.reload()});archivePost.addEventListener('click',async()=>{postMenu.classList.remove('open');if(!confirm('Arquivar esta publicação? Ela deixará de aparecer no perfil.'))return;const result=await db.from('posts').update({archived_at:new Date().toISOString()}).eq('id',post.id).eq('author_id',viewer);if(result.error){alert(result.error.message||'Não foi possível arquivar.');return}location.reload()});deletePost.addEventListener('click',async()=>{postMenu.classList.remove('open');if(!confirm('Excluir esta publicação permanentemente?'))return;const result=await db.from('posts').delete().eq('id',post.id).eq('author_id',viewer);if(result.error){alert(result.error.message||'Não foi possível excluir.');return}location.reload()});author.append(back,avatar,identity,postMenu)}else author.append(back,avatar,identity);
    const wrap=document.createElement('div');wrap.className='photo-viewer-image-wrap';
    const img=document.createElement('img');img.className='photo-viewer-image';img.src=post.media_url;img.alt=post.body||'Foto publicada';img.loading=post.id===postId?'eager':'lazy';wrap.append(img);
    const caption=document.createElement('div');caption.className='photo-viewer-caption';caption.textContent=post.body||'';
@@ -330,8 +330,8 @@ for(const post of photoPosts){
    const comment=document.createElement('button');comment.type='button';comment.dataset.photoComments='';comment.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.8 8.8 0 0 1-4-.9L4 20l1.4-3.5A7.2 7.2 0 0 1 4 12c0-4.1 3.6-7.5 8-7.5s8 3.1 8 7Z"/></svg><span>Comentários · '+(photoState.counts[post.id]?.comments||0)+'</span>';
    comment.addEventListener('click',()=>openPhotoComments(post));
    const share=document.createElement('button');share.type='button';share.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span>Compartilhar</span>';share.addEventListener('click',()=>sharePhoto(post));
-   const link=document.createElement('button');link.type='button';link.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copiar link</span>';link.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(photoUrl(post));link.querySelector('span').textContent='Copiado!'}catch(error){prompt('Copie o link da publicação:',photoUrl(post))}});
-   actions.append(like,comment,share,link);
+   
+   actions.append(like,comment,share);
    const meta=document.createElement('div');meta.className='photo-viewer-meta';meta.innerHTML='<strong>'+ (photoState.counts[post.id]?.likes||0) +' curtidas</strong><span> · </span><button type="button" data-open-comments>'+ (photoState.counts[post.id]?.comments||0) +' comentários</button>';
    meta.querySelector('[data-open-comments]').addEventListener('click',()=>openPhotoComments(post));
    const date=document.createElement('small');date.className='photo-viewer-date';date.textContent=post.created_at?new Date(post.created_at).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'}):'';
