@@ -350,7 +350,7 @@ html[data-ls-theme="dark"] body{background:#101b29!important;color:#e7eef8!impor
 .ig-post-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:14px;height:62px;padding:0 14px;background:#fff;border-bottom:1px solid #e7e7e7}
 .ig-post-top>button{position:absolute;left:14px;border:0;background:none;font-size:38px;line-height:1;color:#111;padding:0 8px}
 .ig-post-top>div{display:flex;flex-direction:column;align-items:center;gap:2px}.ig-post-top>div strong{font-size:17px}.ig-post-top>div span{font-size:12px;color:#555}
-.ig-post-top>#myPhotoPosition{position:absolute;right:14px;font-size:11px;color:#777}
+
 .ig-post{width:100%;max-width:760px;margin:0 auto}
 .ig-post-author{height:62px;display:flex;align-items:center;gap:11px;padding:8px 14px}
 .ig-post-author img{width:40px;height:40px;object-fit:cover;border-radius:50%;background:#e7edf4}
@@ -551,11 +551,9 @@ html[data-ls-theme="dark"] .ig-caption-more{color:#91baff}
    photoPosts.forEach(item=>{const thumb=document.createElement('button');thumb.type='button';thumb.className='profile-photo';thumb.setAttribute('aria-label',item.body||'Abrir foto publicada');const thumbImg=document.createElement('img');thumbImg.src=item.media_url;thumbImg.alt=item.body||'Foto publicada';thumbImg.loading='lazy';thumb.append(thumbImg);thumb.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openViewer(item)});grid.append(thumb)});
    const openViewer=post=>{
     stream.replaceChildren();
-    $('myPhotoPosition').textContent='1 / '+photoPosts.length;
-    photoPosts.forEach((item,index)=>{
+photoPosts.forEach((item,index)=>{
      const card=document.createElement('article');card.className='ig-post';card.dataset.postId=item.id;
-     const author=document.createElement('div');author.className='ig-post-author';
-     const avatar=document.createElement('img');avatar.alt='';avatar.src=profile?.avatar_url||'';avatar.hidden=!profile?.avatar_url;
+     const author=document.createElement('div');author.className='ig-post-author';const back=document.createElement('button');back.type='button';back.className='ig-post-back';back.setAttribute('aria-label','Voltar ao perfil');back.textContent='‹';back.addEventListener('click',()=>viewerDialog.close());const avatar=document.createElement('img');avatar.alt='';avatar.src=profile?.avatar_url||'';avatar.hidden=!profile?.avatar_url;
      const identity=document.createElement('div');const authorName=document.createElement('strong');authorName.textContent=profile?.display_name||profile?.username||'Perfil';if(window.LinkStoryVerification)window.LinkStoryVerification.decorate(authorName,profile?.verification_type);const handle=document.createElement('small');handle.textContent='@'+(profile?.username||'');identity.append(authorName,handle);author.append(back,avatar,identity);
      const media=document.createElement('div');media.className='ig-post-media';const image=document.createElement('img');image.src=item.media_url;image.alt=item.body||'Foto publicada';image.loading=index===0?'eager':'lazy';media.append(image);
      const insights=document.createElement('div');insights.className='ig-post-insights';const insightText=document.createElement('span');insightText.className='ig-insight-text';insightText.textContent=(likeCounts[item.id]||0)+' curtidas · '+(commentCounts[item.id]||0)+' comentários';insights.append(insightText);
@@ -565,7 +563,7 @@ html[data-ls-theme="dark"] .ig-caption-more{color:#91baff}
      const shareBtn=document.createElement('button');shareBtn.type='button';shareBtn.className='ig-icon-action';shareBtn.setAttribute('aria-label','Compartilhar');shareBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
      const spacer=document.createElement('span');spacer.className='ig-post-spacer';actions.append(likeBtn,commentBtn,shareBtn,spacer);
      const caption=document.createElement('div');caption.className='ig-post-caption';const captionName=document.createElement('strong');captionName.textContent=profile?.username||'';if(window.LinkStoryVerification)window.LinkStoryVerification.decorate(captionName,profile?.verification_type);const captionText=document.createElement('span');captionText.className='ig-caption-text';captionText.textContent=item.body||'';caption.append(captionName,document.createTextNode(' '),captionText);
-     if((item.body||'').length>150){captionText.classList.add('is-collapsed');const more=document.createElement('button');more.type='button';more.className='ig-caption-more';more.textContent='Ler mais';more.setAttribute('aria-expanded','false');more.onclick=()=>{const collapsed=captionText.classList.toggle('is-collapsed');more.textContent=collapsed?'Ler mais':'Ver menos';more.setAttribute('aria-expanded',String(!collapsed))};caption.append(more)}
+     if((item.body||'').length>150){captionText.classList.add('is-collapsed');const more=document.createElement('button');more.type='button';more.className='ig-caption-more';more.textContent='Ler mais';more.setAttribute('aria-expanded','false');more.onclick=()=>{const collapsed=captionText.classList.toggle('is-collapsed');more.textContent=collapsed?'Ler mais':'Ler menos';more.setAttribute('aria-expanded',String(!collapsed))};caption.append(more)}
      const date=document.createElement('small');date.textContent=item.created_at?new Date(item.created_at).toLocaleDateString('pt-BR',{day:'numeric',month:'long'}):'';caption.append(date);
      card.append(author,media,insights,actions,caption);stream.append(card);
      likeBtn.addEventListener('click',async()=>{setActive(item);likeBtn.disabled=true;try{
@@ -578,7 +576,6 @@ html[data-ls-theme="dark"] .ig-caption-more{color:#91baff}
     });
     viewerDialog.showModal();stream.scrollTop=0;
    };
-   $('closeMyPhotoViewer').onclick=()=>viewerDialog.close();
    const renderPhotoComments=()=>{
     const box=$('myPhotoCommentList');box.replaceChildren();
     if(!photoComments.length){const empty=document.createElement('p');empty.textContent='Ainda não há comentários. Seja a primeira pessoa a comentar.';empty.style.cssText='text-align:center;color:#8994a3;padding:35px 10px';box.append(empty);return}
