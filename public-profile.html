@@ -167,6 +167,16 @@ body:has(#profilePhotosSection) .hero .avatar{border:0!important;outline:0!impor
 (async()=>{
  const $=id=>document.getElementById(id),db=linkstorySupabase,id=new URLSearchParams(location.search).get('id');
  const finishProfileLoading=()=>{};
+ // Um perfil autenticado deve sempre usar a página canônica do próprio perfil.
+ // Evita que clicar no avatar/nome do autor abra a versão pública paralela do mesmo perfil.
+ try{
+   const sessionResult=await db.auth.getSession();
+   const currentUserId=sessionResult.data?.session?.user?.id;
+   if(id && currentUserId && currentUserId===id){
+     location.replace('profile.html');
+     return;
+   }
+ }catch(error){console.warn('Não foi possível verificar a sessão antes de abrir o perfil.',error)}
  if(!id){$('name').textContent='Perfil não encontrado';$('profileHeaderTitle').textContent='Perfil não encontrado';$('handle').textContent='Este link não contém um perfil.';finishProfileLoading();return}
  const result=await db.from('profiles').select('id,username,display_name,avatar_url,bio,verification_type').eq('id',id).maybeSingle();
  if(result.error)throw result.error;const p=result.data;
