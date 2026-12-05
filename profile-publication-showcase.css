@@ -75,3 +75,86 @@ html[data-ls-theme="dark"] .photo-viewer-meta button{color:#8dbdff!important}
 }
 @media(min-width:561px){.my-photo-stream .ig-post,.photo-viewer-slide{border-radius:25px!important;margin-bottom:22px!important}}
 @media(prefers-reduced-motion:reduce){.my-photo-stream .ig-post-author .ig-post-menu>button,.photo-viewer-author .ig-post-menu>button,.my-photo-stream .ig-post-author .ig-post-menu-pop,.photo-viewer-author .ig-post-menu-pop,.my-photo-stream .ig-post-actions button,.photo-viewer-actions button{animation:none!important;transition:none!important}}
+
+
+/* FINAL FIX · Perfil: post como uma única peça, sem ações flutuando sobre a mídia. */
+.my-photo-stream .ig-post,
+.photo-viewer-slide{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  grid-template-rows:none!important;gap:0!important;
+}
+.my-photo-stream .ig-post-author,
+.photo-viewer-author{
+  position:relative!important;inset:auto!important;top:auto!important;z-index:4!important;
+  flex:0 0 auto!important;order:0!important;transform:none!important;
+}
+.my-photo-stream .ig-post-media,
+.photo-viewer-image-wrap{
+  position:relative!important;inset:auto!important;top:auto!important;bottom:auto!important;
+  z-index:1!important;display:block!important;flex:0 0 auto!important;order:1!important;
+  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  margin:0!important;padding:0!important;overflow:visible!important;transform:none!important;
+}
+.my-photo-stream .ig-post-media img,
+.photo-viewer-image{
+  position:relative!important;inset:auto!important;display:block!important;
+  width:100%!important;height:auto!important;max-width:100%!important;max-height:none!important;
+  object-fit:contain!important;object-position:center!important;transform:none!important;
+}
+.my-photo-stream .ig-post-insights{position:relative!important;inset:auto!important;order:2!important;flex:0 0 auto!important}
+.my-photo-stream .ig-post-actions,
+.photo-viewer-actions{
+  position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+  z-index:2!important;order:3!important;flex:0 0 auto!important;align-self:stretch!important;
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  width:100%!important;height:auto!important;min-height:58px!important;max-height:none!important;
+  margin:0!important;padding:9px 17px!important;transform:none!important;float:none!important;
+  border:0!important;border-top:1px solid rgba(145,169,202,.16)!important;
+  border-bottom:1px solid rgba(145,169,202,.16)!important;border-radius:0!important;
+  background:linear-gradient(105deg,rgba(255,255,255,.98),rgba(246,250,255,.96),rgba(249,247,255,.96))!important;
+  box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.photo-viewer-meta{position:relative!important;inset:auto!important;order:4!important;flex:0 0 auto!important}
+.my-photo-stream .ig-post-caption,
+.photo-viewer-caption{
+  position:relative!important;inset:auto!important;order:5!important;flex:0 0 auto!important;
+  display:block!important;width:100%!important;max-height:none!important;overflow:visible!important;
+  margin:0!important;padding:14px 19px 18px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;color:#526780!important;font-size:14px!important;line-height:1.7!important;
+  overflow-wrap:anywhere!important;white-space:pre-wrap!important;
+}
+.photo-viewer-date{position:relative!important;inset:auto!important;order:6!important;flex:0 0 auto!important}
+.ig-caption-text.is-collapsed,.photo-caption-text.is-collapsed{
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;
+  -webkit-line-clamp:4!important;overflow:hidden!important;
+}
+.ig-caption-more,.photo-caption-more{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:32px!important;margin:5px 0 0!important;padding:0 3px!important;
+  border:0!important;background:transparent!important;color:#2479dc!important;
+  font:inherit!important;font-size:13px!important;font-weight:850!important;cursor:pointer!important;
+}
+.my-photo-stream .ig-post-menu,.photo-viewer-author .ig-post-menu{position:relative!important;z-index:30!important;flex:0 0 auto!important;margin-left:auto!important}
+.my-photo-stream .ig-post-menu-pop,.photo-viewer-author .ig-post-menu-pop{z-index:80!important}
+.my-photo-stream .ig-post-actions button,.photo-viewer-actions button{
+  position:relative!important;inset:auto!important;transform:none!important;flex:0 0 44px!important;
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+  max-width:44px!important;max-height:44px!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:13px!important;background:transparent!important;box-shadow:none!important;
+}
+.my-photo-stream .ig-post-actions button svg,.photo-viewer-actions button svg{width:25px!important;height:25px!important}
+.my-photo-stream .ig-post-actions button:active,.photo-viewer-actions button:active{transform:scale(.93)!important}
+html[data-ls-theme="dark"] .my-photo-stream .ig-post-actions,
+html[data-ls-theme="dark"] .photo-viewer-actions{background:linear-gradient(105deg,#142337,#17283d,#1a263b)!important;border-color:rgba(120,151,190,.2)!important}
+html[data-ls-theme="dark"] .my-photo-stream .ig-post-caption,
+html[data-ls-theme="dark"] .photo-viewer-caption{color:#d5e1ef!important}
+html[data-ls-theme="dark"] .ig-caption-more,
+html[data-ls-theme="dark"] .photo-caption-more{color:#9bc5ff!important}
+@media(max-width:560px){
+ .my-photo-stream .ig-post,.photo-viewer-slide{width:100%!important;margin:0 auto 12px!important;border-radius:0!important}
+ .my-photo-stream .ig-post-media img,.photo-viewer-image{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}
+ .my-photo-stream .ig-post-actions,.photo-viewer-actions{min-height:56px!important;padding:7px 14px!important;gap:10px!important}
+ .my-photo-stream .ig-post-caption,.photo-viewer-caption{padding:12px 15px 17px!important;font-size:13px!important}
+}
