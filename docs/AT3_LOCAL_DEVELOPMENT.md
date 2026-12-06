@@ -32,11 +32,13 @@ docker info
 npx supabase --version
 ```
 
-Se o CLI ainda não estiver instalado no projeto, instale uma versão estável e fixe-a no `package.json`/lockfile após confirmar a versão escolhida:
+Se o CLI ainda não estiver instalado no projeto, primeiro confirme a versão estável compatível nas notas oficiais. Depois fixe exatamente essa versão e registre o lockfile:
 
 ```powershell
-npm install --save-dev supabase
+npm install --save-dev --save-exact supabase@<versão-confirmada>
 ```
+
+Não deixe uma faixa de versão aberta nem instale o CLI globalmente para esta preparação. O repositório ainda não tem lockfile; o arquivo gerado deverá ser revisado e versionado junto com a alteração.
 
 O comando oficial de inicialização cria a configuração local:
 
