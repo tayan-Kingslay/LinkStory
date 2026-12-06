@@ -262,3 +262,14 @@ A consulta ao catálogo de Storage confirmou:
 Com o bucket `linkstory-media` público, URLs diretas de arquivos não passam pelo RLS das tabelas de mangás/perfis. Portanto, mesmo que a leitura de registros seja corrigida para respeitar classificação etária e perfil privado, isso **não restringe automaticamente imagens e vídeos já acessíveis por URL pública**.
 
 Antes de afirmar que obras privadas ou conteúdo com restrição etária estão protegidos, será necessário definir uma estratégia de entrega privada (por exemplo, bucket privado e URLs assinadas), mapear quais arquivos devem permanecer públicos, planejar a migração sem quebrar links existentes e testar o acesso com usuários autorizados e não autorizados. Nenhuma mudança de bucket foi feita.
+
+
+### 9.9 Categorias e alvos de denúncia atualmente aceitos
+
+A leitura das constraints de `public.content_reports` confirmou que o banco aceita atualmente:
+
+- `target_type`: somente `post` e `comment`;
+- `reason`: `spam`, `harassment`, `hate`, `sexual_content`, `minor_safety`, `violence`, `self_harm`, `copyright`, `privacy` e `other`;
+- existe unicidade por `(reporter_id, target_type, target_id)`.
+
+Isso não cobre diretamente denúncias de perfil, mangá, capítulo, página ou mensagem previstas no arquivo `202611030001_linkstory_guard.sql`, nem todo o conjunto de categorias definido no escopo de produto (por exemplo, ameaça, fraude/golpe e falsidade de identidade). Como também faltam os campos de status e as RPCs de revisão, o fluxo atual deve ser tratado como submissão básica de denúncias, não como sistema completo de moderação.
