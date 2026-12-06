@@ -214,3 +214,15 @@ A segunda passada elevou a classificação de alguns itens de "precisa investiga
 | Perfil público | Grants de leitura limitados por coluna; campos públicos ainda precisam de validação de produto |
 
 Nenhuma correção foi aplicada. Não criar colunas ou tabelas diretamente no banco remoto para fazer os arquivos antigos "passarem": primeiro reconstruir a sequência e provar a compatibilidade em ambiente local.
+
+
+## 10. Validação da branch e preparação do ambiente (06/12/2026)
+
+- O build de preview da branch `at3-local-dev-setup` foi concluído na Vercel com estado `READY`.
+- O endereço de preview respondeu HTTP 200.
+- O deploy é do alvo `preview`, associado ao commit `95fa9649a9d2364f593e1440cfd34fd67bb52a59`; não é produção e não recebeu alias de produção nesta etapa.
+- O build executou o comando estático do projeto e publicou a versão atual da branch. **Como ainda não houve implementação funcional da AT3 nesta branch, esse preview serve apenas para confirmar que a branch atual compila/publica em preview; não é o preview final de aprovação da AT3.**
+- O repositório não possui atualmente `supabase/config.toml` nem `supabase/config.jsonc`, e não foi encontrado `package-lock.json`. O `package.json` contém somente o script `build`; o CLI Supabase ainda não está fixado como dependência.
+- A documentação local foi ajustada para exigir versão do CLI confirmada e fixada exatamente, com lockfile, antes da instalação. A inicialização do Supabase local permanece bloqueada até a baseline e o histórico serem reconciliados.
+
+Preview de preparação: https://linkstorysite-4g7aus5qq-kairox-studio.vercel.app
