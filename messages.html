@@ -275,6 +275,47 @@ html[data-ls-theme="dark"] #content > .list:has(> .conversation) .preview{color:
   #content > .list:has(> .conversation) > .conversation:hover{transform:none!important}
 }
 
+
+/* AT5 — prévia integrada ao cartão, sem aparência de campo/pílula. */
+#content > .list:has(> .conversation) .preview,
+#content > .list:has(> .conversation) .conversation .preview{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:7px 0 0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  background-image:none!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  color:#8292a7!important;
+  font-size:13px!important;
+  font-weight:500!important;
+  line-height:1.45!important;
+  letter-spacing:0!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+}
+#content > .list:has(> .conversation) .conversation .preview::before,
+#content > .list:has(> .conversation) .conversation .preview::after{
+  content:none!important;
+  display:none!important;
+}
+html[data-ls-theme="dark"] #content > .list:has(> .conversation) .conversation .preview{
+  background:transparent!important;
+  color:#aebed1!important;
+}
+@media(max-width:560px){
+  #content > .list:has(> .conversation) .conversation .preview{
+    margin-top:6px!important;
+    font-size:12px!important;
+  }
+}
+
 </style></head><body>
 <div class="messages-page-title">Mensagens</div>
 <main><p class="muted">Suas conversas, cada uma no seu espaço.</p>
