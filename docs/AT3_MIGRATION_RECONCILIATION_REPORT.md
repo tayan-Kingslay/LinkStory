@@ -288,3 +288,12 @@ Essas políticas não chamam `private.can_interact_with_user` nem verificam o au
 Também não foi encontrada nas migrations de bloqueio examinadas uma rotina que remova os follows existentes dos dois lados quando um bloqueio é criado. A política de leitura de `follows` oculta relações entre contas bloqueadas, mas ocultar a relação não é o mesmo que apagá-la; os registros podem continuar armazenados e voltar a aparecer após desbloqueio.
 
 **Prioridade:** incluir as políticas de curtidas e o ciclo de vida dos follows na matriz de testes e na correção do bloqueio. O resultado esperado deve ser consistente em UI e API: sem curtidas, comentários, follows ou mensagens entre contas bloqueadas, e com a regra de remoção recíproca definida explicitamente.
+
+
+### 10.1 Preview mais recente da branch de auditoria
+
+A revisão mais recente do relatório está no commit `48f0dce6191e57f18fc196ed3238366c2c3b41db`. O preview Vercel correspondente foi confirmado como `READY` e respondeu HTTP 200:
+
+https://linkstorysite-ba219rvv7-kairox-studio.vercel.app
+
+Esse endereço continua sendo **preview de auditoria/documentação**, não uma entrega funcional da AT3. A comparação GitHub confirma que os únicos arquivos alterados em relação à branch-base são o workflow de validação e os dois documentos em `docs/`; nenhum arquivo de interface ou lógica de aplicação foi modificado nesta etapa.
