@@ -489,4 +489,12 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
     window.addEventListener('pageshow',()=>{navigating=false;document.body&&document.body.classList.remove('ls-page-leaving')});
   })();
 
+  /* Camada visual final do menu lateral — carregada após os estilos legados para evitar conflitos. */
+  if(!document.querySelector('link[href^="menu-drawer-modernization.css"]')){
+    const menuPolish=document.createElement('link');
+    menuPolish.rel='stylesheet';
+    menuPolish.href='menu-drawer-modernization.css?v=1';
+    document.head.appendChild(menuPolish);
+  }
+
 })();
