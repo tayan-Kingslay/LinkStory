@@ -180,7 +180,7 @@ No schema remoto:
 
 ### 9.2 Configurações privadas de segurança
 
-Não foi encontrada a tabela `private.user_safety_settings`, embora existam as RPCs `public.set_linkstory_safety_settings(...)` e `public.get_linkstory_safety_settings()`. A existência das funções, sozinha, não comprova que o fluxo esteja operacional: a tabela que a migration de preparação declara como dependência precisa ser localizada ou recriada de forma controlada em ambiente local.
+Correção após busca ampliada em todos os schemas: a tabela `private.user_safety_settings` não existe, mas existe a tabela `public.linkstory_safety_settings`, que é a tabela realmente referenciada pelas RPCs atuais `public.set_linkstory_safety_settings(...)` e `public.get_linkstory_safety_settings()`. Ela possui RLS habilitado e políticas de leitura/inserção/atualização restritas ao próprio `user_id`. O privilégio de SELECT existe para `anon`, mas não há política de leitura anônima; portanto, a política RLS bloqueia a leitura de linhas por visitantes. A divergência em relação ao arquivo de preparação é de schema/localização e deve ser refletida na baseline, não corrigida criando uma segunda tabela redundante.
 
 ### 9.3 Classificação etária dos mangás
 
@@ -208,7 +208,7 @@ A segunda passada elevou a classificação de alguns itens de "precisa investiga
 |---|---|
 | Denúncias / revisão | Estrutura de status e RPCs de moderação ausentes |
 | Ações de moderação | Tabela de auditoria ausente |
-| Configurações de segurança | Tabela privada ausente; RPCs existem |
+| Configurações de segurança | Tabela pública `linkstory_safety_settings` existe com RLS e políticas próprias; diverge do desenho privado do arquivo |
 | Idade de mangás | Políticas públicas observadas sem chamada ao gate etário |
 | Bloqueios / interações | Proteções parciais confirmadas; fluxos completos não comprovados |
 | Perfil público | Grants de leitura limitados por coluna; campos públicos ainda precisam de validação de produto |
@@ -226,3 +226,8 @@ Nenhuma correção foi aplicada. Não criar colunas ou tabelas diretamente no ba
 - A documentação local foi ajustada para exigir versão do CLI confirmada e fixada exatamente, com lockfile, antes da instalação. A inicialização do Supabase local permanece bloqueada até a baseline e o histórico serem reconciliados.
 
 Preview de preparação: https://linkstorysite-4g7aus5qq-kairox-studio.vercel.app
+
+
+### 9.6 Correção de precisão da auditoria
+
+A primeira consulta procurou a tabela de configurações apenas no schema `private`. Uma consulta ampliada encontrou a tabela equivalente `public.linkstory_safety_settings`. Portanto, a afirmação anterior de que a estrutura de configurações de segurança estava ausente foi corrigida: **o que está ausente é a tabela privada proposta pelo arquivo; o banco já usa uma tabela pública protegida por RLS e políticas de proprietário**. Essa distinção evita criar uma tabela duplicada e quebrar as RPCs atuais.
