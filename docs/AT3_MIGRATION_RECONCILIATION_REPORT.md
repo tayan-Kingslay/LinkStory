@@ -1,0 +1,161 @@
+# AT3 — relatório de reconciliação de migrations
+
+**Data da auditoria:** 06/12/2026  
+**Repositório:** `tayan-Kingslay/LinkStory`  
+**Branch de trabalho:** `at3-local-dev-setup`  
+**Projeto Supabase consultado:** LinkStory (`sa-east-1`)
+
+## 1. Resumo executivo
+
+A reconciliação **ainda não está concluída**. O inventário atual do GitHub não representa integralmente o histórico de migrations registrado no banco remoto.
+
+| Verificação | Resultado |
+|---|---:|
+| Arquivos SQL em `supabase/migrations/` na branch | 29 |
+| Migrations registradas no Supabase remoto | 51 |
+| Correspondências por nome de migration | 16 |
+| Correspondências com versão/timestamp idêntico | 7 |
+| Migrations remotas sem arquivo de mesmo nome no repositório | 35 |
+| Arquivos do repositório sem registro remoto de mesmo nome | 13 |
+
+Dos 16 nomes que coincidem, 9 usam identificadores de versão diferentes entre o arquivo e o histórico remoto. Portanto, **não é seguro executar as migrations do diretório em sequência nem marcar versões como aplicadas para “alinhar” os históricos**.
+
+Esses números representam correspondência literal de nomes e versões, não provam que uma alteração SQL nunca foi aplicada. Algumas alterações podem ter sido executadas manualmente, incorporadas em outra migration ou registradas com outro nome. Cada caso precisa de comparação de schema, funções, grants e políticas.
+
+## 2. Migrations remotas sem arquivo correspondente por nome
+
+As 35 entradas abaixo estão no histórico remoto, mas não há arquivo com o mesmo nome no diretório atual:
+
+```text
+20260828212213 create_linkstory_core_schema
+20260829224935 add_kx_account_settings
+20260829225134 add_manga_genres
+20260829225203 enforce_unique_kx_username
+20260829234821 linkstory_media_and_manga_chapters_v2
+20260830004758 fix_story_post_constraints
+20260830042033 enforce_creator_role_for_manga
+20260830042042 enforce_creator_role_all_manga_actions
+20260831183313 fix_messages_member_policies
+20260914072143 temporarily_allow_anonymous_manga_publish
+20260914185834 allow_temporary_test_manga_edit
+20260918042215 add_library_and_reading_progress
+20260922043833 add_kx_account_identity_and_signup_trigger
+20260922044934 remove_duplicate_linkstory_auth_trigger
+20261004161658 create_inspex_content_workflow
+20261106184119 create_kx_mail_internal_mailbox
+20261106212710 linkstory_safety_settings
+20261106213758 linkstory_k_code_people_search
+20261106233005 restore_private_linkstory_profile_rpc
+20261106233039 restore_linkstory_account_role_rpc
+20261106233110 restrict_friend_rpc_execution_to_authenticated
+20261106233132 keep_linkstory_account_preferences_private
+20261107003605 linkstory_activity_notifications
+20261107071228 fy_social_interactions_and_reports
+20261108050441 linkstory_verification_badges_and_applications
+20261108233112 creator_applications_and_role_approval_guard
+20261108233256 block_unapproved_creator_role_on_profile_insert
+20261108233336 secure_influencer_verification_request
+20261108233402 activate_creator_and_influencer_badges_on_admin_approval
+20261108233426 require_verified_influencer_request_rpc
+20261109044602 harden_linkstory_security_definer_rpc_grants
+20261109044620 pin_search_path_for_linkstory_utility_functions
+20261109055524 remove_anon_storage_test_policies
+20261127183319 linkstory_index_hardening
+20261202085916 add_post_archive_timestamp
+```
+
+A migration mais recente registrada no banco é `20261202085916 add_post_archive_timestamp`. Não existe arquivo com esse nome no inventário atual. A coluna `posts.archived_at` está presente no schema remoto, então a alteração existe no banco, mas seu arquivo de migration precisa ser recuperado ou reconstruído com evidências antes de qualquer uso local.
+
+## 3. Arquivos do repositório sem registro remoto de mesmo nome
+
+Os 13 arquivos abaixo não possuem uma entrada com o mesmo nome no histórico remoto:
+
+```text
+202611030001_linkstory_guard.sql
+202611030002_linkstory_moderation.sql
+202611030003_linkstory_profile_privacy.sql
+202611030004_linkstory_table_privileges.sql
+202611030005_linkstory_inspex_moderation.sql
+202611030006_linkstory_block_enforcement.sql
+202611060002_linkstory_k_code_directory.sql
+202611070001_direct_message_actions.sql
+202611070002_harden_direct_message_policies.sql
+202611070003_fix_delete_message_body_check.sql
+20261109022000_comments_author_edit_policy.sql
+20261109023000_mangaka_identity_and_activation.sql
+20261109162000_lock_down_report_and_creator_application_grants.sql
+```
+
+**Atenção:** ausência no histórico não prova que o SQL nunca foi executado. Antes de classificar qualquer arquivo como pendente, é necessário compará-lo com o estado real do banco.
+
+## 4. Correspondências com versões diferentes
+
+Há 16 nomes coincidentes. Exemplos importantes:
+
+| Arquivo no GitHub | Versão registrada no Supabase |
+|---|---|
+| `202611060001_friends_and_direct_chat.sql` | `20261106212508` |
+| `202611080001_fix_conversation_inbox_member_visibility.sql` | `20261109024325` |
+| `20261109160000_linkstory_query_indexes_and_rls_initplan_optimization.sql` | `20261109045546` |
+| `20261109161000_remove_anonymous_public_test_writes.sql` | `20261109045612` |
+| `20261109170000_remove_inspex_from_linkstory.sql` | `20261109060354` |
+| `20261109180000_manga_collaborators_and_credits.sql` | `20261109221159` |
+| `20261116001600_manga_publication_modes_and_pairing.sql` | `20261116031649` |
+| `202611170001_experience_author_approval.sql` | `20261118084049` |
+| `202611180001_experience_character_voice_cast.sql` | `20261118085403` |
+
+A lista completa pode ser reproduzida comparando o sufixo do nome do arquivo com o campo `name` do histórico remoto. Não renomear arquivos nem alterar registros de histórico antes de recuperar a origem de cada diferença.
+
+## 5. Divergências de schema confirmadas
+
+### 5.1 Denúncias e moderação
+
+A tabela remota `public.content_reports` contém atualmente:
+
+- `id`, `reporter_id`, `target_type`, `target_id`, `reason`, `details`, `created_at`.
+
+Não foram encontradas as colunas `status`, `reviewed_at` e `resolution`, que são referenciadas pelo arquivo `202611030002_linkstory_moderation.sql`. O SQL desse arquivo também utiliza `private.moderation_actions`.
+
+A migration de moderação não aparece no histórico remoto com o mesmo nome. **Não aplicar esse arquivo no estado atual**: ele depende de estruturas que ainda precisam ser reconciliadas e verificadas. A fila de denúncias e a revisão administrativa não devem ser consideradas comprovadamente funcionais só porque existem arquivos de SQL no GitHub.
+
+### 5.2 Privacidade de perfis
+
+A política remota `profiles_public_read` usa condição `true`, mas os privilégios de coluna restringem o que clientes anônimos e autenticados podem ler.
+
+Colunas atualmente concedidas para leitura pública/autenticada:
+`id`, `username`, `display_name`, `role`, `bio`, `avatar_url`, `created_at`, `updated_at`, `k_code`, `verification_type`.
+
+As colunas `recovery_email` e `preferences` não estão concedidas para leitura pública nem autenticada. Isso é uma proteção efetiva observada no catálogo de privilégios, apesar da política ampla. Os campos `k_code` e `verification_type` estão expostos e precisam de confirmação funcional: verificar se essa exposição é intencional para busca/identificação e para a interface pública.
+
+A migration `202611030003_linkstory_profile_privacy.sql` não tem correspondência no histórico por nome. Não substituir a política antes de testar a aplicação, porque a leitura pública atual depende também dos grants por coluna.
+
+### 5.3 Bloqueios e interações
+
+O banco contém `public.user_blocks` com RLS habilitado e uma política de gerenciamento do próprio bloqueador. Também existem políticas de leitura/interação que consultam `private.can_interact_with_user`. A migration `20261109021636_linkstory_user_blocks_and_enforce_interaction.sql` tem correspondência exata no histórico remoto.
+
+Isso confirma a presença de parte da infraestrutura de bloqueio no banco, mas não comprova todos os comportamentos de produto solicitados (por exemplo, remoção recíproca de follows, restrição de mensagens e experiência de desbloqueio). Esses fluxos ainda precisam de testes funcionais com contas fictícias distintas.
+
+## 6. Segurança — pontos para validação
+
+- As tabelas públicas retornadas pelo inventário estão com RLS habilitado.
+- `content_reports` não concede leitura direta a `anon` nem a `authenticated`; a leitura administrativa deve ocorrer por caminho privilegiado e controlado.
+- Foram identificadas funções `SECURITY DEFINER` com configurações de `search_path` diferentes. É necessário revisar permissões EXECUTE e caminho de busca função por função; a presença de `SECURITY DEFINER`, isoladamente, não prova vulnerabilidade.
+- Confirmar se `k_code` e `verification_type` devem permanecer legíveis por qualquer visitante.
+- Verificar a configuração de proteção contra senhas vazadas no Auth antes da liberação.
+- Validar privacidade de perfis e bloqueios usando usuários de teste: visitante anônimo, dono, seguidor aprovado, não seguidor e conta bloqueada.
+
+## 7. Plano seguro de reconciliação
+
+1. Recuperar do histórico Git e de branches anteriores os arquivos ausentes, sem presumir que o arquivo atual é a versão aplicada.
+2. Comparar os SQLs recuperados com as estruturas reais do banco, incluindo tabelas, colunas, índices, constraints, triggers, funções, grants, políticas RLS e storage.
+3. Marcar cada migration em uma matriz: **correspondência confirmada**, **mesmo efeito com outro nome**, **executada manualmente**, **não aplicada** ou **indeterminada**.
+4. Reconstruir uma baseline local fiel ao schema remoto, sem copiar dados pessoais ou de usuários.
+5. Iniciar o Supabase local somente depois da baseline e da sequência de migrations serem verificadas.
+6. Implementar e testar a AT3 em branch Git e preview isolados.
+7. Entregar o preview para testes do proprietário do projeto. Só depois da aprovação explícita, preparar publicação oficial.
+
+## 8. Limites desta auditoria
+
+Esta etapa foi somente leitura no Supabase. Não foram aplicadas migrations, alteradas políticas, modificadas tabelas, copiadas informações pessoais, criadas branches pagas ou feitas alterações no banco de produção. O relatório e os arquivos de preparação foram gravados apenas na branch Git `at3-local-dev-setup`.
+
+**Status:** reconciliação em andamento — ambiente local ainda bloqueado até a recuperação e validação da baseline.
