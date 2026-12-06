@@ -250,3 +250,15 @@ Os grants por coluna atualmente impedem leitura de `recovery_email` e `preferenc
 **Conclusão:** a configuração `profile_visibility = 'private'` pode estar salva, mas não está sendo aplicada de forma consistente pelo RLS observado. Esconder posts apenas na interface não é proteção suficiente: chamadas diretas à API precisam respeitar a mesma regra. Isso deve ser tratado como prioridade alta antes de considerar a AT3 segura.
 
 A correção precisa preservar o comportamento esperado de perfis públicos e privados, seguidores aprovados e contas bloqueadas. Não aplicar a migration antiga diretamente: primeiro adaptar a lógica à tabela real `public.linkstory_safety_settings`, revisar grants e políticas em ambiente isolado e testar com contas fictícias.
+
+
+### 9.8 Storage público e proteção de mídia
+
+A consulta ao catálogo de Storage confirmou:
+
+- `linkstory-media` está configurado como bucket público (`public = true`) e possui política `linkstory_media_public_read` para leitura pública de objetos desse bucket.
+- `linkstory-drafts` está privado (`public = false`) e possui políticas de acesso do criador.
+
+Com o bucket `linkstory-media` público, URLs diretas de arquivos não passam pelo RLS das tabelas de mangás/perfis. Portanto, mesmo que a leitura de registros seja corrigida para respeitar classificação etária e perfil privado, isso **não restringe automaticamente imagens e vídeos já acessíveis por URL pública**.
+
+Antes de afirmar que obras privadas ou conteúdo com restrição etária estão protegidos, será necessário definir uma estratégia de entrega privada (por exemplo, bucket privado e URLs assinadas), mapear quais arquivos devem permanecer públicos, planejar a migração sem quebrar links existentes e testar o acesso com usuários autorizados e não autorizados. Nenhuma mudança de bucket foi feita.
