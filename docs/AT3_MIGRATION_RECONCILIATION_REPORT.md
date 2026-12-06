@@ -310,3 +310,18 @@ A inspeção do código cliente encontrou estes pontos:
 - `public-profile.html` e `profile.html` não carregam `guard.js` nem montam os controles de denúncia/bloqueio; `fy.html` carrega o script, mas não foi encontrada chamada a `mountReportButton` ou `mountBlockButton` no arquivo consultado.
 
 **Conclusão:** a camada cliente de proteção está parcialmente distribuída e os alvos de denúncia do cliente excedem o que o banco permite. A denúncia de perfil e post e o bloqueio a partir da tela de perfil ainda não estão conectados de forma global. Isso precisa ser padronizado sem duplicar lógica por página e validado junto às políticas de banco.
+
+
+### 10.2 Validação automatizada do commit de auditoria mais recente
+
+No commit `b27c5bf7943fb6bf4ceff654798b0eaf64cd83b3`, o workflow `Validate LinkStory changes` concluiu com sucesso:
+
+- sintaxe JavaScript: sucesso;
+- validação dos scripts inline das páginas: sucesso;
+- build estático: sucesso.
+
+O preview Vercel do mesmo commit também ficou `READY` e respondeu HTTP 200:
+
+https://linkstorysite-3gktnf3bi-kairox-studio.vercel.app
+
+Esses testes validam que a branch de auditoria continua compilando. Eles não substituem testes funcionais de autenticação, privacidade, bloqueios, denúncias, Storage ou fluxos AT3.
