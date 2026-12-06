@@ -297,3 +297,16 @@ A revisão mais recente do relatório está no commit `48f0dce6191e57f18fc196ed3
 https://linkstorysite-ba219rvv7-kairox-studio.vercel.app
 
 Esse endereço continua sendo **preview de auditoria/documentação**, não uma entrega funcional da AT3. A comparação GitHub confirma que os únicos arquivos alterados em relação à branch-base são o workflow de validação e os dois documentos em `docs/`; nenhum arquivo de interface ou lógica de aplicação foi modificado nesta etapa.
+
+
+### 9.11 Integração da proteção nas telas atuais
+
+A inspeção do código cliente encontrou estes pontos:
+
+- `guard.js` oferece submissão de denúncias para os alvos `profile`, `post`, `photo`, `manga`, `chapter`, `page`, `comment` e `message`.
+- `manga.html` usa o botão de denúncia para `target_type = 'manga'` e bloqueio do criador; o banco aceita somente `post` e `comment`, então a denúncia de mangá não passa pela constraint atual.
+- `reader.html` chama a denúncia com `target_type = 'chapter'`, também incompatível com a constraint atual. Denúncias de comentários usam `comment`, que é um dos dois tipos aceitos.
+- `settings.html` carrega `guard.js` para as configurações de segurança.
+- `public-profile.html` e `profile.html` não carregam `guard.js` nem montam os controles de denúncia/bloqueio; `fy.html` carrega o script, mas não foi encontrada chamada a `mountReportButton` ou `mountBlockButton` no arquivo consultado.
+
+**Conclusão:** a camada cliente de proteção está parcialmente distribuída e os alvos de denúncia do cliente excedem o que o banco permite. A denúncia de perfil e post e o bloqueio a partir da tela de perfil ainda não estão conectados de forma global. Isso precisa ser padronizado sem duplicar lógica por página e validado junto às políticas de banco.
