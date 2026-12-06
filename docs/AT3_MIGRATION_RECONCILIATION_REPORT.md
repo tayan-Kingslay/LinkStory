@@ -159,3 +159,58 @@ Isso confirma a presença de parte da infraestrutura de bloqueio no banco, mas n
 Esta etapa foi somente leitura no Supabase. Não foram aplicadas migrations, alteradas políticas, modificadas tabelas, copiadas informações pessoais, criadas branches pagas ou feitas alterações no banco de produção. O relatório e os arquivos de preparação foram gravados apenas na branch Git `at3-local-dev-setup`.
 
 **Status:** reconciliação em andamento — ambiente local ainda bloqueado até a recuperação e validação da baseline.
+
+
+## 9. Segunda passada — verificação direta de objetos e políticas (06/12/2026)
+
+Foi feita uma nova leitura do catálogo PostgreSQL, verificando colunas, políticas RLS e permissões de RPC. Os resultados abaixo são do estado atual consultado, não inferências baseadas apenas nos arquivos SQL.
+
+### 9.1 Moderação: estruturas esperadas não estão presentes
+
+No schema remoto:
+
+- `public.content_reports` possui apenas `id`, `reporter_id`, `target_type`, `target_id`, `reason`, `details` e `created_at`.
+- Não foram encontradas as colunas `status`, `reviewed_at` ou `resolution`.
+- Não foi encontrada a tabela `private.moderation_actions`.
+- Não foi encontrada a função RPC `public.linkstory_moderation_queue(text)` nem `public.linkstory_review_report(uuid,text,text)`.
+- Existe `private.linkstory_moderators`, mas ela possui também a coluna `is_admin`; isso difere da definição mínima do arquivo de preparação, que prevê `user_id`, `active` e `created_at`.
+- A função `private.is_linkstory_moderator()` existe, mas a consulta de privilégios indicou que não está executável diretamente por `authenticated`. Isso pode ser intencional para uma função interna, mas precisa ser conferido junto às RPCs administrativas.
+
+**Conclusão:** o fluxo de revisão de denúncias previsto nos arquivos não está comprovado como instalado no banco. A migration `202611030002_linkstory_moderation.sql` não deve ser aplicada isoladamente.
+
+### 9.2 Configurações privadas de segurança
+
+Não foi encontrada a tabela `private.user_safety_settings`, embora existam as RPCs `public.set_linkstory_safety_settings(...)` e `public.get_linkstory_safety_settings()`. A existência das funções, sozinha, não comprova que o fluxo esteja operacional: a tabela que a migration de preparação declara como dependência precisa ser localizada ou recriada de forma controlada em ambiente local.
+
+### 9.3 Classificação etária dos mangás
+
+As políticas RLS remotas consultadas ainda incluem:
+
+- `mangas_public_read`: permite leitura a `anon` e `authenticated` quando `status = 'published'`;
+- `manga_chapters_public_read`: permite leitura pública de capítulos publicados quando o mangá está publicado;
+- `manga_pages_public_read`: permite leitura pública de páginas publicadas quando capítulo e mangá estão publicados.
+
+Essas expressões não chamam `private.can_view_manga` nem `private.can_view_manga_record`. Portanto, o bloqueio por idade descrito nos arquivos `202611030001_linkstory_guard.sql` e `202611030002_linkstory_moderation.sql` não está refletido nessas políticas remotas. Também não foi localizada a tabela `private.user_safety_settings`, necessária para a verificação de idade prevista.
+
+**Risco funcional:** não considerar a classificação etária protegida apenas porque existe um campo `age_rating` na tabela `mangas`. O caminho público de leitura precisa ser testado e corrigido em ambiente isolado. A existência de um bucket público também pode permitir acesso direto a arquivos por URL; a própria migration alerta que o gate RLS não protege URLs públicas já distribuídas.
+
+### 9.4 Bloqueios e interações — confirmação parcial
+
+Foram confirmadas no banco políticas que consultam `private.can_interact_with_user` para posts, comentários, follows, amizades e conversas. A política de mensagens também verifica participantes bloqueados. Isso confirma parte da proteção em nível de banco.
+
+Ainda assim, a leitura das políticas não comprova todos os comportamentos de interface e de ciclo de vida solicitados, como desfazer automaticamente relações dos dois lados, limpar follows existentes, ocultar resultados de busca, impedir todos os caminhos de DM e garantir a experiência de desbloqueio. Esses cenários exigem testes de integração com contas fictícias.
+
+### 9.5 Resultado da segunda passada
+
+A segunda passada elevou a classificação de alguns itens de "precisa investigar" para **divergência confirmada**:
+
+| Área | Resultado observado |
+|---|---|
+| Denúncias / revisão | Estrutura de status e RPCs de moderação ausentes |
+| Ações de moderação | Tabela de auditoria ausente |
+| Configurações de segurança | Tabela privada ausente; RPCs existem |
+| Idade de mangás | Políticas públicas observadas sem chamada ao gate etário |
+| Bloqueios / interações | Proteções parciais confirmadas; fluxos completos não comprovados |
+| Perfil público | Grants de leitura limitados por coluna; campos públicos ainda precisam de validação de produto |
+
+Nenhuma correção foi aplicada. Não criar colunas ou tabelas diretamente no banco remoto para fazer os arquivos antigos "passarem": primeiro reconstruir a sequência e provar a compatibilidade em ambiente local.
