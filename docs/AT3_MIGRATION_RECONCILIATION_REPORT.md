@@ -273,3 +273,18 @@ A leitura das constraints de `public.content_reports` confirmou que o banco acei
 - existe unicidade por `(reporter_id, target_type, target_id)`.
 
 Isso não cobre diretamente denúncias de perfil, mangá, capítulo, página ou mensagem previstas no arquivo `202611030001_linkstory_guard.sql`, nem todo o conjunto de categorias definido no escopo de produto (por exemplo, ameaça, fraude/golpe e falsidade de identidade). Como também faltam os campos de status e as RPCs de revisão, o fluxo atual deve ser tratado como submissão básica de denúncias, não como sistema completo de moderação.
+
+
+### 9.10 Bloqueios — caminhos que ainda não respeitam integralmente a regra
+
+A consulta das políticas de curtidas encontrou:
+
+- `post_likes_own_insert`: verifica apenas se `user_id = auth.uid()`;
+- `comment_likes_own_insert`: verifica apenas se `user_id = auth.uid()`;
+- `manga_likes_own_insert`: verifica apenas se `user_id = auth.uid()`.
+
+Essas políticas não chamam `private.can_interact_with_user` nem verificam o autor/criador do conteúdo. Assim, a proteção de bloqueio observada em posts, comentários, follows e mensagens não está aplicada da mesma forma às três rotas de curtida.
+
+Também não foi encontrada nas migrations de bloqueio examinadas uma rotina que remova os follows existentes dos dois lados quando um bloqueio é criado. A política de leitura de `follows` oculta relações entre contas bloqueadas, mas ocultar a relação não é o mesmo que apagá-la; os registros podem continuar armazenados e voltar a aparecer após desbloqueio.
+
+**Prioridade:** incluir as políticas de curtidas e o ciclo de vida dos follows na matriz de testes e na correção do bloqueio. O resultado esperado deve ser consistente em UI e API: sem curtidas, comentários, follows ou mensagens entre contas bloqueadas, e com a regra de remoção recíproca definida explicitamente.
