@@ -7,6 +7,7 @@ on:
     branches:
       - feature/experience-approval-workflow
       - feature/experience-voice-design-reader-ui
+      - at3-local-dev-setup
 jobs:
   validate:
     runs-on: ubuntu-latest
