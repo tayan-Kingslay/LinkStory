@@ -231,3 +231,22 @@ Preview de preparação: https://linkstorysite-4g7aus5qq-kairox-studio.vercel.ap
 ### 9.6 Correção de precisão da auditoria
 
 A primeira consulta procurou a tabela de configurações apenas no schema `private`. Uma consulta ampliada encontrou a tabela equivalente `public.linkstory_safety_settings`. Portanto, a afirmação anterior de que a estrutura de configurações de segurança estava ausente foi corrigida: **o que está ausente é a tabela privada proposta pelo arquivo; o banco já usa uma tabela pública protegida por RLS e políticas de proprietário**. Essa distinção evita criar uma tabela duplicada e quebrar as RPCs atuais.
+
+
+### 9.7 Privacidade de perfis — divergência crítica confirmada
+
+Uma consulta adicional verificou que a função `private.can_view_profile(uuid)` não existe no banco remoto. Ela é declarada no arquivo `202611030003_linkstory_profile_privacy.sql`, mas depende de `private.user_safety_settings`, enquanto o banco atual usa `public.linkstory_safety_settings`.
+
+As políticas remotas consultadas também não aplicam `profile_visibility` nas leituras de conteúdo:
+
+- `profiles_public_read` usa `true`;
+- `posts_public_read` verifica bloqueio por `private.can_interact_with_user`, mas não verifica visibilidade privada do autor;
+- `comments_public_read` verifica bloqueios e acesso ao post, mas não a visibilidade privada do perfil;
+- `follows_public_read` verifica bloqueios, mas não a visibilidade privada;
+- as políticas públicas de mangás/capítulos/páginas verificam publicação, mas não a privacidade do perfil do criador.
+
+Os grants por coluna atualmente impedem leitura de `recovery_email` e `preferences` por clientes comuns, mas permitem leitura de campos como `k_code` e `verification_type`, além dos campos de apresentação.
+
+**Conclusão:** a configuração `profile_visibility = 'private'` pode estar salva, mas não está sendo aplicada de forma consistente pelo RLS observado. Esconder posts apenas na interface não é proteção suficiente: chamadas diretas à API precisam respeitar a mesma regra. Isso deve ser tratado como prioridade alta antes de considerar a AT3 segura.
+
+A correção precisa preservar o comportamento esperado de perfis públicos e privados, seguidores aprovados e contas bloqueadas. Não aplicar a migration antiga diretamente: primeiro adaptar a lógica à tabela real `public.linkstory_safety_settings`, revisar grants e políticas em ambiente isolado e testar com contas fictícias.
