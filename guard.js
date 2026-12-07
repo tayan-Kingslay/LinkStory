@@ -94,14 +94,25 @@
     },
     mountBlockButton(container, userId, label = 'Bloquear criador') {
       if (!container || !userId) return null;
+      if (!document.querySelector('link[data-linkstory-guard-styles]')) {
+        const style = document.createElement('link');
+        style.rel = 'stylesheet';
+        style.href = 'guard-controls.css?v=1';
+        style.dataset.linkstoryGuardStyles = 'true';
+        document.head.append(style);
+      }
       const button = document.createElement('button');
       const status = document.createElement('span');
       status.className = 'linkstory-block-status';
       status.setAttribute('role', 'status');
+      status.setAttribute('aria-live', 'polite');
       button.type = 'button';
+      button.className = 'linkstory-block-button';
       button.textContent = label;
       button.setAttribute('aria-pressed', 'false');
       let busy = false;
+      let isBlocked = false;
+
       const refresh = async () => {
         const { data: { user }, error } = await client.auth.getUser();
         if (error || !user || user.id === userId) {
@@ -109,37 +120,56 @@
           status.hidden = true;
           return;
         }
-        const blocked = await window.LinkStoryGuard.isUserBlocked(userId);
-        button.textContent = blocked ? 'Desbloquear criador' : label;
-        button.setAttribute('aria-pressed', String(blocked));
+        isBlocked = await window.LinkStoryGuard.isUserBlocked(userId);
+        button.textContent = isBlocked ? 'Desbloquear criador' : label;
+        button.setAttribute('aria-pressed', String(isBlocked));
+        button.hidden = false;
+        status.hidden = false;
       };
+
       button.addEventListener('click', async () => {
         if (busy) return;
+        const action = isBlocked ? 'desbloquear' : 'bloquear';
+        const confirmed = window.confirm(
+          isBlocked
+            ? 'Desbloquear esta conta? Ela poderá voltar a interagir com você conforme suas configurações.'
+            : 'Bloquear esta conta? Vocês deixarão de interagir, e os follows entre as duas contas serão removidos.'
+        );
+        if (!confirmed) return;
+
         busy = true;
         button.disabled = true;
+        button.setAttribute('aria-busy', 'true');
         status.textContent = '';
         try {
-          const blocked = await window.LinkStoryGuard.isUserBlocked(userId);
-          if (blocked) {
+          if (isBlocked) {
             await window.LinkStoryGuard.unblockUser(userId);
+            isBlocked = false;
             button.textContent = label;
             button.setAttribute('aria-pressed', 'false');
             status.textContent = 'Bloqueio removido.';
           } else {
             await window.LinkStoryGuard.blockUser(userId);
+            isBlocked = true;
             button.textContent = 'Desbloquear criador';
             button.setAttribute('aria-pressed', 'true');
-            status.textContent = 'Criador bloqueado. O conteúdo será atualizado ao sair desta página.';
+            status.textContent = 'Conta bloqueada. Atualizando conteúdo…';
+            window.dispatchEvent(new CustomEvent('linkstory:user-blocked', { detail: { userId } }));
+            window.setTimeout(() => window.location.reload(), 700);
           }
         } catch (error) {
           status.textContent = error?.message || 'Não foi possível alterar o bloqueio.';
         } finally {
           busy = false;
           button.disabled = false;
+          button.removeAttribute('aria-busy');
         }
       });
+
       container.append(button, status);
-      refresh().catch(error => { status.textContent = error?.message || 'Não foi possível consultar o bloqueio.'; });
+      refresh().catch(error => {
+        status.textContent = error?.message || 'Não foi possível consultar o bloqueio.';
+      });
       return button;
     },
     async blockUser(userId) {
