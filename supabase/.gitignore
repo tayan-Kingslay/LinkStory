@@ -1,0 +1,9 @@
+# Supabase local development
+.branches
+.temp
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+.env.keys
