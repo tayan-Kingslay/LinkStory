@@ -21,7 +21,7 @@ end $$;
 -- B must not be able to like A's post, comment, or manga through SQL/RLS.
 set role authenticated;
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-000000000002', false);
-do $
+do $$
 begin
   begin
     insert into public.post_likes (user_id, post_id)
@@ -41,7 +41,7 @@ begin
     raise exception 'FAIL: blocked manga like was accepted';
   exception when insufficient_privilege then null;
   end;
-end $;
+end $$;
 reset role;
 
 do $$
