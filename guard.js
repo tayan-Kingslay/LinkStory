@@ -101,6 +101,7 @@
         style.dataset.linkstoryGuardStyles = 'true';
         document.head.append(style);
       }
+
       const button = document.createElement('button');
       const status = document.createElement('span');
       status.className = 'linkstory-block-status';
@@ -110,8 +111,37 @@
       button.className = 'linkstory-block-button';
       button.textContent = label;
       button.setAttribute('aria-pressed', 'false');
+      button.hidden = true;
+      status.hidden = true;
       let busy = false;
       let isBlocked = false;
+
+      const dialog = document.createElement('dialog');
+      dialog.className = 'linkstory-block-dialog';
+      dialog.setAttribute('aria-labelledby', 'linkstory-block-dialog-title');
+      dialog.innerHTML = '<form method="dialog" class="linkstory-block-dialog__form">' +
+        '<div class="linkstory-block-dialog__mark" aria-hidden="true">⛨</div>' +
+        '<h2 id="linkstory-block-dialog-title">Confirmar ação</h2>' +
+        '<p class="linkstory-block-dialog__message"></p>' +
+        '<div class="linkstory-block-dialog__actions">' +
+        '<button type="submit" value="cancel" class="linkstory-block-dialog__cancel">Cancelar</button>' +
+        '<button type="submit" value="confirm" class="linkstory-block-dialog__confirm">Confirmar</button>' +
+        '</div></form>';
+      document.body.append(dialog);
+
+      const askConfirmation = (blocked) => new Promise(resolve => {
+        dialog.querySelector('h2').textContent = blocked ? 'Desbloquear conta?' : 'Bloquear conta?';
+        dialog.querySelector('.linkstory-block-dialog__message').textContent = blocked
+          ? 'A conta poderá voltar a interagir com você conforme suas configurações.'
+          : 'Vocês deixarão de interagir. Os follows entre as duas contas serão removidos.';
+        dialog.querySelector('.linkstory-block-dialog__confirm').textContent = blocked ? 'Desbloquear' : 'Bloquear conta';
+        const onClose = () => {
+          dialog.removeEventListener('close', onClose);
+          resolve(dialog.returnValue === 'confirm');
+        };
+        dialog.addEventListener('close', onClose);
+        dialog.showModal();
+      });
 
       const refresh = async () => {
         const { data: { user }, error } = await client.auth.getUser();
@@ -129,13 +159,8 @@
 
       button.addEventListener('click', async () => {
         if (busy) return;
-        const action = isBlocked ? 'desbloquear' : 'bloquear';
-        const confirmed = window.confirm(
-          isBlocked
-            ? 'Desbloquear esta conta? Ela poderá voltar a interagir com você conforme suas configurações.'
-            : 'Bloquear esta conta? Vocês deixarão de interagir, e os follows entre as duas contas serão removidos.'
-        );
-        if (!confirmed) return;
+        const confirmed = await askConfirmation(isBlocked);
+        if (!confirmed || busy) return;
 
         busy = true;
         button.disabled = true;
