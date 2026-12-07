@@ -3,7 +3,7 @@
   appearance:none;border:1px solid var(--border-color,rgba(120,140,165,.34));
   border-radius:12px;padding:10px 14px;min-height:40px;
   color:var(--text-color,inherit);background:var(--card-bg,rgba(255,255,255,.72));
-  font:700 13px/1.2 inherit;cursor:pointer;
+  font-family:inherit;font-size:13px;font-weight:700;line-height:1.2;cursor:pointer;
   transition:background .18s ease,border-color .18s ease,transform .18s ease,opacity .18s ease;
 }
 .linkstory-block-button:hover:not(:disabled){
