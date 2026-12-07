@@ -101,9 +101,14 @@ with check ((select auth.uid()) = user_id);
 create policy manga_likes_public_read on public.manga_likes
 for select to anon, authenticated using (true);
 
+create policy follows_owner_insert on public.follows
+for insert to authenticated
+with check ((select auth.uid()) = follower_id);
+
 grant usage on schema public, auth, private to anon, authenticated;
 grant execute on function auth.uid() to anon, authenticated;
 grant execute on function private.can_interact_with_user(uuid) to anon, authenticated;
+grant select on public.posts, public.comments, public.mangas to anon, authenticated;
 grant select, insert, delete on public.post_likes, public.comment_likes, public.manga_likes to anon, authenticated;
 grant select, insert, delete on public.follows, public.user_blocks to anon, authenticated;
 
