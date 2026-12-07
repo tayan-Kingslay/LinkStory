@@ -66,3 +66,36 @@ Esta foi uma revisão estática baseada nos arquivos da branch e no catálogo/po
 ## Critério para avançar à próxima etapa
 
 Não avançar ainda. Primeiro preparar a baseline local, implementar a correção de banco e UX desta etapa, executar os testes listados e validar o preview. A próxima etapa da AT3 só começa quando bloqueios e curtidas estiverem comprovadamente corretos.
+
+
+---
+
+## Implementação realizada na branch (07/12/2026)
+
+A correção foi implementada na branch de desenvolvimento, sem aplicar alterações ao banco hospedado:
+
+- Migration gerada pelo Supabase CLI: `20261207163113_at3_block_likes_and_follow_cleanup.sql`.
+- INSERT de curtidas em posts, comentários e mangás agora valida o autor do conteúdo com `private.can_interact_with_user`.
+- SELECT das curtidas agora oculta relações quando o usuário atual está bloqueado com o autor ou com quem curtiu.
+- Ao bloquear, um trigger remove follows nas duas direções, sem gerar notificação.
+- Um segundo trigger impede novos follows entre contas bloqueadas. Os dois triggers usam lock transacional por par para reduzir a possibilidade de corrida entre bloquear e seguir.
+- A rotina de bloqueio do cliente ganhou confirmação acessível, estados de carregamento, feedback e atualização da página após bloquear.
+- O perfil público agora carrega o controle de bloqueio; o botão fica escondido no próprio perfil e aparece ao visitar outra conta.
+- Os controles ganharam CSS próprio, com tema claro/escuro, foco visível, estados desabilitados e diálogo de confirmação.
+
+## Validação executada
+
+- `node --check guard.js`: aprovado.
+- `node --check build.js`: aprovado.
+- `npm run build`: aprovado.
+- Verificação dos arquivos gerados em `dist/`: CSS e integração do perfil público presentes.
+- Migration executada em fixture PostgreSQL isolada via PGlite: aprovada para os cenários de bloqueio de curtida em post/comentário/mangá, ocultação de curtidas de conta bloqueada, remoção dos follows em ambas as direções, bloqueio de novo follow e ausência de restauração do follow após desbloqueio.
+- O teste isolado usa schema mínimo com colunas e funções compatíveis com o schema remoto consultado. **Não substitui o teste de integração com Supabase local.**
+
+## O que ainda impede declarar a etapa concluída
+
+- O ambiente de execução não tem Docker instalado; por isso, não foi possível iniciar a stack Supabase local nem rodar `supabase db lint --local` / testes com Auth e PostgREST reais.
+- A migration ainda não foi aplicada ao projeto Supabase hospedado — deliberadamente, para não alterar produção antes da validação completa.
+- A etapa só poderá ser aprovada após executar os testes de API com contas fictícias no Supabase local e validar o comportamento visual no preview.
+
+**Estado:** implementação de código e migration preparada; build e testes isolados aprovados; integração Supabase e aprovação final ainda pendentes.
