@@ -325,3 +325,24 @@ O preview Vercel do mesmo commit também ficou `READY` e respondeu HTTP 200:
 https://linkstorysite-3gktnf3bi-kairox-studio.vercel.app
 
 Esses testes validam que a branch de auditoria continua compilando. Eles não substituem testes funcionais de autenticação, privacidade, bloqueios, denúncias, Storage ou fluxos AT3.
+
+
+## 11. Recuperação de migrations entre branches (07/12/2026)
+
+Foi feita a leitura das árvores Git das branches históricas para procurar migrations que não estivessem na branch de trabalho.
+
+| Branch consultada | Arquivos SQL em `supabase/migrations` | Observação |
+|---|---:|---|
+| `feature/linkstory-guard` | 6 | Pacote inicial de guard/moderação/privacidade/bloqueio |
+| `design-refresh-2026-11` | 24 | Pacote inicial mais migrations de chat, segurança e mangá |
+| `feature/experience-approval-workflow` | 28 | Inclui workflow de aprovação de experiência |
+| `studio-control-center-2026-11` | 29 | Inclui também as migrations posteriores de mangá |
+| `at3-local-dev-setup` | 29 | Mesmo conjunto de 29 da branch-base |
+| `main` | 0 | Nenhum arquivo encontrado nesse caminho |
+| `backup-before-fy-v8` | 0 | Nenhum arquivo encontrado nesse caminho |
+
+A comparação confirma que as 29 migrations presentes na branch de trabalho já correspondem ao conjunto mais completo encontrado entre as branches consultadas. As branches antigas não recuperam, por si só, as 35 entradas remotas que ainda não têm arquivo de mesmo nome.
+
+Também foi feita busca no histórico de commits por `add_post_archive_timestamp` e variações de "archive timestamp posts"; não foi encontrado commit correspondente no repositório acessível. A migration remota de arquivamento continua precisando ser reconstruída a partir do estado real do schema e de evidência histórica, sem inventar SQL nem alterar o histórico remoto.
+
+**Decisão:** não copiar migrations de branches antigas para a branch de trabalho, pois elas já estão presentes; não criar migration substituta apenas para preencher contagem; continuar a reconciliação usando schema, funções, constraints, triggers, grants e políticas como fonte de evidência.
