@@ -99,3 +99,22 @@ A correção foi implementada na branch de desenvolvimento, sem aplicar alteraç
 - A etapa só poderá ser aprovada após executar os testes de API com contas fictícias no Supabase local e validar o comportamento visual no preview.
 
 **Estado:** implementação de código e migration preparada; build e testes isolados aprovados; integração Supabase e aprovação final ainda pendentes.
+
+
+## Validação adicional em nuvem — PostgreSQL descartável (07/12/2026)
+
+Como o projeto está sendo conduzido apenas pelo celular, foi criado um fluxo de teste no GitHub Actions com um serviço PostgreSQL 16 temporário. O banco é criado do zero para cada execução e destruído ao final; nenhum segredo ou endpoint do Supabase hospedado é usado.
+
+**Execução:** [GitHub Actions — AT3 phase 01 database security tests](https://github.com/tayan-Kingslay/LinkStory/actions/runs/47894410836)
+
+**Resultado:** aprovado. O workflow confirmou:
+- fixture isolada criada;
+- migration da etapa 01 aplicada com sucesso no PostgreSQL descartável;
+- RLS negando curtidas de B no post, comentário e mangá de A quando A bloqueia B;
+- curtidas legítimas de C continuam permitidas;
+- curtidas antigas de B ficam ocultas para A;
+- follows A→B e B→A são removidos ao bloquear;
+- novo follow entre contas bloqueadas é recusado;
+- desbloquear não restaura os follows apagados.
+
+**Limite importante:** isso valida a migration e as regras SQL/RLS em PostgreSQL real, mas não é uma stack Supabase completa com Auth e PostgREST. A validação ponta a ponta pela API Supabase e pela interface continua pendente. A migration permanece sem aplicação no projeto hospedado/produção.
