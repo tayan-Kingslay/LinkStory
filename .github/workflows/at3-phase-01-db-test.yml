@@ -8,6 +8,13 @@ on:
       - "supabase/migrations/**"
       - "supabase/tests/**"
       - ".github/workflows/at3-phase-01-db-test.yml"
+  pull_request:
+    branches:
+      - studio-control-center-2026-11
+    paths:
+      - "supabase/migrations/**"
+      - "supabase/tests/**"
+      - ".github/workflows/at3-phase-01-db-test.yml"
   workflow_dispatch:
 
 permissions:
