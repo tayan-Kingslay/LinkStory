@@ -32,3 +32,34 @@ html[data-ls-theme="dark"] .linkstory-block-button[aria-pressed="true"]{
   color:#ff9da4;border-color:rgba(255,130,140,.35);background:rgba(170,54,65,.13);
 }
 @media(prefers-reduced-motion:reduce){.linkstory-block-button{transition:none}}
+
+.linkstory-block-dialog{
+  width:min(420px,calc(100% - 28px));max-width:420px;
+  border:1px solid rgba(150,170,195,.28);border-radius:22px;
+  padding:0;color:var(--text-color,#202a38);
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(245,248,252,.97));
+  box-shadow:0 26px 90px rgba(10,24,44,.28);
+}
+.linkstory-block-dialog::backdrop{background:rgba(12,22,36,.48);backdrop-filter:blur(5px)}
+.linkstory-block-dialog__form{padding:26px}
+.linkstory-block-dialog__mark{
+  width:42px;height:42px;display:grid;place-items:center;margin-bottom:16px;
+  border-radius:14px;background:rgba(190,72,72,.1);color:#b83c45;font-size:22px;
+}
+.linkstory-block-dialog h2{margin:0 0 9px;font-size:21px;line-height:1.2;letter-spacing:-.035em}
+.linkstory-block-dialog__message{margin:0;color:var(--muted-color,#718096);font-size:14px;line-height:1.6}
+.linkstory-block-dialog__actions{display:flex;justify-content:flex-end;gap:9px;margin-top:24px}
+.linkstory-block-dialog__actions button{
+  min-height:42px;padding:0 15px;border-radius:12px;
+  font:inherit;font-size:13px;font-weight:800;cursor:pointer;
+}
+.linkstory-block-dialog__cancel{border:1px solid rgba(130,150,175,.3);background:transparent;color:inherit}
+.linkstory-block-dialog__confirm{border:1px solid #b83c45;background:#b83c45;color:#fff}
+.linkstory-block-dialog__actions button:focus-visible{outline:3px solid rgba(57,127,210,.45);outline-offset:3px}
+html[data-ls-theme="dark"] .linkstory-block-dialog{
+  color:#f0f4fa;border-color:rgba(255,255,255,.12);
+  background:linear-gradient(145deg,#283444,#1d2836);
+}
+html[data-ls-theme="dark"] .linkstory-block-dialog__message{color:#bac7d7}
+html[data-ls-theme="dark"] .linkstory-block-dialog__cancel{border-color:rgba(255,255,255,.18)}
+@media(max-width:420px){.linkstory-block-dialog__form{padding:22px}.linkstory-block-dialog__actions button{flex:1}}
