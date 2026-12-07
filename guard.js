@@ -97,7 +97,7 @@
       if (!document.querySelector('link[data-linkstory-guard-styles]')) {
         const style = document.createElement('link');
         style.rel = 'stylesheet';
-        style.href = 'guard-controls.css?v=1';
+        style.href = '/guard-controls.css?v=1';
         style.dataset.linkstoryGuardStyles = 'true';
         document.head.append(style);
       }
