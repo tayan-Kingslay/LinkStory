@@ -1,0 +1,58 @@
+name: AT3 phase 01 database security tests
+
+on:
+  push:
+    branches:
+      - at3-local-dev-setup
+    paths:
+      - "supabase/migrations/**"
+      - "supabase/tests/**"
+      - ".github/workflows/at3-phase-01-db-test.yml"
+  pull_request:
+    branches:
+      - studio-control-center-2026-11
+    paths:
+      - "supabase/migrations/**"
+      - "supabase/tests/**"
+      - ".github/workflows/at3-phase-01-db-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-security-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: at3_test_only_password
+          POSTGRES_DB: linkstory_at3_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d linkstory_at3_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      DATABASE_URL: postgres://postgres:at3_test_only_password@localhost:5432/linkstory_at3_test
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes postgresql-client
+
+      - name: Prepare isolated fixture
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/at3_phase_01_fixture.sql
+
+      - name: Apply AT3 phase 01 migration to disposable database
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/migrations/20261207163113_at3_block_likes_and_follow_cleanup.sql
+
+      - name: Verify RLS, likes, block cleanup and follow protection
+        run: psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f supabase/tests/at3_phase_01_assertions.sql

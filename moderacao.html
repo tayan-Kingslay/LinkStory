@@ -169,6 +169,36 @@ html[data-ls-theme="dark"] .case:hover{
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script><script>
 const queue=document.getElementById('queue'),statusEl=document.getElementById('status');let filter='pending';
 const labels={harassment:'Assédio ou bullying',hate:'Discurso de ódio',sexual_content:'Conteúdo sexual inadequado',minor_safety:'Segurança de menores',violence:'Violência ou ameaça',self_harm:'Incentivo à automutilação',copyright:'Direitos autorais',spam:'Spam ou golpe',privacy:'Exposição de dados pessoais',other:'Outro'};
-async function load(){queue.innerHTML='';statusEl.textContent='Carregando denúncias…';try{const{data:{user},error:authError}=await linkstorySupabase.auth.getUser();if(authError||!user){location.href='login.html';return}const{data,error}=await linkstorySupabase.rpc('linkstory_moderation_queue',{p_status:filter});if(error)throw error;if(!data?.length){statusEl.textContent='Nenhuma denúncia nesta categoria.';queue.innerHTML='<div class="empty">Tudo em ordem por aqui.</div>';return}statusEl.textContent=data.length+' denúncia(s) encontrada(s).';data.forEach(r=>{const el=document.createElement('article');el.className='case';const date=new Date(r.created_at).toLocaleString('pt-BR');el.innerHTML='<div class="case-head"><strong>Denúncia · '+String(r.target_type).toUpperCase()+'</strong><span class="badge">'+(labels[r.reason]||r.reason)+'</span></div><div class="meta">ID: '+r.id+' · Recebida em '+date+' · Denunciante: '+r.reporter_id+'</div><div class="meta">Conteúdo denunciado: '+r.target_id+' · Estado: '+r.status+'</div><div class="details"></div><textarea maxlength="2000" placeholder="Explique a análise e a decisão (mínimo 5 caracteres)…"></textarea><div class="actions"><button data-decision="reviewing">Assumir análise</button><button class="primary" data-decision="actioned">Registrar violação</button><button data-decision="dismissed">Arquivar sem violação</button></div>';el.querySelector('.details').textContent=r.details||'Nenhum detalhe adicional informado.';el.querySelectorAll('button[data-decision]').forEach(b=>b.addEventListener('click',async()=>{const explanation=el.querySelector('textarea').value.trim();if(explanation.length<5){alert('Escreva uma justificativa com pelo menos 5 caracteres.');return}b.disabled=true;try{const{error}=await linkstorySupabase.rpc('linkstory_review_report',{p_report_id:r.id,p_decision:b.dataset.decision,p_resolution:explanation});if(error)throw error;await load()}catch(e){alert(e.message||'Não foi possível registrar a decisão.');b.disabled=false}}));queue.append(el)})}catch(e){statusEl.textContent=e.message||'Não foi possível carregar a central.';queue.innerHTML='<div class="empty">Acesso negado ou sistema ainda não ativado. A equipe precisa estar cadastrada como moderadora e a migração precisa estar instalada.</div>'}}
-document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.status;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('active',x===b));load()}));load();
+function node(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=String(text);return el}
+function renderReport(r){
+  const el=node('article','case'),head=node('div','case-head'),title=node('strong','',`Denúncia · ${String(r.target_type||'').toUpperCase()}`),badge=node('span','badge',labels[r.reason]||r.reason||'Motivo não informado');
+  head.append(title,badge);el.append(head);
+  el.append(node('div','meta',`ID: ${r.id} · Recebida em ${new Date(r.created_at).toLocaleString('pt-BR')} · Denunciante: ${r.reporter_id}`));
+  el.append(node('div','meta',`Conteúdo denunciado: ${r.target_id} · Estado: ${r.status}`));
+  el.append(node('div','details',r.details||'Nenhum detalhe adicional informado.'));
+  const textarea=node('textarea');textarea.maxLength=2000;textarea.placeholder='Explique a análise e a decisão (mínimo 5 caracteres)…';textarea.setAttribute('aria-label','Justificativa da decisão');el.append(textarea);
+  const actions=node('div','actions');
+  [['reviewing','Assumir análise',false],['actioned','Registrar violação',true],['dismissed','Arquivar sem violação',false]].forEach(([decision,label,primary])=>{
+    const button=node('button',primary?'primary':'',label);button.dataset.decision=decision;
+    button.addEventListener('click',async()=>{
+      const explanation=textarea.value.trim();
+      if(explanation.length<5){statusEl.textContent='Escreva uma justificativa com pelo menos 5 caracteres.';textarea.focus();return}
+      actions.querySelectorAll('button').forEach(x=>x.disabled=true);statusEl.textContent='Registrando decisão…';
+      try{const{error}=await linkstorySupabase.rpc('linkstory_review_report',{p_report_id:r.id,p_decision:decision,p_resolution:explanation});if(error)throw error;await load()}
+      catch(error){statusEl.textContent=error?.message||'Não foi possível registrar a decisão.';actions.querySelectorAll('button').forEach(x=>x.disabled=false)}
+    });actions.append(button)
+  });el.append(actions);return el
+}
+async function load(){
+  queue.replaceChildren();statusEl.textContent='Carregando denúncias…';
+  try{
+    const{data:{user},error:authError}=await linkstorySupabase.auth.getUser();
+    if(authError||!user){location.href='login.html';return}
+    const{data,error}=await linkstorySupabase.rpc('linkstory_moderation_queue',{p_status:filter});if(error)throw error;
+    if(!data?.length){statusEl.textContent='Nenhuma denúncia nesta categoria.';queue.append(node('div','empty','Tudo em ordem por aqui.'));return}
+    statusEl.textContent=data.length+' denúncia(s) encontrada(s).';data.forEach(report=>queue.append(renderReport(report)));
+  }catch(error){statusEl.textContent=error?.message||'Não foi possível carregar a central.';queue.append(node('div','empty','Acesso restrito à equipe de moderação.'))}
+}
+document.querySelectorAll('#filters button').forEach(button=>button.addEventListener('click',()=>{filter=button.dataset.status;document.querySelectorAll('#filters button').forEach(item=>item.classList.toggle('active',item===button));load()}));
+load();
 </script></body></html>
