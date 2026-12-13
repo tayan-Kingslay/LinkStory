@@ -43,3 +43,13 @@ A ordem das páginas será definida com o proprietário. Não iniciar a próxima
 - Nenhuma alteração na produção ou no Supabase sem autorização e plano de validação.
 - Link de teste só será compartilhado quando a versão estiver pronta para avaliação.
 - Publicação oficial somente depois da aprovação explícita do proprietário.
+
+## Princípio obrigatório de distribuição visual
+- Usar como referência de qualidade a organização de interfaces mobile bem resolvidas, nunca copiar a identidade visual de outro aplicativo.
+- Distribuir cada elemento com proporção adequada: nada excessivamente grande, minúsculo, espremido ou solto sem propósito.
+- Manter alinhamentos consistentes entre títulos, ícones, campos, cards, listas e navegação.
+- Criar espaçamento e áreas de respiro previsíveis entre seções, respeitando a hierarquia do conteúdo.
+- Centralizar e equilibrar os conjuntos visuais na largura disponível, com margens coerentes e adaptação por tamanho de tela.
+- Tratar safe areas e áreas de toque como parte do layout, sem sobreposição com a interface do sistema.
+- Aplicar esse princípio em todas as páginas da AT4, não apenas na página inicial.
+- Preservar a identidade própria do LinkStory; referências externas servem somente para avaliar distribuição, proporção e clareza.
