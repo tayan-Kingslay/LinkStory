@@ -3,6 +3,12 @@
 ## Regra principal
 AT4 será trabalhada página por página. Em cada página, o escopo é modernizar o design e acrescentar novas funções aprovadas, sem alterar, remover ou quebrar funcionalidades existentes.
 
+## Direção visual
+- Nome da linguagem visual: **Glass Native Experience (GNX)**.
+- Página 01: Página Inicial.
+- Objetivo: manter o vidro sofisticado da AT3, com navegação, superfícies e hierarquia mais próximas de um aplicativo mobile nativo.
+- A camada GNX da Página Inicial fica isolada em `at4-home-gnx.css`; não altera handlers, rotas, consultas, autenticação ou contratos existentes.
+
 ## O que pode mudar
 - Design visual, layout, tipografia, espaçamentos, ícones, animações e responsividade.
 - Adaptação mobile-first para iPhone 8 Plus e outros celulares.
