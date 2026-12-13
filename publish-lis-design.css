@@ -189,3 +189,27 @@ html[data-ls-theme="dark"] .lis-actions{background:#172538!important;border-colo
  .lis-controls label{font-size:11px!important}
  .lis-actions{margin-left:-14px!important;margin-right:-14px!important;padding-left:14px!important;padding-right:14px!important}
 }
+
+/* LIS v3 — correção estrutural: legenda fora do canvas e viewport 5:3 compacto.
+   pointer:coarse cobre iPhone com Safari em modo 'site para computador'. */
+.lis-crop-card{grid-template-rows:auto auto auto auto auto!important;align-content:start!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+.lis-crop-stage{width:min(100%,62dvh)!important;max-width:100%!important;height:auto!important;aspect-ratio:5/3!important;min-height:0!important;flex:none!important;margin:0 auto!important;overflow:hidden!important}
+.lis-crop-stage canvas{width:100%!important;height:100%!important;object-fit:fill!important}
+.lis-safe-legend{display:grid!important;grid-template-columns:1fr 1.125fr 1fr!important;align-items:center!important;width:min(100%,62dvh)!important;max-width:100%!important;margin:8px auto 12px!important;gap:4px!important;text-align:center!important;line-height:1.25!important;white-space:normal!important}
+.lis-safe-legend span,.lis-safe-legend strong{min-width:0!important;overflow-wrap:anywhere!important}
+.lis-controls{grid-template-columns:repeat(3,minmax(0,1fr))!important;min-width:0!important}
+.lis-controls label{min-width:0!important}
+.lis-controls input{display:block!important;max-width:100%!important}
+@media(pointer:coarse){
+ .lis-crop{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important}
+ .lis-crop-card{width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 12px)!important;display:flex!important;flex-direction:column!important;gap:0!important;overflow-y:auto!important}
+ .lis-crop-head{flex:0 0 auto!important;min-width:0!important}
+ .lis-crop-head strong{min-width:0!important;font-size:clamp(15px,3.5vw,19px)!important}
+ .lis-crop-card>p{flex:0 0 auto!important;margin:10px 0 12px!important;font-size:clamp(11px,2.6vw,14px)!important;line-height:1.4!important}
+ .lis-crop-stage{flex:0 0 auto!important;width:min(100%,58dvh)!important;max-width:100%!important;height:auto!important;aspect-ratio:5/3!important;margin:0 auto!important}
+ .lis-crop-stage canvas{width:100%!important;height:100%!important}
+ .lis-safe-legend{flex:0 0 auto!important;width:min(100%,58dvh)!important;margin:8px auto 12px!important;font-size:clamp(8px,1.8vw,11px)!important}
+ .lis-controls{flex:0 0 auto!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;padding:0 0 12px!important}
+ .lis-controls label{font-size:clamp(10px,2vw,13px)!important;min-width:0!important}
+ .lis-actions{position:sticky!important;bottom:calc(-1 * (env(safe-area-inset-bottom) + 12px))!important;flex:0 0 auto!important;margin:auto -16px calc(-1 * (env(safe-area-inset-bottom) + 12px))!important;padding:12px 16px calc(env(safe-area-inset-bottom) + 12px)!important}
+}
