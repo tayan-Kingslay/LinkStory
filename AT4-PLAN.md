@@ -9,6 +9,14 @@ AT4 será trabalhada página por página. Em cada página, o escopo é moderniza
 - Objetivo: manter o vidro sofisticado da AT3, com navegação, superfícies e hierarquia mais próximas de um aplicativo mobile nativo.
 - A camada GNX da Página Inicial fica isolada em `at4-home-gnx.css`; não altera handlers, rotas, consultas, autenticação ou contratos existentes.
 
+## Página 02 — DFX (Discovery Flow Experience)
+- Nome da etapa: **DFX — Discovery Flow Experience**.
+- Página: **Pra você** (`fy.html`).
+- DFX é a segunda etapa visual dentro da direção geral GNX; não é uma identidade copiada de outro aplicativo.
+- Objetivo: reorganizar tabs, compositor, publicações, ações e superfícies com proporções equilibradas, alinhamento consistente e espaçamento confortável.
+- Implementação exclusivamente visual em `at4-dfx-feed.css`; preservar integralmente scripts, eventos, consultas, publicação, curtidas, comentários, vídeos e navegação já existentes.
+- Manter tema claro/escuro, safe areas e responsividade, com prioridade para iPhone 8 Plus.
+
 ## O que pode mudar
 - Design visual, layout, tipografia, espaçamentos, ícones, animações e responsividade.
 - Adaptação mobile-first para iPhone 8 Plus e outros celulares.
