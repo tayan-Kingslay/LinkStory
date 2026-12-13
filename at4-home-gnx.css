@@ -155,3 +155,57 @@ html[data-ls-theme="dark"] #menuDialog,html[data-ls-theme="dark"] #searchDialog{
   .book,.ranking-entry a,.header.home-header .circle{transition:transform .2s ease,box-shadow .2s ease!important}
   .book:active,.ranking-entry a:active{transform:scale(.985)!important}
 }
+
+
+/* GNX · Princípio de distribuição visual
+   Hierarquia, proporção, respiro e alinhamento consistentes — sem alterar comportamento. */
+:root{
+  --gnx-content-gutter:clamp(13px,3.8vw,24px);
+  --gnx-section-space:clamp(24px,5.5vw,34px);
+  --gnx-control-size:42px;
+  --gnx-card-radius:20px;
+}
+body{overflow-x:hidden!important}
+main,.catalog,.creator{
+  box-sizing:border-box!important;
+}
+.catalog,.creator{
+  width:100%!important;
+  max-width:1080px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.shelf{
+  width:100%!important;
+  min-width:0!important;
+}
+.shelf-head{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+}
+.shelf-heading{min-width:0!important}
+.shelf-title,.shelf-subtitle{
+  overflow-wrap:anywhere!important;
+}
+.track{
+  align-items:stretch!important;
+}
+#lsBottomNav a{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:0!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+}
+#lsBottomNav .ls-icon{
+  flex:0 0 auto!important;
+}
+@media(max-width:420px){
+  .shelf-head{gap:9px!important}
+  .shelf-heading{gap:8px!important}
+  #lsBottomNav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  #lsBottomNav a{font-size:clamp(8px,2.25vw,9px)!important}
+}
