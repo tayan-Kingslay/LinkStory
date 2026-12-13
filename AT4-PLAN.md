@@ -1,24 +1,39 @@
-# LinkStory AT4 — mobile-first application
+# LinkStory AT4 — redesign por páginas
 
-## Release rule
-- All AT4 work stays on `at4-mobile-first-2026-12`.
-- No production deployment, merge, or public test URL before owner approval.
-- Existing production and backend data remain untouched during design and validation.
+## Regra principal
+AT4 será trabalhada página por página. Em cada página, o escopo é modernizar o design e acrescentar novas funções aprovadas, sem alterar, remover ou quebrar funcionalidades existentes.
 
-## Product direction
-AT4 turns the installed LinkStory experience into a phone-first application, not a desktop website squeezed into a phone.
+## O que pode mudar
+- Design visual, layout, tipografia, espaçamentos, ícones, animações e responsividade.
+- Adaptação mobile-first para iPhone 8 Plus e outros celulares.
+- Novas funções claramente aditivas, sem substituir comportamentos existentes.
+- Melhorias de acessibilidade e experiência de toque.
 
-## Foundations
-- Respect iOS status bar and safe areas (top, sides, and bottom).
-- Keep the iPhone system status visible; never imitate the clock, signal, Wi-Fi, or battery inside the page.
-- Ensure bottom navigation and sheets clear the home-indicator / safe-area region.
-- Prevent iOS input auto-zoom by using at least 16px text in form controls.
-- Keep touch targets and scrolling natural on phones.
-- Preserve existing authentication, posts, comments, messages, manga, and backend behavior.
+## O que não pode mudar sem autorização explícita
+- Lógica existente, autenticação, regras de conta e permissões.
+- Fluxos de publicação, curtidas, comentários, mensagens, seguidores e leitura.
+- Integrações, banco de dados, APIs, contratos e estrutura de dados.
+- Comportamentos já funcionais ou conteúdo dos usuários.
 
-## Validation gates
-1. Build and syntax checks.
-2. Route-by-route mobile layout review.
-3. iPhone 8 Plus Safari and installed-home-screen review.
-4. Authentication, navigation, media, and forms regression checks.
-5. Owner approval before any public preview or production promotion.
+## Processo obrigatório por página
+1. Auditar a página atual e mapear os comportamentos que precisam ser preservados.
+2. Definir e implementar somente o redesign e as novas funções aprovadas.
+3. Comparar antes/depois e revisar visualmente em telas móveis e desktop.
+4. Testar regressões para confirmar que as funções existentes continuam iguais.
+5. Entregar a página para aprovação antes de avançar para a próxima.
+
+## Adaptação de aplicativo
+- Respeitar as áreas seguras do iOS: barra de status, bordas e indicador inferior.
+- Não desenhar uma barra falsa para horário, sinal, Wi-Fi ou bateria; essas informações são do sistema.
+- Manter navegação inferior e modais fora da área do indicador de início.
+- Evitar zoom automático do Safari nos campos de formulário.
+- Preservar a versão web e a instalação pela tela inicial.
+
+## Ordem de trabalho
+A ordem das páginas será definida com o proprietário. Não iniciar a próxima página antes da aprovação da anterior.
+
+## Lançamento
+- Desenvolvimento isolado em `at4-mobile-first-2026-12`.
+- Nenhuma alteração na produção ou no Supabase sem autorização e plano de validação.
+- Link de teste só será compartilhado quando a versão estiver pronta para avaliação.
+- Publicação oficial somente depois da aprovação explícita do proprietário.
