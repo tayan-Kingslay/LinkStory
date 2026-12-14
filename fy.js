@@ -286,7 +286,7 @@ async function publishPost(e){
  if(editing?.media_url&&!keepOld){const marker='/storage/v1/object/public/linkstory-media/',at=editing.media_url.indexOf(marker);if(at>=0){const path=decodeURIComponent(editing.media_url.slice(at+marker.length));if(path.startsWith('posts/'+state.user.id+'/')){const cleanup=await sb().storage.from('linkstory-media').remove([path]);if(cleanup.error)console.warn('Mídia antiga não removida do armazenamento:',cleanup.error)}}}
  state.editingPost=null;state.removeEditingMedia=false;$('composeDialog').close();$('composeForm').reset();syncComposerType('post');
  ['mediaPreview','ideaMediaPreview','videoMediaPreview','postMentionResults','ideaMentionResults'].forEach(id=>$(id).replaceChildren());$('postMention').value='';$('ideaMention').value='';$('postMentionBox').hidden=true;$('ideaMentionBox').hidden=true;$('videoDropArea').hidden=false;
- toast(editing?'Publicação atualizada!':'Publicação enviada!');await loadFeed(true);
+ toast(editing?'Publicação atualizada!':'Publicação enviada!');const returnParams=new URLSearchParams(location.search);if(!editing&&returnParams.get('return')==='profile'&&type==='post'&&uploaded?.type==='image'){location.assign('profile.html');return}await loadFeed(true);
  }catch(error){console.error('FY publish:',error);if(uploaded?.path)await sb().storage.from('linkstory-media').remove([uploaded.path]).catch(()=>{});toast(error.message||'Não foi possível salvar.')}
  finally{button.disabled=false;button.textContent=state.editingPost?'Salvar alterações':(type==='video'?'Publicar vídeo':type==='idea'?'Publicar ideia':'Publicar');if($('videoUploadProgress'))$('videoUploadProgress').hidden=true}
 }
@@ -490,5 +490,5 @@ $('feedList').addEventListener('click',async e=>{
  if(b.dataset.action==='menu'){const menu=card.querySelector('.post-menu');const opening=menu.hidden;document.querySelectorAll('.post-menu').forEach(m=>m.hidden=true);menu.hidden=!opening;b.setAttribute('aria-expanded',String(opening));return}
  switch(b.dataset.action){case'like':return toggleLike(id,b);case'comment':return openComments(id);case'share':return sharePostWithFriend(id);case'follow':return followAuthor(id,b);case'edit':card.querySelector('.post-menu').hidden=true;return editPost(id,card);case'archive':card.querySelector('.post-menu').hidden=true;return archivePost(id,card);case'delete':card.querySelector('.post-menu').hidden=true;return deletePost(id,card,b);case'report':return reportPost(id)}
 });
-init().then(()=>{const params=new URLSearchParams(location.search);if(params.get('create')==='video')$('quickVideo').click();const sharedPost=params.get('post');if(sharedPost)openSharedPost(sharedPost)});
+init().then(()=>{const params=new URLSearchParams(location.search);if(params.get('create')==='video')$('quickVideo').click();if(params.get('create')==='photo')$('quickPost').click();const sharedPost=params.get('post');if(sharedPost)openSharedPost(sharedPost)});
 })();
