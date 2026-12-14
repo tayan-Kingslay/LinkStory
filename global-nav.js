@@ -481,15 +481,15 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
     style.id='ls-page-transition-style';
     style.textContent=`
       html.ls-page-transition body{
-        animation:lsPageEnter .45s cubic-bezier(.22,.72,.2,1) both;
-        will-change:opacity,transform;
+        animation:lsPageEnter .32s cubic-bezier(.2,.7,.25,1) both;
+        will-change:opacity;
       }
       html.ls-page-transition body.ls-page-leaving{
-        animation:lsPageLeave .30s cubic-bezier(.4,0,1,1) both;
+        animation:lsPageLeave .24s ease-in both;
         pointer-events:none!important;
       }
-      @keyframes lsPageEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-      @keyframes lsPageLeave{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-8px)}}
+      @keyframes lsPageEnter{from{opacity:0}to{opacity:1}}
+      @keyframes lsPageLeave{from{opacity:1}to{opacity:0}}
       @media(prefers-reduced-motion:reduce){html.ls-page-transition body{animation:none!important}}
     `;
     (document.head||document.documentElement).appendChild(style);
