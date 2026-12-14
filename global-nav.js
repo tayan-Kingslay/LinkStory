@@ -1,4 +1,39 @@
 (()=>{
+  /* Em preview, URLs internas que apontam para o domínio oficial devem continuar no mesmo preview. */
+  const LS_PRODUCTION_HOST='linkstorysite.vercel.app';
+  const lsIsPreview=location.hostname!==LS_PRODUCTION_HOST && location.hostname.startsWith('linkstorysite-') && location.hostname.endsWith('.vercel.app');
+  const lsKeepPreviewOrigin=(root=document)=>{
+    if(!lsIsPreview)return;
+    root.querySelectorAll?.('a[href],form[action]')?.forEach(el=>{
+      const attr=el.tagName==='FORM'?'action':'href';
+      const raw=el.getAttribute(attr);
+      if(!raw)return;
+      try{
+        const url=new URL(raw,location.href);
+        if(url.hostname===LS_PRODUCTION_HOST){
+          url.protocol=location.protocol;
+          url.host=location.host;
+          el.setAttribute(attr,url.href);
+        }
+      }catch{}
+    });
+  };
+  lsKeepPreviewOrigin();
+  if(lsIsPreview&&document.documentElement){
+    new MutationObserver(records=>records.forEach(record=>{
+      record.addedNodes.forEach(node=>{
+        if(node.nodeType===1){
+          if(node.matches?.('a[href],form[action]')){
+            const attr=node.tagName==='FORM'?'action':'href';
+            try{const url=new URL(node.getAttribute(attr),location.href);if(url.hostname===LS_PRODUCTION_HOST){url.protocol=location.protocol;url.host=location.host;node.setAttribute(attr,url.href)}}catch{}
+          }
+          lsKeepPreviewOrigin(node);
+        }
+      });
+      if(record.type==='attributes'&&record.target?.matches?.('a[href],form[action]'))lsKeepPreviewOrigin(record.target.parentElement||document);
+    })).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href','action']});
+  }
+
   /* AT4 universal dock: shared styling across every page that loads this navigation. */
   if(!document.querySelector('link[href^="at4-global-navigation.css"]')){
     const unifiedNavStyle=document.createElement('link');unifiedNavStyle.rel='stylesheet';unifiedNavStyle.href='at4-global-navigation.css?v=1';document.head.appendChild(unifiedNavStyle);
