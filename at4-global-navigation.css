@@ -59,3 +59,6 @@ html[data-ls-theme="dark"] #lsBottomNav a.active .ls-icon{color:#83bdff!importan
   #lsBottomNav a{transition:none!important}
   html.ls-motion-ready body,html.ls-motion-ready body.ls-universal-leaving{animation:none!important}
 }
+
+/* Keep the direct-message composer clear of the universal bottom dock. */
+body.chat-page .compose-wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
