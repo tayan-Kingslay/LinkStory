@@ -1,4 +1,9 @@
 (()=>{
+  /* AT4 universal dock: shared styling across every page that loads this navigation. */
+  if(!document.querySelector('link[href^="at4-global-navigation.css"]')){
+    const unifiedNavStyle=document.createElement('link');unifiedNavStyle.rel='stylesheet';unifiedNavStyle.href='at4-global-navigation.css?v=1';document.head.appendChild(unifiedNavStyle);
+  }
+
   const mobileStylesheet=document.createElement('link');
   mobileStylesheet.rel='stylesheet';mobileStylesheet.href='mobile.css?v=4';
   if(!document.querySelector('link[href^="mobile.css"]'))document.head.appendChild(mobileStylesheet);
