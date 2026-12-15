@@ -8,9 +8,22 @@
     if(!firstOpen){splash.remove()}
     else{
       const started=Date.now();
-      const hide=()=>{const wait=Math.max(0,1600-(Date.now()-started));setTimeout(()=>{splash.classList.add('is-hiding');setTimeout(()=>splash.remove(),reduced?0:360)},wait)};
-      if(document.readyState==='complete')hide();else window.addEventListener('load',hide,{once:true});
-      setTimeout(hide,4200);
+      let hideScheduled=false;
+      let fallbackTimer;
+      const hide=()=>{
+        if(hideScheduled)return;
+        hideScheduled=true;
+        clearTimeout(fallbackTimer);
+        const wait=Math.max(0,1600-(Date.now()-started));
+        setTimeout(()=>{
+          if(!splash.isConnected)return;
+          splash.classList.add('is-hiding');
+          setTimeout(()=>splash.remove(),reduced?0:360);
+        },wait);
+      };
+      if(document.readyState==='complete')hide();
+      else window.addEventListener('load',hide,{once:true});
+      fallbackTimer=setTimeout(hide,4200);
     }
   }
   if(reduced)return;
