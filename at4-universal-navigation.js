@@ -72,4 +72,5 @@
     },true);
     window.addEventListener('pageshow',()=>{leaving=false;document.body.classList.remove('ls-universal-leaving')});
   }
+  if(!document.getElementById('lsUnreadBadgesScript')){const s=document.createElement('script');s.id='lsUnreadBadgesScript';s.src='at4-notification-badges.js?v=1';document.body.appendChild(s)}
 })();
