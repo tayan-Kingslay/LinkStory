@@ -1,0 +1,63 @@
+/* AT4 · acabamento transversal: home, conversas e estúdio. Sem alterar dados ou handlers. */
+:root{--at4-space:clamp(14px,3vw,24px)}
+/* Home: cabeçalho e blocos com áreas próprias, margens consistentes e respiro. */
+body:has(.home-header) .home-header{display:flex;align-items:center;gap:clamp(8px,2vw,16px)}
+body:has(.home-header) .home-header .header-actions{gap:clamp(6px,1.5vw,12px)}
+body:has(.home-header) .ranking-entry{margin-bottom:clamp(18px,3vw,28px)!important}
+body:has(.home-header) #welcomeNewAccount{margin:0 auto clamp(22px,3vw,32px)!important;width:min(1040px,calc(100% - 28px))!important}
+body:has(.home-header) .catalog{display:grid;gap:clamp(8px,1.5vw,16px)}
+body:has(.home-header) .shelf{min-width:0}
+/* Mensagens: lista limpa e densa como um inbox mobile, sem cartões aninhados. */
+body:has(.messages-page-title){background:#f5f7f5!important}
+body:has(.messages-page-title) .messages-page-title{font-size:clamp(24px,4vw,30px)!important;font-weight:900!important;letter-spacing:-.8px!important}
+body:has(.messages-page-title) .list{border:0!important;border-radius:16px!important;background:rgba(255,255,255,.92)!important;box-shadow:0 4px 18px rgba(20,40,30,.045)!important}
+body:has(.messages-page-title) .conversation{min-height:76px!important;padding:12px 14px!important;border-bottom:1px solid #edf1ed!important;gap:12px!important}
+body:has(.messages-page-title) .conversation:last-child{border-bottom:0!important}
+body:has(.messages-page-title) .conversation:active{background:#edf6ef!important}
+body:has(.messages-page-title) .conversation .avatar{width:52px!important;height:52px!important;border:0!important;box-shadow:none!important;background:#e4eee7!important;color:#286a48!important}
+body:has(.messages-page-title) .line1 strong{font-size:14px!important;font-weight:850!important;color:#1b2b24!important}
+body:has(.messages-page-title) .time{font-size:10px!important;color:#7b8b80!important}
+body:has(.messages-page-title) .preview{font-size:12px!important;color:#718078!important;margin-top:4px!important}
+body:has(.messages-page-title) .search{background:#fff!important;border-color:#e4ebe5!important;border-radius:999px!important}
+body:has(.messages-page-title) .tabs{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;gap:5px!important}
+body:has(.messages-page-title) .tab{border:0!important;border-radius:999px!important;background:#e9efea!important;color:#53665a!important}
+body:has(.messages-page-title) .tab.active{background:#d9f4df!important;color:#176b38!important;box-shadow:none!important}
+html[data-ls-theme="dark"] body:has(.messages-page-title){background:#0e1713!important}
+html[data-ls-theme="dark"] body:has(.messages-page-title) .list{background:#17221c!important}
+html[data-ls-theme="dark"] body:has(.messages-page-title) .conversation{border-color:#26352b!important}
+html[data-ls-theme="dark"] body:has(.messages-page-title) .line1 strong{color:#edf5ef!important}
+html[data-ls-theme="dark"] body:has(.messages-page-title) .preview{color:#a4b4a8!important}
+html[data-ls-theme="dark"] body:has(.messages-page-title) .search{background:#17221c!important;border-color:#304136!important;color:#f1f6f2!important}
+html[data-ls-theme="dark"] body:has(.messages-page-title) .tab{background:#202d24!important;color:#bdcbbf!important}
+html[data-ls-theme="dark"] body:has(.messages-page-title) .tab.active{background:#174b2c!important;color:#baf0c8!important}
+/* Conversa: linguagem de balões, fundo discreto e caixa de envio fixa. */
+body.chat-page{background:#efeae2!important}
+body.chat-page .chat-body{background-color:#efeae2!important;background-image:radial-gradient(rgba(90,110,90,.055) .7px,transparent .7px)!important;background-size:14px 14px!important}
+body.chat-page header.chat-header{background:#f8faf8!important;border-bottom:1px solid #e5ebe5!important;box-shadow:0 2px 8px rgba(20,40,25,.04)!important}
+body.chat-page .bubble{border:0!important;border-radius:14px!important;background:#fff!important;color:#25332a!important;box-shadow:0 1px 1px rgba(20,40,25,.09)!important}
+body.chat-page .bubble.mine{background:#d9fdd3!important;color:#203328!important;border-bottom-right-radius:4px!important}
+body.chat-page .bubble:not(.mine){border-bottom-left-radius:4px!important}
+body.chat-page .compose-wrap{background:#efeae2!important}
+body.chat-page .compose{border:0!important;border-radius:28px!important;background:#fff!important;box-shadow:0 1px 2px rgba(20,40,25,.08)!important;padding:7px!important}
+body.chat-page .compose textarea{border:0!important;background:#fff!important;border-radius:22px!important}
+body.chat-page .send{min-width:48px!important;width:48px!important;border-radius:50%!important;background:#168b55!important;font-size:0!important;position:relative!important}
+body.chat-page .send:after{content:"➤";font-size:19px;color:#fff}
+html[data-ls-theme="dark"] body.chat-page{background:#0e1713!important}
+html[data-ls-theme="dark"] body.chat-page .chat-body,html[data-ls-theme="dark"] body.chat-page .compose-wrap{background-color:#0e1713!important}
+html[data-ls-theme="dark"] body.chat-page .chat-body{background-image:radial-gradient(rgba(190,210,190,.045) .7px,transparent .7px)!important}
+html[data-ls-theme="dark"] body.chat-page header.chat-header{background:#17231c!important;border-color:#293a2e!important}
+html[data-ls-theme="dark"] body.chat-page .bubble:not(.mine){background:#202d25!important;color:#edf5ef!important}
+html[data-ls-theme="dark"] body.chat-page .bubble.mine{background:#075e45!important;color:#f1fff6!important}
+html[data-ls-theme="dark"] body.chat-page .compose{background:#202d25!important}
+html[data-ls-theme="dark"] body.chat-page .compose textarea{background:#202d25!important;color:#f1f6f2!important}
+/* Studio: poucas escolhas, cartões amplos e ações fáceis de tocar. */
+body:has(.publish-choices) .publish-choices{grid-template-columns:minmax(0,1fr)!important;max-width:650px!important;gap:12px!important}
+body:has(.publish-choices) .publish-choice{min-height:94px!important;display:flex!important;align-items:center!important;gap:14px!important}
+body:has(.publish-choices) .publish-choice .choice-copy{flex:1!important;min-width:0!important}
+body:has(.publish-choices) .publish-choice .choice-copy strong{display:block!important;font-size:15px!important;line-height:1.25!important}
+body:has(.publish-choices) .publish-choice .choice-copy small{display:block!important;margin-top:5px!important;line-height:1.45!important}
+body:has(.publish-choices) .stats{gap:10px!important}
+body:has(.publish-choices) .stat{min-width:0!important}
+body:has(.publish-choices) .works{gap:13px!important}
+body:has(.publish-choices) .work{min-width:0!important}
+@media(max-width:620px){body:has(.publish-choices) .works{grid-template-columns:1fr!important}body:has(.publish-choices) .stats{grid-template-columns:1fr!important}body:has(.publish-choices) .stat{display:flex!important;align-items:center!important;justify-content:space-between!important;padding:12px 14px!important}body:has(.publish-choices) .stat strong{margin:0!important}}
