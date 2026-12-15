@@ -807,12 +807,11 @@ html[data-ls-theme="dark"] .ig-post-menu-pop button{color:#e8f1fc!important}html
 @media(prefers-reduced-motion:reduce){.ig-post-top>button,.ig-post-menu>button{transition:none!important}}
 </style>
 <script src="at4-pfx-image-crop.js?v=1"></script><link rel="stylesheet" href="at4-instagram-profile.css?v=1"><link rel="stylesheet" href="at4-instagram-profile-refined.css?v=1"><link rel="stylesheet" href="at4-profile-minimal-controls.css?v=1"><script src="at4.1-experience.js?v=1"></script><link rel="stylesheet" href="at4.2-precision.css?v=1"><script>
-(()=>{const dialog=document.getElementById('profilePublishDialog'),frame=document.getElementById('profilePublishFrame'),choices=document.getElementById('profilePublishChoices'),back=document.getElementById('profilePublishBack'),title=document.getElementById('profilePublishTitle');if(!dialog||!frame)return;
-const reset=()=>{frame.removeAttribute('src');frame.hidden=true;choices.hidden=false;back.hidden=true;title.textContent='Criar publicação'};
+(()=>{const dialog=document.getElementById('profilePublishDialog'),frame=document.getElementById('profilePublishFrame'),choices=document.getElementById('profilePublishChoices');if(!dialog||!frame||!choices)return;
+const reset=()=>{frame.removeAttribute('src');frame.hidden=true;choices.hidden=false};
 document.getElementById('publishProfilePhoto')?.addEventListener('click',()=>{reset();dialog.showModal()});
 document.getElementById('profilePublishClose')?.addEventListener('click',()=>{dialog.close();reset()});
-back.addEventListener('click',()=>{reset()});
-choices.querySelectorAll('[data-profile-publish]').forEach(button=>button.addEventListener('click',()=>{const type=button.dataset.profilePublish;choices.hidden=true;frame.hidden=false;back.hidden=false;title.textContent=type==='photo'?'Nova foto':'Novo vídeo';frame.src='fy.html?create='+(type==='photo'?'photo':'video')+'&return=profile'}));
+choices.querySelectorAll('[data-profile-publish]').forEach(button=>button.addEventListener('click',()=>{const type=button.dataset.profilePublish;choices.hidden=true;frame.hidden=false;frame.src='fy.html?create='+(type==='photo'?'photo':'video')+'&return=profile'}));
 dialog.addEventListener('click',event=>{if(event.target===dialog){dialog.close();reset()}});
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==frame.contentWindow)return;if(event.data?.type==='linkstory:profile-post-published'){dialog.close();reset();location.reload()}});
 dialog.addEventListener('close',reset);
