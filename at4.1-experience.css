@@ -67,3 +67,16 @@ html[data-ls-theme="dark"] body:has(.messages-page-title) .empty strong{color:#e
 #lsStartupSplash .ls-splash-label{font:600 12px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.12em;color:#8794a4}
 @keyframes lsSplashProgress{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
 @media(prefers-reduced-motion:reduce){#lsStartupSplash .ls-splash-loader:after{animation:none;width:65%}}
+
+/* Public profile parity: same stronger identity and centered social counts. */
+@media(max-width:560px){
+ body:has(#profilePhotosSection) .hero.hero-reordered>.identity h1,
+ body:has(#profilePhotosSection) .hero>.identity h1{font-size:clamp(29px,8vw,37px)!important;line-height:1.04!important;letter-spacing:-1.45px!important}
+ body:has(#profilePhotosSection) .hero.hero-reordered>.social-inline,
+ body:has(#profilePhotosSection) .hero>.social-inline{display:flex!important;justify-content:center!important;align-items:center!important;gap:clamp(42px,13vw,76px)!important}
+ body:has(#profilePhotosSection) .social-inline-count{min-width:105px!important;text-align:center!important}
+ body:has(#profilePhotosSection) .social-inline-count strong{font-size:30px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .ls-tap-pulse{transform:scale(.95)!important;filter:brightness(.97);transition:transform .12s ease!important}
+}
