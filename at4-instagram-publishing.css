@@ -1,0 +1,37 @@
+/* AT4 — Instagram-inspired publishing and media viewing */
+#composeDialog.composer-workspace{width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;color:#17202d!important;overflow:auto!important}
+#composeDialog.composer-workspace::backdrop{background:rgba(8,13,22,.58)!important;backdrop-filter:blur(5px)}
+#composeDialog .composer-page{min-height:100%;display:flex!important;flex-direction:column!important;background:#fff!important}
+#composeDialog .composer-topbar{position:sticky!important;top:0!important;z-index:8!important;min-height:58px!important;padding:0 16px!important;border-bottom:1px solid #e9edf2!important;background:rgba(255,255,255,.94)!important;backdrop-filter:blur(18px)!important}
+#composeDialog .composer-topbar strong{font-size:16px!important;font-weight:750!important;letter-spacing:-.3px!important}
+#composeDialog .composer-back{width:40px!important;height:40px!important;border:0!important;background:transparent!important;font-size:30px!important}
+#composeDialog .composer-submit{min-height:40px!important;padding:0 15px!important;border:0!important;border-radius:999px!important;background:#1684f5!important;color:#fff!important;font-weight:750!important}
+#composeDialog .composer-stream{width:min(100%,620px)!important;margin:0 auto!important;padding:20px 18px 34px!important;display:flex!important;flex:1 0 auto!important;flex-direction:column!important;gap:16px!important}
+#composeDialog .composer-author{display:flex!important;align-items:center!important;gap:10px!important;font-size:14px!important;font-weight:700!important}
+#composeDialog .composer-author .avatar{width:38px!important;height:38px!important;flex:0 0 38px!important;border-radius:50%!important;overflow:hidden!important}
+#composeDialog #postBody,#composeDialog #ideaBody,#composeDialog #videoBody{width:100%!important;min-height:116px!important;padding:8px 0!important;border:0!important;outline:0!important;resize:vertical!important;background:transparent!important;color:#17202d!important;font-size:16px!important;line-height:1.55!important;box-shadow:none!important}
+#composeDialog #ideaTitle{width:100%!important;min-height:48px!important;border:0!important;border-bottom:1px solid #edf0f4!important;background:transparent!important;font-size:18px!important;font-weight:750!important;outline:0!important}
+#composeDialog .composer-toolbar,#composeDialog .video-compose-tools{display:flex!important;align-items:center!important;gap:12px!important;padding-top:12px!important;border-top:1px solid #edf0f4!important}
+#composeDialog .composer-tool,#composeDialog .video-compose-tool{min-width:44px!important;min-height:44px!important;border:0!important;border-radius:50%!important;background:#f3f7fb!important;color:#1684f5!important}
+#composeDialog .composer-hint{font-size:12px!important;color:#8793a2!important}
+#composeDialog .composer-preview:not(:empty){display:grid!important;place-items:center!important;width:100%!important;min-height:120px!important;max-height:58dvh!important;margin:0!important;padding:0!important;border:1px solid #e8edf3!important;border-radius:14px!important;overflow:hidden!important;background:#0b0f15!important}
+#composeDialog .composer-preview img,#composeDialog .composer-preview video{display:block!important;width:100%!important;max-height:58dvh!important;object-fit:contain!important;background:#0b0f15!important}
+#composeDialog .video-drop-area{min-height:190px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:14px!important;border:1px dashed #cbd6e3!important;border-radius:16px!important;background:#f8fafc!important;color:#68778a!important}
+#composeDialog .video-compose-caption textarea{min-height:90px!important}
+#composeDialog .video-file-info{font-size:12px!important;color:#8793a2!important}
+#composeDialog .compose-media-preview:not(:empty){border-radius:14px!important;overflow:hidden!important}
+#composeDialog .compose-media-preview img,#composeDialog .compose-media-preview video{width:100%!important;max-height:58dvh!important;object-fit:contain!important;background:#0b0f15!important}
+#feedList .post{overflow:hidden!important}
+#feedList .post .media{display:block!important;width:100%!important;max-height:78dvh!important;object-fit:contain!important;background:#080b10!important;cursor:zoom-in!important}
+#feedList .feed-video-shell{position:relative!important;background:#080b10!important;cursor:pointer!important}
+#feedList .feed-video-shell .feed-video{width:100%!important;max-height:78dvh!important;object-fit:contain!important}
+#feedList .post img.media{background:#f5f6f8!important}
+#lsInstagramMediaViewer{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.97);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+#lsInstagramMediaViewer.is-open{display:flex}
+#lsInstagramMediaViewer .ls-viewer-stage{width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative}
+#lsInstagramMediaViewer img,#lsInstagramMediaViewer video{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+#lsInstagramMediaViewer video{width:100%;height:100%;object-fit:contain}
+#lsInstagramMediaViewer .ls-viewer-close{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;z-index:3;width:42px;height:42px;border:0;border-radius:50%;background:rgba(25,30,38,.62);color:#fff;font-size:27px}
+#lsInstagramMediaViewer .ls-viewer-caption{position:absolute;left:16px;right:16px;bottom:max(18px,env(safe-area-inset-bottom));z-index:2;color:#fff;font-size:13px;text-shadow:0 1px 5px #000;pointer-events:none}
+@media(min-width:700px){#lsInstagramMediaViewer .ls-viewer-stage{max-width:calc(100% - 100px)}#lsInstagramMediaViewer img,#lsInstagramMediaViewer video{max-width:min(100%,calc(100vh - 40px))}}
+@media(prefers-reduced-motion:no-preference){#lsInstagramMediaViewer.is-open{animation:lsViewerFade .16s ease-out}@keyframes lsViewerFade{from{opacity:0}to{opacity:1}}}
