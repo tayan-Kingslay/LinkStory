@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <title>LinkStory — Mangás para ler e publicar</title>
-<link rel="icon" type="image/svg+xml" href="assets/linkstory-logo.svg"><link rel="stylesheet" href="mobile.css?v=5">
+<link rel="icon" type="image/svg+xml" href="assets/linkstory-logo.svg"><link rel="stylesheet" href="at4-welcome-card.css?v=1"><link rel="stylesheet" href="mobile.css?v=5">
 <style>
 :root{--b:#0b72e7;--i:#102033;--m:#66788d;--l:#dbe5ef}
 *{box-sizing:border-box}
@@ -309,6 +309,7 @@ html[data-ls-theme="dark"] #searchDialog input{background:#1c2938!important;colo
 
 <main>
 <section class="ranking-entry"><a href="ranking.html"><span class="home-entry-copy"><span class="home-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10l2 4-7 3-7-3 2-4Z"/><path d="M5 9v4a7 7 0 0 0 14 0V9"/></svg></span><span><small>COMUNIDADE</small><strong>Pontos corridos</strong><em>Veja quem está liderando a leitura neste mês.</em></span></span><b>Ver ranking&nbsp; ›</b></a></section>
+<section id="welcomeNewAccount" aria-labelledby="welcomeNewAccountTitle"><div class="welcome-copy"><span class="welcome-eyebrow">SEUS PRIMEIROS 3 DIAS</span><h2 id="welcomeNewAccountTitle">Boas-vindas ao LinkStory!</h2><p>Esse espaço é seu. Descubra novas histórias, encontre criadores e comece sua próxima leitura.</p></div><div class="welcome-actions"><a class="welcome-action primary" href="explore.html">Explorar histórias</a><a class="welcome-action" href="fy.html">Ver novidades</a></div></section>
 <div class="catalog">
 <section class="shelf" id="popularShelf"><div class="shelf-head"><span class="shelf-heading"><span class="shelf-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.9L12 3Z"/></svg></span><span><h2 class="shelf-title">Mais populares</h2><small class="shelf-subtitle">As histórias que estão conquistando leitores</small></span></span></div><div class="track" id="popularTrack" aria-busy="true"><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div></div></section>
 <section class="shelf" id="recentShelf"><div class="shelf-head"><span class="shelf-heading"><span class="shelf-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><path d="M5 5h14v14H5z"/></svg></span><span><h2 class="shelf-title">Recém-publicados</h2><small class="shelf-subtitle">Novas histórias para descobrir</small></span></span></div><div class="track" id="recentTrack" aria-busy="true"><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div></div></section>
@@ -323,6 +324,7 @@ html[data-ls-theme="dark"] #searchDialog input{background:#1c2938!important;colo
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
 (async()=>{
+const welcomeCard=document.getElementById('welcomeNewAccount');try{const profile=await LinkStoryManga.currentProfile();const createdAt=profile?.created_at?new Date(profile.created_at).getTime():NaN;const withinWelcomeWindow=Number.isFinite(createdAt)&&Date.now()>=createdAt&&Date.now()-createdAt<3*24*60*60*1000;if(withinWelcomeWindow)welcomeCard?.classList.add('is-visible')}catch(e){console.warn('Welcome card:',e)}
 const feature=document.getElementById('feature'),shelves=[document.getElementById('popularShelf'),document.getElementById('recentShelf'),document.getElementById('allShelf')],tracks=[document.getElementById('popularTrack'),document.getElementById('recentTrack'),document.getElementById('allTrack')];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
 let mangas=[];try{mangas=await LinkStoryManga.publishedMangas(200)}catch(e){console.error(e)}
