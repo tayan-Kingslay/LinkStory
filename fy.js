@@ -8,7 +8,7 @@ function showActionConfirm(title,description,actionLabel='Confirmar',danger=fals
 function finishActionConfirm(value){if(!$('actionConfirmDialog').open)return;$('actionConfirmDialog').close();const resolve=pendingActionResolve;pendingActionResolve=null;if(resolve)resolve(value)}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),2800)}
 function avatar(p){return p?.avatar_url?'<img src="'+esc(p.avatar_url)+'" alt="">':esc((p?.display_name||p?.username||'LS').slice(0,2).toUpperCase())}
-async function init(){try{const create=$('openFyComposer');if(create)create.addEventListener('click',()=>{const opener=$('openComposer');if(opener)opener.click()});const{data,error}=await sb().auth.getUser();if(error)throw error;state.user=data.user||null;if(state.user){const p=await sb().from('profiles').select('id,username,display_name,avatar_url,role').eq('id',state.user.id).maybeSingle();if(p.error)throw p.error;state.profile=p.data||null;const network=await sb().from('follows').select('following_id').eq('follower_id',state.user.id);if(network.error)throw network.error;state.followedIds=new Set((network.data||[]).map(x=>x.following_id));const reportProbe=await sb().from('content_reports').select('id',{head:true,count:'exact'});state.reportsEnabled=!reportProbe.error;$('myAvatar').innerHTML=avatar(state.profile)}else{$('myAvatar').textContent='LS';$('openComposer').textContent='Entre para publicar na comunidade';$('composer').querySelectorAll('button').forEach(b=>b.disabled=true)}await loadFeed(true);await resumePendingVideos()}catch(e){console.error('FY init:',e);$('feedStatus').textContent='Não foi possível conectar à página Pra você. Recarregue a página.'}}
+async function init(){try{const create=$('openFyComposer');if(create)create.addEventListener('click',()=>{const opener=$('openComposer');if(opener)opener.click()});const{data,error}=await sb().auth.getUser();if(error)throw error;state.user=data.user||null;if(state.user){const p=await sb().from('profiles').select('id,username,display_name,avatar_url,role').eq('id',state.user.id).maybeSingle();if(p.error)throw p.error;state.profile=p.data||null;const network=await sb().from('follows').select('following_id').eq('follower_id',state.user.id);if(network.error)throw network.error;state.followedIds=new Set((network.data||[]).map(x=>x.following_id));const reportProbe=await sb().from('content_reports').select('id',{head:true,count:'exact'});state.reportsEnabled=!reportProbe.error;$('myAvatar').innerHTML=avatar(state.profile)}else{$('myAvatar').textContent='LS';$('openComposer').textContent='Entre para publicar na comunidade';$('composer').querySelectorAll('button').forEach(b=>b.disabled=true)}await loadFeed(true);await resumePendingVideos();const createMode=new URLSearchParams(location.search).get('create');if(createMode==='photo'){$('postMedia').accept='image/*';$('quickPost').click()}else if(createMode==='video'){$('videoMedia').accept='video/*';$('quickVideo').click()}}catch(e){console.error('FY init:',e);$('feedStatus').textContent='Não foi possível conectar à página Pra você. Recarregue a página.'}}
 function setTab(tab){state.tab=tab;document.querySelectorAll('[data-feed]').forEach(b=>b.classList.toggle('active',b.dataset.feed===tab));loadFeed(true)}
 async function loadFeed(reset=false){
  if(state.loading)return;
@@ -203,6 +203,7 @@ async function processPendingVideo(job){
   const{error}=await sb().from('posts').update({media_url:uploaded.url,media_type:'video'}).eq('id',job.postId).eq('author_id',job.userId);if(error)throw error;
   await removePendingVideo(job.id);clearPendingVideoCard(job.id);
   toast('Vídeo publicado! Ele já está no feed.');
+  if(new URLSearchParams(location.search).get('return')==='profile')window.parent.postMessage({type:'linkstory:profile-post-published'},location.origin);
   await loadFeed(true);
  }catch(error){
   if(uploaded?.path)await sb().storage.from('linkstory-media').remove([uploaded.path]).catch(()=>{});
@@ -267,6 +268,9 @@ async function publishPost(e){
  e.preventDefault();if(!state.user)return toast('Entre na sua conta para publicar.');
  const type=$('postType').value,editing=state.editingPost,body=(type==='idea'?$('ideaBody').value:type==='video'?$('videoBody').value:$('postBody').value).trim(),idea=$('ideaTitle').value.trim(),file=$(type==='idea'?'ideaMedia':type==='video'?'videoMedia':'postMedia').files?.[0];
  const oldMedia=editing?.media_url&&!state.removeEditingMedia;
+ const profilePhotoMode=new URLSearchParams(location.search).get('create')==='photo';
+ if(profilePhotoMode&&!file&&!oldMedia)return toast('Escolha uma foto antes de publicar.');
+ if(profilePhotoMode&&file&&!file.type.startsWith('image/'))return toast('Nesse modo, escolha uma imagem.');
  if(type==='post'&&!body&&!file&&!oldMedia)return toast('Escreva algo ou escolha uma mídia.');
  if(type==='idea'&&!idea)return toast('Dê um título para sua ideia.');
  if(type==='idea'&&!body&&!file&&!oldMedia)return toast('Descreva sua ideia ou adicione uma imagem de referência.');
@@ -490,5 +494,5 @@ $('feedList').addEventListener('click',async e=>{
  if(b.dataset.action==='menu'){const menu=card.querySelector('.post-menu');const opening=menu.hidden;document.querySelectorAll('.post-menu').forEach(m=>m.hidden=true);menu.hidden=!opening;b.setAttribute('aria-expanded',String(opening));return}
  switch(b.dataset.action){case'like':return toggleLike(id,b);case'comment':return openComments(id);case'share':return sharePostWithFriend(id);case'follow':return followAuthor(id,b);case'edit':card.querySelector('.post-menu').hidden=true;return editPost(id,card);case'archive':card.querySelector('.post-menu').hidden=true;return archivePost(id,card);case'delete':card.querySelector('.post-menu').hidden=true;return deletePost(id,card,b);case'report':return reportPost(id)}
 });
-init().then(()=>{const params=new URLSearchParams(location.search);if(params.get('create')==='video')$('quickVideo').click();if(params.get('create')==='photo')$('quickPost').click();const sharedPost=params.get('post');if(sharedPost)openSharedPost(sharedPost)});
+init().then(()=>{const params=new URLSearchParams(location.search);const sharedPost=params.get('post');if(sharedPost)openSharedPost(sharedPost)});
 })();
