@@ -112,3 +112,69 @@ html[data-ls-theme="dark"] body:has(.messages-page-title) .empty strong{color:#e
 #lsStartupSplash .ls-splash-label{font:700 10px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.17em;color:#8793a1}
 @keyframes lsChristmasProgress{to{width:100%}}@keyframes lsSantaTravel{0%{transform:translateX(-24px)}100%{transform:translateX(24px)}}@keyframes lsSantaRunCycle{from{transform:translateY(3px) rotate(-2deg)}to{transform:translateY(-4px) rotate(2deg)}}@keyframes lsSnowFloat{from{transform:translateY(-5px) rotate(-12deg);opacity:.45}to{transform:translateY(8px) rotate(18deg);opacity:1}}
 @media(prefers-reduced-motion:reduce){#lsStartupSplash .ls-santa-runner,#lsStartupSplash .ls-santa-character,#lsStartupSplash .ls-splash-progress span,#lsStartupSplash .ls-snow{animation:none}#lsStartupSplash .ls-splash-progress span{width:100%}}
+
+
+/* Natal LinkStory — splash minimalista: marca + barra festiva */
+#lsStartupSplash{
+  gap:0!important;
+  overflow:hidden!important;
+  background:radial-gradient(ellipse at 50% 48%,#fffaf1 0%,#fff 56%,#f5faff 100%)!important;
+}
+#lsStartupSplash .ls-xmas-lights{height:16px!important;border-top:3px solid #a91f35!important;padding:0 4%!important}
+#lsStartupSplash .ls-xmas-lights i{width:9px!important;height:13px!important;transform:translateY(3px)!important;animation:lsXmasTwinkle .8s ease-in-out infinite alternate}
+#lsStartupSplash .ls-xmas-lights i:nth-child(2n){animation-delay:.25s}
+#lsStartupSplash .ls-xmas-logo{
+  position:relative!important;display:grid!important;place-items:center!important;
+  width:min(240px,64vw)!important;margin:0 0 30px!important;
+  padding:15px 12px!important;border-radius:24px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(255,249,239,.88))!important;
+  box-shadow:0 12px 34px rgba(111,44,44,.08),inset 0 1px 0 #fff!important;
+}
+#lsStartupSplash .ls-xmas-logo:before{
+  content:"";position:absolute;inset:-7px;border:1px solid rgba(193,45,57,.18);
+  border-radius:28px;pointer-events:none;
+}
+#lsStartupSplash .ls-xmas-logo img{
+  width:100%!important;max-height:82px!important;object-fit:contain!important;
+  animation:lsSplashLogoIn .38s cubic-bezier(.2,.8,.2,1) both!important;
+}
+#lsStartupSplash .ls-xmas-hat{
+  position:absolute!important;top:-14px!important;right:15px!important;
+  width:29px!important;height:17px!important;transform:rotate(17deg)!important;
+  border-radius:17px 17px 4px 4px!important;background:#c92b3b!important;
+  box-shadow:inset -3px -2px 0 rgba(100,0,0,.12)!important;
+}
+#lsStartupSplash .ls-xmas-hat:before{
+  content:"";position:absolute;right:-5px;bottom:-3px;width:35px;height:6px;
+  border-radius:8px;background:#fff;box-shadow:0 1px 2px #9b253344;
+}
+#lsStartupSplash .ls-xmas-hat:after{
+  content:"";position:absolute;right:-3px;top:-5px;width:9px;height:9px;
+  border-radius:50%;background:#fff;box-shadow:0 1px 4px #9b253355;
+}
+#lsStartupSplash .ls-splash-progress{
+  width:min(280px,72vw)!important;height:12px!important;
+  border:1px solid #e8d7c7!important;border-radius:99px!important;
+  background:#f5eee8!important;overflow:hidden!important;
+  box-shadow:0 4px 13px rgba(98,55,39,.08),inset 0 1px 3px #53351b18!important;
+}
+#lsStartupSplash .ls-splash-progress span{
+  width:0!important;
+  background:repeating-linear-gradient(45deg,#b92337 0 9px,#fff 9px 14px,#23814d 14px 23px,#fff 23px 28px)!important;
+  background-size:40px 40px!important;
+  animation:lsChristmasProgress 1.6s cubic-bezier(.2,.7,.2,1) forwards,lsCandyStripe .55s linear infinite!important;
+  box-shadow:0 0 10px rgba(185,35,55,.2)!important;
+}
+#lsStartupSplash .ls-xmas-snow{position:absolute!important;inset:0!important;pointer-events:none!important}
+#lsStartupSplash .ls-xmas-snow span{position:absolute!important;color:#9bbbd6!important;opacity:.65!important;animation:lsSnowFloat 1.8s ease-in-out infinite alternate!important}
+#lsStartupSplash .ls-xmas-snow span:nth-child(1){left:13%;top:36%;font-size:22px}
+#lsStartupSplash .ls-xmas-snow span:nth-child(2){right:15%;top:32%;font-size:16px;animation-delay:.3s!important}
+#lsStartupSplash .ls-xmas-snow span:nth-child(3){left:20%;bottom:26%;font-size:17px;animation-delay:.5s!important}
+#lsStartupSplash .ls-xmas-snow span:nth-child(4){right:22%;bottom:25%;font-size:23px;animation-delay:.7s!important}
+#lsStartupSplash .ls-xmas-snow span:nth-child(5){left:50%;top:22%;font-size:13px;animation-delay:.9s!important}
+@keyframes lsXmasTwinkle{from{filter:brightness(.85);opacity:.75}to{filter:brightness(1.35);opacity:1}}
+@keyframes lsCandyStripe{to{background-position:40px 0}}
+@media(prefers-reduced-motion:reduce){
+ #lsStartupSplash .ls-xmas-lights i,#lsStartupSplash .ls-xmas-snow span{animation:none!important}
+ #lsStartupSplash .ls-splash-progress span{animation:none!important;width:100%!important}
+}
