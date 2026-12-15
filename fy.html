@@ -1026,6 +1026,31 @@ html[data-ls-theme="dark"] .modal-head{background:linear-gradient(145deg,#1d2a3b
 #composeDialog[data-profile-flow="1"][data-publish-step="caption"] .composer-preview{order:1!important}
 #composeDialog[data-profile-flow="1"] .composer-file-input{display:none!important}
 @media(prefers-reduced-motion:no-preference){#composeDialog[data-profile-flow="1"] .composer-stream{animation:lsPublishStepIn .22s ease both}@keyframes lsPublishStepIn{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style><style id="ls-tiktok-video-and-gallery-v4">
+#composeDialog[data-profile-flow="1"][data-publish-step="select"] .composer-toolbar{display:flex!important;align-items:center!important;justify-content:center!important;margin:28px auto!important}
+#composeDialog[data-profile-flow="1"][data-publish-step="select"] .composer-toolbar .composer-tool{min-width:190px!important;min-height:54px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;padding:0 22px!important;border:0!important;border-radius:15px!important;background:var(--blue,#1769d2)!important;color:#fff!important;font-size:15px!important;font-weight:800!important}
+#composeDialog[data-profile-flow="1"][data-publish-step="select"] .composer-toolbar .composer-tool svg{width:21px!important;height:21px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.8!important}
+#composeDialog[data-profile-flow="1"][data-publish-step="select"] .composer-toolbar .composer-hint{display:none!important}
+#composeDialog[data-profile-flow="1"][data-publish-step="select"] .video-drop-area{display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;margin:32px auto!important;padding:22px!important;border:1px dashed var(--line)!important;border-radius:16px!important;color:var(--muted)!important}
+#composeDialog[data-profile-flow="1"][data-publish-step="select"] .video-drop-area .composer-tool{width:54px!important;height:54px!important;border:0!important;border-radius:16px!important;background:var(--blue,#1769d2)!important;color:#fff!important}
+#composeDialog[data-profile-flow="1"][data-publish-step="caption"] .composer-toolbar,#composeDialog[data-profile-flow="1"][data-publish-step="caption"] .video-drop-area{display:none!important}
+#feedList .post.video-post{position:relative!important;min-height:min(82dvh,900px)!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;overflow:hidden!important;border-radius:0!important;background:#05070b!important;color:#fff!important;padding:0!important;margin:0 0 14px!important;scroll-snap-align:start!important}
+#feedList .video-post .post-head{position:absolute!important;z-index:4!important;top:12px!important;left:14px!important;right:14px!important;padding:8px 10px!important;border-radius:16px!important;background:linear-gradient(180deg,rgba(0,0,0,.48),transparent)!important;color:#fff!important}
+#feedList .video-post .post-head .author small,#feedList .video-post .post-head .kind{color:rgba(255,255,255,.72)!important}
+#feedList .video-post .post-body{position:absolute!important;z-index:4!important;left:16px!important;right:82px!important;bottom:104px!important;color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.55)!important}
+#feedList .video-post .feed-video-shell{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;border-radius:0!important;background:#05070b!important}
+#feedList .video-post .feed-video-shell video{width:100%!important;height:100%!important;object-fit:contain!important;background:#05070b!important}
+#feedList .video-post .feed-video-controls{inset:auto 12px 14px!important}
+#feedList .video-post .post-stats{position:absolute!important;right:12px!important;bottom:74px!important;z-index:5!important;display:grid!important;gap:5px!important;color:#fff!important;text-align:right!important;font-size:11px!important;text-shadow:0 1px 8px #000!important}
+#feedList .video-post .actions{position:absolute!important;z-index:5!important;right:12px!important;bottom:120px!important;width:54px!important;display:flex!important;flex-direction:column!important;gap:14px!important}
+#feedList .video-post .actions .action{display:grid!important;justify-items:center!important;gap:3px!important;color:#fff!important;background:transparent!important;border:0!important;padding:3px!important}
+#feedList .video-post .actions .action-icon svg{width:27px!important;height:27px!important;stroke:#fff!important;fill:none!important;filter:drop-shadow(0 1px 4px #000)}
+#feedList .video-post .actions .action-label{font-size:10px!important;color:#fff!important;text-shadow:0 1px 5px #000}
+#feedList .video-post .video-gesture-feedback{position:absolute!important;z-index:7!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%) scale(.8)!important;opacity:0!important;pointer-events:none!important;font-size:74px!important;color:#fff!important;text-shadow:0 4px 22px #000!important}
+#feedList .video-post .video-gesture-feedback.is-visible{animation:lsVideoHeart .65s ease both!important}
+@keyframes lsVideoHeart{0%{opacity:0;transform:translate(-50%,-50%) scale(.65)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}}
+#feedList .video-post .video-sound-hint{display:none!important}
+@media(prefers-reduced-motion:reduce){#feedList .video-post .video-gesture-feedback.is-visible{animation:none!important;opacity:1!important}}
 </style></head>
 <body>
 <div class="fy-page-title-only">Pra você</div>
