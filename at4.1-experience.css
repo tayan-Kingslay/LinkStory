@@ -91,3 +91,17 @@ html[data-ls-theme="dark"] body:has(.messages-page-title) .empty strong{color:#e
 @media(prefers-reduced-motion:no-preference){
  .ls-tap-pulse{transform:scale(.95)!important;filter:brightness(.97);transition:transform .12s ease!important}
 }
+
+/* Christmas launch screen: runner and progress share one timeline. */
+#lsStartupSplash{gap:16px!important;overflow:hidden}
+#lsStartupSplash>img{width:min(220px,58vw);max-height:100px;animation:lsSplashLogoIn .38s cubic-bezier(.2,.8,.2,1) both}
+#lsStartupSplash .ls-santa-runner{width:min(220px,58vw);height:190px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#lsStartupSplash .ls-santa-runner svg{width:100%;height:100%;overflow:visible;animation:lsSantaBounce 180ms ease-in-out infinite alternate}
+#lsStartupSplash .ls-santa-runner svg g{transform-box:fill-box;transform-origin:center bottom;animation:lsSantaStride 220ms ease-in-out infinite alternate}
+#lsStartupSplash .ls-splash-progress{width:min(260px,68vw);height:8px;border-radius:99px;background:#e8edf3;overflow:hidden;position:relative}
+#lsStartupSplash .ls-splash-progress span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d71920,#f0b83b);animation:lsChristmasProgress 1.12s cubic-bezier(.2,.7,.2,1) forwards}
+#lsStartupSplash .ls-splash-label{font:700 11px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.16em;color:#8993a1}
+@keyframes lsChristmasProgress{to{width:100%}}
+@keyframes lsSantaBounce{from{transform:translateY(2px)}to{transform:translateY(-5px)}}
+@keyframes lsSantaStride{from{transform:rotate(-2deg) translateX(-2px)}to{transform:rotate(2deg) translateX(2px)}}
+@media(prefers-reduced-motion:reduce){#lsStartupSplash .ls-santa-runner svg,#lsStartupSplash .ls-santa-runner svg g,#lsStartupSplash .ls-splash-progress span{animation:none}#lsStartupSplash .ls-splash-progress span{width:100%}}
