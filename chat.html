@@ -219,6 +219,7 @@ html[data-ls-theme="dark"] .compose textarea{background:rgba(17,27,39,.88)!impor
   try{
    const r=await db.from('messages').select('id,sender_id,body,created_at,edited_at,deleted_for_all_at').eq('conversation_id',conversation).order('created_at',{ascending:true});
    if(r.error){setStatus(r.error.message);return}
+   try{localStorage.setItem('ls-chat-seen:'+user.id+':'+conversation,new Date().toISOString())}catch{}
    const rows=r.data||[],signature=JSON.stringify(rows.map(m=>[m.id,m.body,m.edited_at,m.deleted_for_all_at,m.created_at]));
    if(signature===lastMessageSignature){setStatus('');return}
    lastMessageSignature=signature;
