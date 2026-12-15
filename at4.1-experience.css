@@ -92,16 +92,23 @@ html[data-ls-theme="dark"] body:has(.messages-page-title) .empty strong{color:#e
  .ls-tap-pulse{transform:scale(.95)!important;filter:brightness(.97);transition:transform .12s ease!important}
 }
 
-/* Christmas launch screen: runner and progress share one timeline. */
-#lsStartupSplash{gap:16px!important;overflow:hidden}
-#lsStartupSplash>img{width:min(220px,58vw);max-height:100px;animation:lsSplashLogoIn .38s cubic-bezier(.2,.8,.2,1) both}
-#lsStartupSplash .ls-santa-runner{width:min(220px,58vw);height:190px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#lsStartupSplash .ls-santa-runner svg{width:100%;height:100%;overflow:visible;animation:lsSantaBounce 180ms ease-in-out infinite alternate}
-#lsStartupSplash .ls-santa-runner svg g{transform-box:fill-box;transform-origin:center bottom;animation:lsSantaStride 220ms ease-in-out infinite alternate}
-#lsStartupSplash .ls-splash-progress{width:min(260px,68vw);height:8px;border-radius:99px;background:#e8edf3;overflow:hidden;position:relative}
-#lsStartupSplash .ls-splash-progress span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d71920,#f0b83b);animation:lsChristmasProgress 1.12s cubic-bezier(.2,.7,.2,1) forwards}
-#lsStartupSplash .ls-splash-label{font:700 11px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.16em;color:#8993a1}
-@keyframes lsChristmasProgress{to{width:100%}}
-@keyframes lsSantaBounce{from{transform:translateY(2px)}to{transform:translateY(-5px)}}
-@keyframes lsSantaStride{from{transform:rotate(-2deg) translateX(-2px)}to{transform:rotate(2deg) translateX(2px)}}
-@media(prefers-reduced-motion:reduce){#lsStartupSplash .ls-santa-runner svg,#lsStartupSplash .ls-santa-runner svg g,#lsStartupSplash .ls-splash-progress span{animation:none}#lsStartupSplash .ls-splash-progress span{width:100%}}
+/* LinkStory — edição especial de Natal */
+#lsStartupSplash{gap:13px!important;overflow:hidden;background:radial-gradient(ellipse at 50% 64%,#fff8ed 0%,#fff 48%,#f7fbff 100%)!important;color:#263548!important}
+#lsStartupSplash>img{width:min(188px,52vw)!important;max-height:82px!important;z-index:2}
+#lsStartupSplash .ls-xmas-lights{position:absolute;top:0;left:0;width:100%;height:12px;display:flex;justify-content:space-around;align-items:flex-start;padding:0 5%;border-top:3px solid #b82132}
+#lsStartupSplash .ls-xmas-lights i{width:11px;height:15px;border-radius:50%;background:#d52b3d;box-shadow:0 3px 10px #d52b3d55;transform:translateY(3px)}
+#lsStartupSplash .ls-xmas-lights i:nth-child(2n){background:#238451;box-shadow:0 3px 10px #23845155}
+#lsStartupSplash .ls-xmas-lights i:nth-child(3n){background:#efbd4b;box-shadow:0 3px 10px #efbd4b66}
+#lsStartupSplash .ls-xmas-ornaments{position:absolute;inset:9% 0 auto;height:70px;display:flex;justify-content:space-around;align-items:center;color:#d5a94b;opacity:.8;font-size:23px}
+#lsStartupSplash .ls-xmas-ornaments span:nth-child(2n){color:#d52b3d;font-size:17px}
+#lsStartupSplash .ls-santa-stage{position:relative;width:min(310px,82vw);height:220px;display:grid;place-items:center;overflow:hidden}
+#lsStartupSplash .ls-santa-runner{width:100%;height:100%;overflow:visible;animation:lsSantaTravel 1.6s cubic-bezier(.25,.65,.35,1) both}
+#lsStartupSplash .ls-santa-character{transform-box:fill-box;transform-origin:center;animation:lsSantaRunCycle .22s ease-in-out infinite alternate}
+#lsStartupSplash .ls-snow{position:absolute;z-index:2;color:#8db9dc;pointer-events:none;animation:lsSnowFloat 1.6s ease-in-out infinite alternate}
+#lsStartupSplash .ls-snow-a{left:12%;top:28%;font-size:25px}#lsStartupSplash .ls-snow-b{right:12%;top:22%;font-size:18px;animation-delay:.3s}#lsStartupSplash .ls-snow-c{right:20%;bottom:18%;font-size:22px;animation-delay:.6s}
+#lsStartupSplash .ls-xmas-loading-copy{font:800 10px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.2em;color:#b52a39}
+#lsStartupSplash .ls-splash-progress{width:min(270px,70vw);height:9px;border-radius:99px;background:#e9edf1;overflow:hidden;position:relative;box-shadow:inset 0 1px 3px #25384b18}
+#lsStartupSplash .ls-splash-progress span{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#238451 0%,#d5aa45 52%,#d52b3d 100%);animation:lsChristmasProgress 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+#lsStartupSplash .ls-splash-label{font:700 10px/1.2 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.17em;color:#8793a1}
+@keyframes lsChristmasProgress{to{width:100%}}@keyframes lsSantaTravel{0%{transform:translateX(-24px)}100%{transform:translateX(24px)}}@keyframes lsSantaRunCycle{from{transform:translateY(3px) rotate(-2deg)}to{transform:translateY(-4px) rotate(2deg)}}@keyframes lsSnowFloat{from{transform:translateY(-5px) rotate(-12deg);opacity:.45}to{transform:translateY(8px) rotate(18deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){#lsStartupSplash .ls-santa-runner,#lsStartupSplash .ls-santa-character,#lsStartupSplash .ls-splash-progress span,#lsStartupSplash .ls-snow{animation:none}#lsStartupSplash .ls-splash-progress span{width:100%}}
