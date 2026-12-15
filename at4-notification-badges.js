@@ -10,6 +10,7 @@
   if(!document.getElementById(style.id))document.head.appendChild(style);
   const badge=(anchor,key,count)=>{
     if(!anchor)return;
+    if(!anchor.classList.contains('ls-menu-links'))anchor.style.position='relative';
     let el=anchor.querySelector(':scope > .ls-unread-badge');
     if(!count){el?.remove();return}
     if(!el){el=document.createElement('span');el.className='ls-unread-badge';el.setAttribute('aria-hidden','true');anchor.appendChild(el)}
