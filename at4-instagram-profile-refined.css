@@ -51,3 +51,49 @@ html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content-panel .em
  body:has(#myPhotosSection) .profile-content-tabs,body:has(#profilePhotosSection) .profile-media-tabs{margin-top:18px!important}
 }
 @media(prefers-reduced-motion:reduce){body:has(#myPhotosSection) .profile-photo-grid img,body:has(#profilePhotosSection) .profile-photo-grid img{transition:none!important}}
+
+
+/* Ajuste solicitado: perfil sem cartões enormes; publicar foto vira um + junto ao avatar. */
+body:has(#myPhotosSection) .profile-reordered{position:relative!important}
+body:has(#myPhotosSection) .profile-reordered #publishProfilePhoto{
+ position:absolute!important;z-index:5!important;
+ left:calc(clamp(88px,14vw,150px) - 2px)!important;
+ top:calc(30px + clamp(88px,14vw,150px) - 38px)!important;
+ display:grid!important;place-items:center!important;
+ width:36px!important;height:36px!important;min-height:36px!important;
+ padding:0!important;border:3px solid #fff!important;border-radius:50%!important;
+ background:#1685f8!important;color:#fff!important;
+ font-size:0!important;font-weight:900!important;line-height:1!important;
+ box-shadow:0 2px 8px rgba(0,0,0,.18)!important;
+}
+body:has(#myPhotosSection) .profile-reordered #publishProfilePhoto::before{
+ content:"+"!important;font-size:25px!important;font-weight:500!important;line-height:1!important
+}
+body:has(#myPhotosSection) .profile-actions{
+ display:flex!important;justify-content:flex-start!important;gap:8px!important;
+ margin:10px 16px 0!important;padding:0!important;background:transparent!important;
+ border:0!important;box-shadow:none!important
+}
+body:has(#myPhotosSection) .profile-actions .profile-action{
+ flex:0 0 auto!important;width:auto!important;min-height:36px!important;
+ padding:0 12px!important;border:1px solid var(--profile-line)!important;
+ border-radius:8px!important;background:transparent!important;color:var(--profile-ink)!important;
+ box-shadow:none!important;font-size:12px!important
+}
+body:has(#myPhotosSection) .profile-actions .profile-action.primary{background:#1685f8!important;border-color:#1685f8!important;color:#fff!important}
+body:has(#myPhotosSection) .profile-content-panel .empty,
+body:has(#profilePhotosSection) .profile-tab-panel .empty{
+ margin:20px 0!important;padding:16px 0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;text-align:center!important
+}
+body:has(#myPhotosSection) .profile-content-panel .empty strong,
+body:has(#profilePhotosSection) .profile-tab-panel .empty strong{font-weight:650!important}
+body:has(#myPhotosSection) .profile-content-panel .head{display:none!important}
+@media(max-width:480px){
+ body:has(#myPhotosSection) .profile-reordered #publishProfilePhoto{
+  left:calc(82px - 3px)!important;top:calc(22px + 82px - 36px)!important;
+  width:34px!important;height:34px!important
+ }
+ body:has(#myPhotosSection) .profile-actions{margin:8px 16px 0!important}
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-reordered #publishProfilePhoto{border-color:#000!important}
