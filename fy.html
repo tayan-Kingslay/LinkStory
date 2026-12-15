@@ -1051,6 +1051,17 @@ html[data-ls-theme="dark"] .modal-head{background:linear-gradient(145deg,#1d2a3b
 @keyframes lsVideoHeart{0%{opacity:0;transform:translate(-50%,-50%) scale(.65)}25%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}}
 #feedList .video-post .video-sound-hint{display:none!important}
 @media(prefers-reduced-motion:reduce){#feedList .video-post .video-gesture-feedback.is-visible{animation:none!important;opacity:1!important}}
+</style><style id="ls-gallery-button-labels">
+#composeDialog[data-profile-flow="1"][data-publish-step="select"] #postPanel .composer-tool:after{content:"Selecionar foto";font-size:15px;font-weight:800}
+#composeDialog[data-profile-flow="1"][data-publish-step="select"] #postPanel .composer-tool{width:auto!important}
+#composeDialog[data-profile-flow="1"][data-publish-step="select"] #videoPanel .video-drop-area .composer-tool:after{content:"Escolher vídeo";font-size:14px;font-weight:800}
+#composeDialog[data-profile-flow="1"] .composer-topbar .composer-back{font-size:0!important}
+#composeDialog[data-profile-flow="1"] .composer-topbar .composer-back:after{content:"×";font-size:27px}
+body{animation:lsPageEnter .22s ease both}
+@keyframes lsPageEnter{from{opacity:.65;transform:translateY(5px)}to{opacity:1;transform:none}}
+a,button{transition:transform .16s ease,opacity .16s ease}
+button:active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){body{animation:none!important}a,button{transition:none!important}}
 </style></head>
 <body>
 <div class="fy-page-title-only">Pra você</div>
