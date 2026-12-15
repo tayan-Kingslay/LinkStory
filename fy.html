@@ -1005,7 +1005,28 @@ html[data-ls-theme="dark"] .modal-head{background:linear-gradient(145deg,#1d2a3b
 
 <link rel="stylesheet" href="at4-dfx-feed.css?v=2"><link rel="stylesheet" href="at4-instagram-publishing.css?v=1">
 <link rel="stylesheet" href="at4-global-experience.css?v=1">
-<link rel="stylesheet" href="at4-tiktok-video-viewer.css?v=1"></head>
+<link rel="stylesheet" href="at4-tiktok-video-viewer.css?v=1"><style id="ls-publish-flow-v3">
+#composeDialog[data-profile-flow="1"]{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:var(--bg,#f7f9fc)!important}
+#composeDialog[data-profile-flow="1"] .composer-page{height:100%!important;max-height:100%!important;display:flex!important;flex-direction:column!important;overflow:auto!important}
+#composeDialog[data-profile-flow="1"] .composer-topbar{position:sticky!important;top:0!important;z-index:8!important;min-height:58px!important;display:grid!important;grid-template-columns:42px 1fr auto!important;align-items:center!important;padding:0 14px!important;background:var(--panel,#fff)!important;border-bottom:1px solid var(--line)!important}
+#composeDialog[data-profile-flow="1"] .composer-topbar strong{text-align:center!important;font-size:16px!important;font-weight:800!important}
+#composeDialog[data-profile-flow="1"] .composer-back{width:38px!important;height:38px!important;border:0!important;border-radius:50%!important;background:transparent!important;font-size:27px!important}
+#composeDialog[data-profile-flow="1"] .composer-submit{min-height:38px!important;padding:0 15px!important;border:0!important;border-radius:22px!important;background:var(--blue,#1769d2)!important;color:#fff!important;font-weight:800!important}
+#composeDialog[data-profile-flow="1"] .composer-stream{flex:1!important;width:100%!important;max-width:650px!important;margin:0 auto!important;padding:20px 18px 40px!important;box-sizing:border-box!important}
+#composeDialog[data-profile-flow="1"] .composer-author,#composeDialog[data-profile-flow="1"] .video-composer-identity{display:none!important}
+#composeDialog[data-profile-flow="1"] #postBody,#composeDialog[data-profile-flow="1"] #videoBody{width:100%!important;min-height:112px!important;border:0!important;border-radius:0!important;background:transparent!important;padding:16px 2px!important;font-size:17px!important;line-height:1.5!important;resize:vertical!important}
+#composeDialog[data-profile-flow="1"] .composer-preview{width:100%!important;display:grid!important;place-items:center!important;margin:0!important}
+#composeDialog[data-profile-flow="1"] .composer-preview img,#composeDialog[data-profile-flow="1"] .composer-preview video{display:block!important;width:auto!important;max-width:100%!important;max-height:56dvh!important;object-fit:contain!important;border-radius:14px!important;background:#090d13!important}
+#composeDialog[data-profile-flow="1"] .composer-toolbar,#composeDialog[data-profile-flow="1"] .video-drop-area,#composeDialog[data-profile-flow="1"] .video-compose-tools,#composeDialog[data-profile-flow="1"] .video-file-info,#composeDialog[data-profile-flow="1"] .video-upload-progress{display:none!important}
+#composeDialog[data-profile-flow="1"] .composer-mention-box{margin-top:14px!important}
+#composeDialog[data-profile-flow="1"][data-publish-step="select"] #postBody,#composeDialog[data-profile-flow="1"][data-publish-step="select"] #videoBody{display:none!important}
+#composeDialog[data-profile-flow="1"][data-publish-step="select"] .composer-preview:empty{display:none!important}
+#composeDialog[data-profile-flow="1"][data-publish-step="caption"] .composer-stream{display:flex!important;flex-direction:column!important;gap:14px!important}
+#composeDialog[data-profile-flow="1"][data-publish-step="caption"] #postBody,#composeDialog[data-profile-flow="1"][data-publish-step="caption"] #videoBody{order:2!important;display:block!important;min-height:110px!important;padding:16px!important;border:1px solid var(--line)!important;border-radius:14px!important;background:var(--panel)!important}
+#composeDialog[data-profile-flow="1"][data-publish-step="caption"] .composer-preview{order:1!important}
+#composeDialog[data-profile-flow="1"] .composer-file-input{display:none!important}
+@media(prefers-reduced-motion:no-preference){#composeDialog[data-profile-flow="1"] .composer-stream{animation:lsPublishStepIn .22s ease both}@keyframes lsPublishStepIn{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style></head>
 <body>
 <div class="fy-page-title-only">Pra você</div>
 <main>
