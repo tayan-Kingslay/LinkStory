@@ -554,4 +554,5 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
     document.head.appendChild(menuPolish);
   }
 
+  if(!document.getElementById('lsUnreadBadgesScript')){const s=document.createElement('script');s.id='lsUnreadBadgesScript';s.src='at4-notification-badges.js?v=1';document.body.appendChild(s)}
 })();
