@@ -41,7 +41,9 @@ h2{letter-spacing:-.8px}
 .edit-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.edit-status{font-size:12px;color:var(--m);min-height:18px}
 @media(max-width:600px){.profile-action{padding:10px 8px}.edit-modal{padding:17px}}
 
-</style><link rel="stylesheet" href="visual-system.css?v=4">
+.profile-publish-shell:has(#profilePublishFrame:not([hidden])){width:100%!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;padding:0!important;box-shadow:none!important;background:var(--page,#fff)!important}
+.profile-publish-shell:has(#profilePublishFrame:not([hidden])) .profile-publish-grabber,.profile-publish-shell:has(#profilePublishFrame:not([hidden])) .profile-publish-head{display:none!important}
+.profile-publish-shell:has(#profilePublishFrame:not([hidden])) #profilePublishFrame{height:100dvh!important}</style><link rel="stylesheet" href="visual-system.css?v=4">
 <link rel="stylesheet" href="at3-global.css?v=2">
 <link rel="stylesheet" href="visual-refresh.css?v=2">
 <style id="profile-mobile-layout-fix">
