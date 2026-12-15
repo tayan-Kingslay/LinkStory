@@ -299,27 +299,17 @@ html[data-ls-theme="dark"] #searchDialog input{background:#1c2938!important;colo
 <style id="ls-auth-entry-transition">html.ls-auth-entry body{animation:ls-auth-page-fade-in .68s cubic-bezier(.2,.72,.2,1) both}@keyframes ls-auth-page-fade-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){html.ls-auth-entry body{animation-duration:.2s}}</style><script>(()=>{const url=new URL(location.href);if(url.searchParams.get('authEntry')==='1'){document.documentElement.classList.add('ls-auth-entry');url.searchParams.delete('authEntry');history.replaceState(history.state,'',url.pathname+url.search+url.hash);window.addEventListener('pageshow',()=>{setTimeout(()=>document.documentElement.classList.remove('ls-auth-entry'),800)},{once:true})}})();</script></head>
 <body>
 <div id="lsStartupSplash" aria-label="Abrindo LinkStory">
-<div class="ls-xmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="ls-xmas-ornaments" aria-hidden="true"><span>✦</span><span>❄</span><span>✧</span><span>❄</span><span>✦</span></div>
+<div class="ls-xmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="ls-xmas-snow" aria-hidden="true"><span>❄</span><span>✦</span><span>❄</span><span>✧</span><span>❄</span></div>
+<div class="ls-xmas-logo">
 <img src="assets/linkstory-logo.svg" alt="LinkStory">
-<div class="ls-santa-stage" aria-hidden="true">
-<div class="ls-snow ls-snow-a">❄</div><div class="ls-snow ls-snow-b">✦</div><div class="ls-snow ls-snow-c">❄</div>
-<svg class="ls-santa-runner" viewBox="0 0 260 210" role="presentation">
-<ellipse cx="130" cy="190" rx="70" ry="9" fill="#dfe7ef"/>
-<g class="ls-santa-character" stroke="#263548" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-<path d="M106 87 84 111 61 103" fill="none"/><path d="M59 102q-12-8-17 4 5 12 18 8l14-8" fill="#f2c6a6"/>
-<path d="M151 88 174 108 193 96" fill="none"/><path d="M191 95q13-9 18 3-3 13-17 11l-13-8" fill="#f2c6a6"/>
-<path d="M93 81q36-21 72 5l-7 65q-31 20-65-2Z" fill="#d92735"/><path d="M93 133q32 12 67-1l2 17q-35 20-71 0Z" fill="#fff"/>
-<path d="M104 77q-5-22 14-29 22-10 43 5l8 28q-31 15-65-4Z" fill="#f5c6a5"/>
-<path d="M103 65q-9-28 14-39 19-9 33 7 9 11 7 25l-13-8-10 7-10-8-10 13Z" fill="#d92735"/><path d="M102 52q25 13 58 1" fill="none" stroke="#fff" stroke-width="10"/><circle cx="151" cy="31" r="8" fill="#fff"/>
-<path d="M126 77q11 9 22 0" fill="none"/><circle cx="115" cy="68" r="3" fill="#263548" stroke="none"/><circle cx="145" cy="67" r="3" fill="#263548" stroke="none"/>
-<path d="M109 143 91 164 68 173" fill="none" stroke="#d92735" stroke-width="15"/><path d="M68 173q-17-1-22 10 14 10 34 2l11-10" fill="#27384d"/>
-<path d="M148 146 169 164 190 165" fill="none" stroke="#d92735" stroke-width="15"/><path d="M188 161q18-4 25 7-8 12-28 7l-13-7" fill="#27384d"/>
-<path d="M160 99q15 2 23 16l-9 10-22-15" fill="#f2c6a6"/>
-<rect x="174" y="105" width="43" height="38" rx="5" fill="#c51f32"/><path d="M195 105v38m-21-20h43" fill="none" stroke="#f5d16a" stroke-width="6"/><path d="M194 105q-13-13-17-3 0 10 17 9 17 2 17-9-6-10-17 3Z" fill="#f5d16a"/>
-</g></svg></div>
-<div class="ls-xmas-loading-copy">PREPARANDO A MAGIA...</div><div class="ls-splash-progress" aria-hidden="true"><span></span></div><span class="ls-splash-label">CARREGANDO</span></div>
-<header class="header home-header">
+<span class="ls-xmas-hat" aria-hidden="true">🎅🏻</span>
+</div>
+<div class="ls-xmas-loading-copy">UM NATAL DE HISTÓRIAS...</div>
+<div class="ls-splash-progress" role="progressbar" aria-label="Carregando" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+<span class="ls-splash-label">CARREGANDO</span>
+</div>
+<header class="header home-header"><header class="header home-header">
 <button class="circle search" id="openSearch" aria-label="Buscar">⌕</button>
 <a class="logo" href="index.html" aria-label="LinkStory"><img src="assets/linkstory-logo.svg" alt="LinkStory"></a>
 <div class="header-actions">
