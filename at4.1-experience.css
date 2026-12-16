@@ -178,3 +178,21 @@ html[data-ls-theme="dark"] body:has(.messages-page-title) .empty strong{color:#e
   #lsStartupSplash .ls-xmas-logo img{animation:none!important}
   #lsStartupSplash .ls-splash-progress span{transition:none!important}
 }
+
+
+/* Startup: progresso real e revelação da página somente após o carregamento. */
+#lsStartupSplash .ls-splash-progress span{
+  width:0%!important;
+  transform:none!important;
+  animation:none!important;
+  transition:width .16s linear!important;
+}
+@media(prefers-reduced-motion:no-preference){
+  html.ls-startup-ready body{animation:lsHomeReveal .42s cubic-bezier(.2,.72,.22,1) both!important}
+  #lsStartupSplash.is-hiding{animation:lsSplashOut .42s ease-in both!important}
+  @keyframes lsHomeReveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){
+  #lsStartupSplash .ls-splash-progress span{transition:none!important}
+  html.ls-startup-ready body{opacity:1!important;transform:none!important}
+}
