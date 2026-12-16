@@ -7,23 +7,49 @@
     try{firstOpen=!sessionStorage.getItem('ls-startup-seen');if(firstOpen)sessionStorage.setItem('ls-startup-seen','1')}catch{firstOpen=true}
     if(!firstOpen){splash.remove()}
     else{
+      const bar=splash.querySelector('.ls-splash-progress span');
       const started=Date.now();
-      let hideScheduled=false;
+      const maxWait=30000;
+      let loaded=document.readyState==='complete';
+      let activeFetches=0;
+      let settledAt=0;
+      let finished=false;
       let fallbackTimer;
-      const hide=()=>{
-        if(hideScheduled)return;
-        hideScheduled=true;
+      const originalFetch=window.fetch;
+      if(typeof originalFetch==='function'){
+        window.fetch=function(...args){
+          activeFetches++;
+          settledAt=0;
+          return originalFetch.apply(this,args).finally(()=>{
+            activeFetches=Math.max(0,activeFetches-1);
+            if(activeFetches===0)settledAt=Date.now();
+          });
+        };
+      }
+      const finish=()=>{
+        if(finished)return;
+        finished=true;
+        clearInterval(progressTimer);
         clearTimeout(fallbackTimer);
-        const wait=Math.max(0,1600-(Date.now()-started));
+        if(bar)bar.style.width='100%';
+        const wait=Math.max(0,850-(Date.now()-started));
         setTimeout(()=>{
           if(!splash.isConnected)return;
           splash.classList.add('is-hiding');
           setTimeout(()=>splash.remove(),reduced?0:360);
         },wait);
       };
-      if(document.readyState==='complete')hide();
-      else window.addEventListener('load',hide,{once:true});
-      fallbackTimer=setTimeout(hide,4200);
+      const progressTimer=setInterval(()=>{
+        const elapsed=Date.now()-started;
+        const networkReady=loaded&&activeFetches===0&&settledAt>0&&Date.now()-settledAt>=650;
+        const progress=Math.min(92,Math.round((1-Math.exp(-elapsed/10500))*92));
+        if(bar)bar.style.width=progress+'%';
+        splash.querySelector('.ls-splash-progress')?.setAttribute('aria-valuenow',String(progress));
+        if(networkReady)finish();
+      },100);
+      if(!loaded)window.addEventListener('load',()=>{loaded=true;if(activeFetches===0)settledAt=Date.now()},{once:true});
+      else if(activeFetches===0)settledAt=Date.now();
+      fallbackTimer=setTimeout(finish,maxWait);
     }
   }
   if(reduced)return;
