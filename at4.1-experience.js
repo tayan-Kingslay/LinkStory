@@ -7,7 +7,7 @@
     const progressTrack=splash.querySelector('.ls-splash-progress');
     const started=Date.now();
     const maxWait=30000;
-    const minimumVisible=2200;
+    const minimumVisible=3800;
     let pageLoaded=document.readyState==='complete';
     let activeFetches=0;
     let lastFetchFinished=started;
@@ -40,7 +40,7 @@
     const progressTimer=setInterval(()=>{
       const elapsed=Date.now()-started;
       // A barra avança enquanto prepara a tela; 90% fica reservado para a conclusão real.
-      const progress=Math.min(90,Math.round((elapsed/minimumVisible)*90));
+      const progress=elapsed<1800?Math.round((elapsed/1800)*78):84;
       if(bar)bar.style.setProperty('width',progress+'%','important');
       progressTrack?.setAttribute('aria-valuenow',String(progress));
       const dataReady=pageLoaded&&activeFetches===0&&(Date.now()-lastFetchFinished)>=650;
