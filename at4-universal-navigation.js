@@ -37,7 +37,7 @@
   /* Logo sazonal global: edição de Natal até 27/12/2026 inclusive. */
   const applyLinkStorySeasonalLogo=()=>{
     const expired=new Date()>=new Date(2026,11,28,0,0,0,0);
-    const logoPath=expired?'assets/linkstory-logo-default.svg?v=1':'assets/linkstory-logo.svg?v=natal-2026';
+    const logoPath=expired?'assets/linkstory-logo-default.svg?v=1':'assets/linkstory-logo-exact.svg?v=clean-20261216';
     document.querySelectorAll('img[src*="linkstory-logo"]').forEach(img=>{if(!img.src.includes(logoPath))img.src=logoPath});
     document.querySelectorAll('link[rel~="icon"][href*="linkstory-logo"]').forEach(link=>{if(!link.href.includes(logoPath))link.href=logoPath});
   };
