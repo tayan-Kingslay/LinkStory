@@ -1,0 +1,28 @@
+/* AT4 — personalização do banner do perfil */
+.profile-banner{
+ position:absolute!important;inset:0 0 auto!important;height:170px!important;z-index:0!important;
+ overflow:hidden!important;border-radius:inherit!important;
+ background:linear-gradient(135deg,#dcecff,#9dc8f7 55%,#eef6ff)!important;
+ pointer-events:none!important;
+}
+.profile-banner img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:var(--banner-position,50%) center!important}
+.profile-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,44,.04),rgba(8,24,44,.14))}
+body:has(#profilePhotosSection) .hero.hero-reordered,
+.profile.profile-reordered{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+body:has(#profilePhotosSection) .hero.hero-reordered{padding-top:118px!important}
+body:has(#profilePhotosSection) .hero.hero-reordered>.avatar{position:relative!important;z-index:1!important}
+body:has(#profilePhotosSection) .hero.hero-reordered>.identity{position:relative!important;z-index:1!important}
+.profile.profile-reordered{padding-top:118px!important}
+.profile.profile-reordered>.avatar,.profile.profile-reordered>.profile-identity,
+.profile.profile-reordered>.profile-action,.profile.profile-reordered>.social-inline,
+.profile.profile-reordered>.muted{position:relative!important;z-index:1!important}
+.profile.profile-reordered>.avatar{border:4px solid #fff!important;border-radius:50%!important;box-shadow:0 6px 22px rgba(15,49,88,.18)!important}
+.profile.profile-reordered>.profile-identity{align-self:center!important}
+.profile.profile-reordered .social-inline{background:rgba(255,255,255,.84)!important;border:1px solid rgba(210,225,244,.8)!important;border-radius:18px!important;backdrop-filter:blur(14px)!important}
+@media(max-width:560px){
+ .profile-banner{height:150px!important}
+ body:has(#profilePhotosSection) .hero.hero-reordered{padding-top:108px!important}
+ .profile.profile-reordered{padding-top:108px!important}
+}
+html[data-ls-theme="dark"] .profile-banner:after{background:linear-gradient(180deg,rgba(3,10,19,.08),rgba(3,10,19,.28))}
+html[data-ls-theme="dark"] .profile.profile-reordered>.avatar{border-color:#18283c!important}
