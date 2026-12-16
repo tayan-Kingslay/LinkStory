@@ -160,15 +160,20 @@ html[data-ls-theme="dark"] body:has(.messages-page-title) .empty strong{color:#e
 }
 #lsStartupSplash .ls-splash-progress span{
   display:block!important;
-  width:0!important;
+  width:34%!important;
   height:100%!important;
   border:0!important;
   border-radius:inherit!important;
-  background:linear-gradient(90deg,#0b72e7 0%,#0b72e7 82%,#c92b3b 82%,#c92b3b 100%)!important;
-  animation:lsChristmasProgress 1.6s cubic-bezier(.2,.7,.2,1) forwards!important;
+  background:linear-gradient(90deg,#0b72e7 0%,#0b72e7 78%,#c92b3b 78%,#c92b3b 100%)!important;
+  transform:translateX(-110%)!important;
+  animation:lsChristmasProgress 1.05s linear infinite!important;
   box-shadow:none!important;
+  will-change:transform;
 }
-@keyframes lsChristmasProgress{to{width:100%}}
+@keyframes lsChristmasProgress{
+  from{transform:translateX(-110%)}
+  to{transform:translateX(310%)}
+}
 @media(prefers-reduced-motion:reduce){
   #lsStartupSplash .ls-xmas-logo img{animation:none!important}
   #lsStartupSplash .ls-splash-progress span{animation:none!important;width:100%!important}
