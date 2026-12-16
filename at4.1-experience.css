@@ -196,3 +196,44 @@ html[data-ls-theme="dark"] body:has(.messages-page-title) .empty strong{color:#e
   #lsStartupSplash .ls-splash-progress span{transition:none!important}
   html.ls-startup-ready body{opacity:1!important;transform:none!important}
 }
+
+
+/* Startup azul moderno: marca idêntica à home e pausa curta antes da conclusão. */
+#lsStartupSplash{
+  gap:0!important;
+  background:
+    radial-gradient(ellipse at 50% 43%,rgba(31,125,232,.10),transparent 48%),
+    linear-gradient(145deg,#ffffff 0%,#f4f8ff 100%)!important;
+  color:#126fce!important;
+}
+#lsStartupSplash .ls-xmas-logo{
+  width:min(250px,68vw)!important;
+  margin:0 0 34px!important;
+}
+#lsStartupSplash .ls-xmas-logo img{
+  width:100%!important;
+  max-height:104px!important;
+  object-fit:contain!important;
+}
+#lsStartupSplash .ls-xmas-hat{display:none!important}
+#lsStartupSplash .ls-splash-progress{
+  width:min(300px,76vw)!important;
+  height:10px!important;
+  border:1px solid rgba(20,105,195,.08)!important;
+  border-radius:999px!important;
+  background:#e3edf9!important;
+  box-shadow:0 5px 18px rgba(28,104,184,.08),inset 0 1px 2px rgba(33,81,130,.06)!important;
+  overflow:hidden!important;
+}
+#lsStartupSplash .ls-splash-progress span{
+  height:100%!important;
+  border-radius:inherit!important;
+  background:linear-gradient(90deg,#0b72e7 0%,#1688f5 55%,#55b4ff 100%)!important;
+  box-shadow:0 0 12px rgba(16,126,232,.3)!important;
+  transform:none!important;
+  animation:none!important;
+  transition:width .28s cubic-bezier(.2,.7,.2,1)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #lsStartupSplash .ls-splash-progress span{transition:none!important}
+}
