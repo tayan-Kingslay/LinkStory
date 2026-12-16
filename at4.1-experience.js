@@ -2,7 +2,16 @@
   const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const isHome=/\/(?:index\.html)?$/.test(location.pathname);
   const splash=document.getElementById('lsStartupSplash');
-  if(splash){
+  let startupAlreadyShown=false;
+  try{
+    startupAlreadyShown=sessionStorage.getItem('lsStartupShown')==='1';
+    if(!startupAlreadyShown)sessionStorage.setItem('lsStartupShown','1');
+  }catch{}
+  if(splash&&startupAlreadyShown){
+    splash.remove();
+    document.documentElement.classList.add('ls-startup-ready');
+  }
+  if(splash&&!startupAlreadyShown){
     const bar=splash.querySelector('.ls-splash-progress span');
     const progressTrack=splash.querySelector('.ls-splash-progress');
     const started=Date.now();
@@ -64,7 +73,14 @@
     event.preventDefault();leaving=true;document.body.classList.add('ls-route-leaving');
     window.setTimeout(()=>{location.href=target.href},220);
   },true);
-  window.addEventListener('pageshow',()=>{leaving=false;document.body.classList.remove('ls-route-leaving')});
+  window.addEventListener('pageshow',event=>{
+    leaving=false;
+    document.body.classList.remove('ls-route-leaving');
+    if(event.persisted){
+      document.getElementById('lsStartupSplash')?.remove();
+      document.documentElement.classList.add('ls-startup-ready');
+    }
+  });
   document.addEventListener('click',event=>{
     const control=event.target?.closest?.('button,[role="button"],.profile-action');
     if(!control)return;
