@@ -237,3 +237,26 @@ html[data-ls-theme="dark"] body:has(.messages-page-title) .empty strong{color:#e
 @media(prefers-reduced-motion:reduce){
   #lsStartupSplash .ls-splash-progress span{transition:none!important}
 }
+
+
+/* Startup progress: mantém o progresso real e devolve o brilho animado da barrinha. */
+#lsStartupSplash .ls-splash-progress span{
+  position:relative!important;
+  overflow:hidden!important;
+}
+#lsStartupSplash .ls-splash-progress span::after{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  border-radius:inherit!important;
+  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.08) 34%,rgba(255,255,255,.72) 50%,rgba(255,255,255,.08) 66%,transparent 100%)!important;
+  transform:translateX(-110%)!important;
+  animation:lsStartupProgressShine 1.05s linear infinite!important;
+  pointer-events:none!important;
+}
+@keyframes lsStartupProgressShine{
+  to{transform:translateX(110%)}
+}
+@media(prefers-reduced-motion:reduce){
+  #lsStartupSplash .ls-splash-progress span::after{animation:none!important;display:none!important}
+}
