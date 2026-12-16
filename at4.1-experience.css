@@ -176,5 +176,5 @@ html[data-ls-theme="dark"] body:has(.messages-page-title) .empty strong{color:#e
 }
 @media(prefers-reduced-motion:reduce){
   #lsStartupSplash .ls-xmas-logo img{animation:none!important}
-  #lsStartupSplash .ls-splash-progress span{animation:none!important;width:100%!important}
+  #lsStartupSplash .ls-splash-progress span{transition:none!important}
 }
