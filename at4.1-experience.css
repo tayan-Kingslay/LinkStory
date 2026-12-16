@@ -182,7 +182,7 @@ html[data-ls-theme="dark"] body:has(.messages-page-title) .empty strong{color:#e
 
 /* Startup: progresso real e revelação da página somente após o carregamento. */
 #lsStartupSplash .ls-splash-progress span{
-  width:0%!important;
+  width:0%;
   transform:none!important;
   animation:none!important;
   transition:width .16s linear!important;
