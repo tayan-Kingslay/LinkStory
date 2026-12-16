@@ -34,6 +34,18 @@
     })).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href','action']});
   }
 
+  /* Logo sazonal global: edição de Natal até 27/12/2026 inclusive. */
+  const applyLinkStorySeasonalLogo=()=>{
+    const expired=new Date()>=new Date(2026,11,28,0,0,0,0);
+    const logoPath=expired?'assets/linkstory-logo-default.svg?v=1':'assets/linkstory-logo.svg?v=natal-2026';
+    document.querySelectorAll('img[src*="linkstory-logo"]').forEach(img=>{if(!img.src.includes(logoPath))img.src=logoPath});
+    document.querySelectorAll('link[rel~="icon"][href*="linkstory-logo"]').forEach(link=>{if(!link.href.includes(logoPath))link.href=logoPath});
+  };
+  applyLinkStorySeasonalLogo();
+  if(!window.__lsSeasonalLogoObserver){
+    window.__lsSeasonalLogoObserver=new MutationObserver(()=>applyLinkStorySeasonalLogo());
+    window.__lsSeasonalLogoObserver.observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','href']});
+  }
   const visualHref='at4-global-visual.css?v=1';
   if(!document.querySelector('link[href^="at4-global-visual.css"]')){
     const visualLink=document.createElement('link');visualLink.rel='stylesheet';visualLink.href=visualHref;document.head.appendChild(visualLink);
