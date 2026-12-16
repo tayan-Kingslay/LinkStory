@@ -28,7 +28,7 @@
       finished=true;
       clearInterval(progressTimer);
       clearTimeout(fallbackTimer);
-      if(bar)bar.style.width='100%';
+      if(bar)bar.style.setProperty('width','100%','important');
       progressTrack?.setAttribute('aria-valuenow','100');
       document.documentElement.classList.add('ls-startup-ready');
       setTimeout(()=>{
@@ -41,7 +41,7 @@
       const elapsed=Date.now()-started;
       // A barra avança enquanto prepara a tela; 90% fica reservado para a conclusão real.
       const progress=Math.min(90,Math.round((elapsed/minimumVisible)*90));
-      if(bar)bar.style.width=progress+'%';
+      if(bar)bar.style.setProperty('width',progress+'%','important');
       progressTrack?.setAttribute('aria-valuenow',String(progress));
       const dataReady=pageLoaded&&activeFetches===0&&(Date.now()-lastFetchFinished)>=650;
       if(dataReady&&elapsed>=minimumVisible)finish();
