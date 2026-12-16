@@ -1112,8 +1112,16 @@ html[data-ls-theme="dark"] #composeDialog .compose-media-preview:not(:empty){bac
 <input type="hidden" id="postType" value="post">
 <section class="composer-stream" id="postPanel" data-compose-panel="post">
 <div class="composer-author"><div class="avatar" id="composerAvatar">LS</div><span id="composerUsername">Sua publicação</span></div>
-<textarea id="postBody" maxlength="2000" placeholder="O que está acontecendo?" aria-label="Texto da publicação"></textarea>
+<div class="photo-picker" id="photoPicker">
+ <div class="photo-picker-empty" id="photoPickerEmpty">
+  <span class="photo-picker-icon" aria-hidden="true">＋</span>
+  <strong>Compartilhe uma foto</strong>
+  <small>Escolha uma imagem da galeria do seu celular.</small>
+  <button type="button" class="photo-picker-button" data-pick="postMedia">Escolher foto</button>
+ </div>
+</div>
 <div id="mediaPreview" class="composer-preview"></div>
+<textarea id="postBody" maxlength="2000" placeholder="Escreva uma legenda… (opcional)" aria-label="Legenda da publicação"></textarea>
 <div class="composer-mention-box" id="postMentionBox" hidden><input id="postMention" autocomplete="off" placeholder="Buscar pessoa por @usuário"><div id="postMentionResults" class="mention-results"></div></div>
 <div class="composer-toolbar"><button type="button" class="composer-tool" data-pick="postMedia" aria-label="Adicionar imagem ou vídeo" title="Adicionar imagem ou vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></button><button type="button" class="composer-tool" data-mention="postMentionBox" aria-label="Marcar pessoa" title="Marcar pessoa"><span>@</span></button><span class="composer-hint">Imagem, vídeo ou texto</span></div>
 <input id="postMedia" class="composer-file-input" type="file" accept="image/*,video/*">
@@ -1169,7 +1177,7 @@ html[data-ls-theme="dark"] #composeDialog .compose-media-preview:not(:empty){bac
 <script src="auth.js"></script>
 <script src="verification.js?v=20261109-2"></script>
 <script src="guard.js"></script>
-<script src="fy.js?v=20261110-fy-tabs"></script><script src="at4-pfx-photo-normalize.js?v=1"></script>
+<link rel="stylesheet" href="at4-photo-publisher.css?v=1"><script src="fy.js?v=20261216-photo-publisher"></script>
 <script src="global-nav.js?v=images-1"></script>
 
 <style id="fy-modernization-2026">
