@@ -2,11 +2,7 @@
   const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   const isHome=/\/(?:index\.html)?$/.test(location.pathname);
   const splash=document.getElementById('lsStartupSplash');
-  let startupAlreadyShown=false;
-  try{
-    startupAlreadyShown=sessionStorage.getItem('lsStartupShown')==='1';
-    if(!startupAlreadyShown)sessionStorage.setItem('lsStartupShown','1');
-  }catch{}
+  const startupAlreadyShown=document.documentElement.classList.contains('ls-startup-returning');
   if(splash&&startupAlreadyShown){
     splash.remove();
     document.documentElement.classList.add('ls-startup-ready');
