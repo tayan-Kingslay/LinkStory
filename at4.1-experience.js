@@ -30,6 +30,7 @@
       clearTimeout(fallbackTimer);
       if(bar)bar.style.width='100%';
       progressTrack?.setAttribute('aria-valuenow','100');
+      document.documentElement.classList.add('ls-startup-ready');
       setTimeout(()=>{
         if(!splash.isConnected)return;
         splash.classList.add('is-hiding');
