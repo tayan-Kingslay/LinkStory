@@ -3,54 +3,50 @@
   const isHome=/\/(?:index\.html)?$/.test(location.pathname);
   const splash=document.getElementById('lsStartupSplash');
   if(splash){
-    let firstOpen=false;
-    try{firstOpen=!sessionStorage.getItem('ls-startup-seen');if(firstOpen)sessionStorage.setItem('ls-startup-seen','1')}catch{firstOpen=true}
-    if(!firstOpen){splash.remove()}
-    else{
-      const bar=splash.querySelector('.ls-splash-progress span');
-      const started=Date.now();
-      const maxWait=30000;
-      let loaded=document.readyState==='complete';
-      let activeFetches=0;
-      let settledAt=0;
-      let finished=false;
-      let fallbackTimer;
-      const originalFetch=window.fetch;
-      if(typeof originalFetch==='function'){
-        window.fetch=function(...args){
-          activeFetches++;
-          settledAt=0;
-          return originalFetch.apply(this,args).finally(()=>{
-            activeFetches=Math.max(0,activeFetches-1);
-            if(activeFetches===0)settledAt=Date.now();
-          });
-        };
-      }
-      const finish=()=>{
-        if(finished)return;
-        finished=true;
-        clearInterval(progressTimer);
-        clearTimeout(fallbackTimer);
-        if(bar)bar.style.width='100%';
-        const wait=Math.max(0,850-(Date.now()-started));
-        setTimeout(()=>{
-          if(!splash.isConnected)return;
-          splash.classList.add('is-hiding');
-          setTimeout(()=>splash.remove(),reduced?0:360);
-        },wait);
+    const bar=splash.querySelector('.ls-splash-progress span');
+    const progressTrack=splash.querySelector('.ls-splash-progress');
+    const started=Date.now();
+    const maxWait=30000;
+    const minimumVisible=2200;
+    let pageLoaded=document.readyState==='complete';
+    let activeFetches=0;
+    let lastFetchFinished=started;
+    let finished=false;
+    let fallbackTimer;
+    const nativeFetch=window.fetch;
+    if(typeof nativeFetch==='function'){
+      window.fetch=function(...args){
+        activeFetches++;
+        return nativeFetch.apply(this,args).finally(()=>{
+          activeFetches=Math.max(0,activeFetches-1);
+          lastFetchFinished=Date.now();
+        });
       };
-      const progressTimer=setInterval(()=>{
-        const elapsed=Date.now()-started;
-        const networkReady=loaded&&activeFetches===0&&settledAt>0&&Date.now()-settledAt>=650;
-        const progress=Math.min(92,Math.round((1-Math.exp(-elapsed/10500))*92));
-        if(bar)bar.style.width=progress+'%';
-        splash.querySelector('.ls-splash-progress')?.setAttribute('aria-valuenow',String(progress));
-        if(networkReady)finish();
-      },100);
-      if(!loaded)window.addEventListener('load',()=>{loaded=true;if(activeFetches===0)settledAt=Date.now()},{once:true});
-      else if(activeFetches===0)settledAt=Date.now();
-      fallbackTimer=setTimeout(finish,maxWait);
     }
+    const finish=()=>{
+      if(finished)return;
+      finished=true;
+      clearInterval(progressTimer);
+      clearTimeout(fallbackTimer);
+      if(bar)bar.style.width='100%';
+      progressTrack?.setAttribute('aria-valuenow','100');
+      setTimeout(()=>{
+        if(!splash.isConnected)return;
+        splash.classList.add('is-hiding');
+        setTimeout(()=>splash.remove(),reduced?0:360);
+      },Math.max(0,minimumVisible-(Date.now()-started)));
+    };
+    const progressTimer=setInterval(()=>{
+      const elapsed=Date.now()-started;
+      // A barra avança enquanto prepara a tela; 90% fica reservado para a conclusão real.
+      const progress=Math.min(90,Math.round((elapsed/minimumVisible)*90));
+      if(bar)bar.style.width=progress+'%';
+      progressTrack?.setAttribute('aria-valuenow',String(progress));
+      const dataReady=pageLoaded&&activeFetches===0&&(Date.now()-lastFetchFinished)>=650;
+      if(dataReady&&elapsed>=minimumVisible)finish();
+    },60);
+    if(!pageLoaded)window.addEventListener('load',()=>{pageLoaded=true;lastFetchFinished=Date.now()},{once:true});
+    fallbackTimer=setTimeout(finish,maxWait);
   }
   if(reduced)return;
   document.documentElement.classList.add('ls-motion-ready');
