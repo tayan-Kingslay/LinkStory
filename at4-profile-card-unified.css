@@ -85,3 +85,59 @@ html[data-ls-theme="dark"] body:has(#profilePhotosSection) .hero.hero-reordered>
 @media(prefers-reduced-motion:reduce){
   body:has(#profilePhotosSection) .hero.hero-reordered{scroll-behavior:auto!important}
 }
+
+
+/* AT4 FIX — perfil público: @ no topo do banner, foto atravessando a divisão e nome ao lado. */
+body:has(#profilePhotosSection) .hero.hero-reordered{
+ display:grid!important;
+ grid-template-columns:clamp(88px,20vw,124px) minmax(0,1fr)!important;
+ grid-template-rows:auto auto auto auto!important;
+ align-items:center!important;column-gap:14px!important;row-gap:15px!important;
+ padding:116px 18px 20px!important;
+ overflow:hidden!important;
+}
+body:has(#profilePhotosSection) .hero.hero-reordered>.profile-banner{
+ position:absolute!important;inset:0 0 auto!important;
+ width:100%!important;height:160px!important;
+ border-radius:0!important;z-index:0!important;
+}
+body:has(#profilePhotosSection) .hero.hero-reordered>.avatar{
+ grid-column:1!important;grid-row:1!important;
+ width:88px!important;height:88px!important;
+ margin:0!important;padding:0!important;border:0!important;
+ border-radius:50%!important;background:transparent!important;
+ box-shadow:none!important;position:relative!important;z-index:2!important;
+}
+body:has(#profilePhotosSection) .hero.hero-reordered>.avatar img{
+ width:100%!important;height:100%!important;object-fit:cover!important;
+ border:0!important;border-radius:50%!important;
+}
+body:has(#profilePhotosSection) .hero.hero-reordered>.identity{
+ grid-column:2!important;grid-row:1!important;
+ position:static!important;align-self:center!important;
+ display:flex!important;flex-direction:column!important;
+ justify-content:center!important;min-width:0!important;z-index:2!important;
+}
+body:has(#profilePhotosSection) .hero.hero-reordered>.identity .handle{
+ position:absolute!important;top:10px!important;left:22px!important;
+ z-index:3!important;margin:0!important;
+ font-size:clamp(15px,4vw,20px)!important;color:#66788d!important;
+}
+body:has(#profilePhotosSection) .hero.hero-reordered>.social-inline{
+ grid-column:1/-1!important;grid-row:2!important;
+ position:static!important;margin:0!important;
+}
+body:has(#profilePhotosSection) .hero.hero-reordered>.follow-actions{
+ grid-column:1/-1!important;grid-row:3!important;
+}
+body:has(#profilePhotosSection) .hero.hero-reordered>.bio-card{
+ grid-column:1/-1!important;grid-row:4!important;
+}
+@media(max-width:560px){
+ body:has(#profilePhotosSection) .hero.hero-reordered{
+  grid-template-columns:88px minmax(0,1fr)!important;
+  padding:116px 16px 20px!important;column-gap:14px!important;row-gap:15px!important;
+ }
+ body:has(#profilePhotosSection) .hero.hero-reordered>.profile-banner{height:160px!important}
+ body:has(#profilePhotosSection) .hero.hero-reordered>.avatar{width:88px!important;height:88px!important}
+}
