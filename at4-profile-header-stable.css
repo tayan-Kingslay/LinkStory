@@ -1,0 +1,145 @@
+/* AT4 PROFILE HEADER — single source of truth for owner + every public profile.
+   Overrides the accumulated legacy header rules without changing profile logic. */
+:root{--ls-at4-cover-h:150px;--ls-at4-avatar:92px}
+body:has(#myPhotosSection) .profile.profile-reordered,
+body:has(#profilePhotosSection) .hero.hero-reordered{
+  position:relative!important;isolation:isolate!important;display:grid!important;
+  grid-template-columns:var(--ls-at4-avatar) minmax(0,1fr)!important;
+  grid-template-rows:auto auto auto auto!important;
+  align-items:center!important;align-content:start!important;
+  column-gap:16px!important;row-gap:13px!important;
+  width:100vw!important;max-width:none!important;min-width:0!important;
+  min-height:0!important;height:auto!important;max-height:none!important;
+  margin:0 0 0 calc(50% - 50vw)!important;
+  padding:100px max(18px,calc((100vw - 850px)/2)) 18px!important;
+  overflow:hidden!important;border:0!important;border-radius:0 0 18px 18px!important;
+  background:#fff!important;box-shadow:0 5px 20px rgba(20,45,75,.045)!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.profile-banner,
+body:has(#profilePhotosSection) .hero.hero-reordered>.profile-banner{
+  position:absolute!important;inset:0 0 auto!important;display:block!important;
+  width:100%!important;height:var(--ls-at4-cover-h)!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+  overflow:hidden!important;z-index:0!important;pointer-events:none!important;
+  background:linear-gradient(145deg,#dce7f3 0%,#aebdce 56%,#172333 100%)!important;
+}
+body:has(#myPhotosSection) .profile-banner img,
+body:has(#profilePhotosSection) .profile-banner img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center!important;border:0!important;border-radius:0!important;
+}
+/* Handle stays on the banner, in the upper-left corner. */
+body:has(#myPhotosSection) .profile.profile-reordered #handle,
+body:has(#profilePhotosSection) .hero.hero-reordered #handle{
+  position:absolute!important;top:13px!important;left:18px!important;right:auto!important;
+  display:block!important;width:auto!important;max-width:calc(100% - 36px)!important;
+  margin:0!important;padding:0!important;color:#52647a!important;
+  font-size:clamp(15px,3.8vw,19px)!important;font-weight:650!important;
+  line-height:1.3!important;text-shadow:none!important;overflow-wrap:anywhere!important;z-index:4!important;
+}
+/* Avatar on the left; the display name sits beside it, never underneath/over it. */
+body:has(#myPhotosSection) .profile.profile-reordered>.avatar,
+body:has(#profilePhotosSection) .hero.hero-reordered>.avatar{
+  position:relative!important;inset:auto!important;grid-column:1!important;grid-row:1!important;
+  justify-self:start!important;align-self:center!important;display:grid!important;place-items:center!important;
+  width:var(--ls-at4-avatar)!important;height:var(--ls-at4-avatar)!important;
+  min-width:var(--ls-at4-avatar)!important;max-width:var(--ls-at4-avatar)!important;
+  aspect-ratio:1!important;margin:0!important;padding:0!important;
+  border:0!important;outline:0!important;border-radius:50%!important;overflow:hidden!important;
+  background:#e7eef7!important;box-shadow:none!important;z-index:3!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.avatar img,
+body:has(#profilePhotosSection) .hero.hero-reordered>.avatar img{
+  display:block!important;width:100%!important;height:100%!important;max-width:none!important;
+  object-fit:cover!important;border:0!important;outline:0!important;border-radius:50%!important;box-shadow:none!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.profile-identity,
+body:has(#profilePhotosSection) .hero.hero-reordered>.identity{
+  position:relative!important;inset:auto!important;grid-column:2!important;grid-row:1!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;align-self:center!important;
+  gap:0!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;z-index:2!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered .profile-identity .ey{display:none!important}
+body:has(#myPhotosSection) .profile.profile-reordered .profile-identity h1#name,
+body:has(#profilePhotosSection) .hero.hero-reordered>.identity h1#name{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:4px!important;
+  position:static!important;width:100%!important;max-width:100%!important;min-width:0!important;
+  margin:0!important;padding:0!important;color:#17202c!important;
+  font-size:clamp(23px,5.8vw,34px)!important;font-weight:900!important;
+  line-height:1.12!important;letter-spacing:-1px!important;text-shadow:none!important;overflow-wrap:anywhere!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered .profile-identity h1#name .ls-vbadge,
+body:has(#profilePhotosSection) .hero.hero-reordered>.identity h1#name .ls-vbadge{
+  position:static!important;flex:0 0 auto!important;width:22px!important;height:22px!important;
+  margin:0!important;object-fit:contain!important;
+}
+/* Remove duplicate/legacy floating controls; keep exactly one small + beside the avatar. */
+body:has(#myPhotosSection) .profile.profile-reordered>#publishProfilePhoto{
+  position:absolute!important;top:calc(100px + 60px)!important;left:calc(max(18px, (100vw - 850px)/2) + 62px)!important;
+  right:auto!important;bottom:auto!important;z-index:6!important;
+  display:grid!important;place-items:center!important;width:34px!important;height:34px!important;
+  min-width:34px!important;min-height:34px!important;margin:0!important;padding:0!important;
+  border:3px solid #fff!important;border-radius:50%!important;background:#1682f8!important;color:#fff!important;
+  font-size:0!important;line-height:1!important;box-shadow:0 3px 9px rgba(0,0,0,.15)!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>#publishProfilePhoto::before{
+  content:"+"!important;display:block!important;font-size:22px!important;font-weight:500!important;line-height:1!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.social-inline,
+body:has(#profilePhotosSection) .hero.hero-reordered>.social-inline{
+  position:relative!important;grid-column:1/-1!important;grid-row:2!important;
+  display:flex!important;align-items:center!important;justify-content:space-evenly!important;gap:12px!important;
+  width:100%!important;min-width:0!important;margin:0!important;padding:12px 8px!important;
+  border:1px solid #dce6f2!important;border-radius:18px!important;background:#fff!important;box-shadow:none!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.social-inline .social-inline-count,
+body:has(#profilePhotosSection) .hero.hero-reordered>.social-inline .social-inline-count{
+  display:flex!important;flex:1 1 0!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:4px!important;min-width:0!important;margin:0!important;padding:5px!important;
+  border:0!important;background:transparent!important;color:#758398!important;font:inherit!important;
+}
+body:has(#myPhotosSection) .social-inline-count strong,
+body:has(#profilePhotosSection) .social-inline-count strong{
+  color:#17202c!important;font-size:clamp(22px,5vw,28px)!important;font-weight:900!important;line-height:1.05!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.profile-bio{
+  position:relative!important;grid-column:1/-1!important;grid-row:3!important;width:100%!important;
+  min-width:0!important;margin:0!important;padding:0 3px!important;
+}
+body:has(#profilePhotosSection) .hero.hero-reordered>.follow-actions{
+  position:relative!important;grid-column:1/-1!important;grid-row:3!important;width:100%!important;
+  margin:0!important;padding:0!important;display:flex!important;justify-content:center!important;flex-wrap:wrap!important;
+}
+body:has(#profilePhotosSection) .hero.hero-reordered>.bio-card{
+  position:relative!important;grid-column:1/-1!important;grid-row:4!important;width:100%!important;
+  min-width:0!important;margin:0!important;padding:0 3px!important;
+}
+body:has(#myPhotosSection) .profile-content-tabs,
+body:has(#profilePhotosSection) .profile-tabs{margin-top:16px!important}
+@media(max-width:600px){
+  :root{--ls-at4-cover-h:148px;--ls-at4-avatar:84px}
+  body:has(#myPhotosSection) .profile.profile-reordered,
+  body:has(#profilePhotosSection) .hero.hero-reordered{
+    grid-template-columns:84px minmax(0,1fr)!important;column-gap:13px!important;row-gap:12px!important;
+    padding:96px 16px 16px!important;border-radius:0 0 16px 16px!important;
+  }
+  body:has(#myPhotosSection) .profile.profile-reordered #handle,
+  body:has(#profilePhotosSection) .hero.hero-reordered #handle{top:12px!important;left:16px!important;font-size:15px!important}
+  body:has(#myPhotosSection) .profile.profile-reordered>#publishProfilePhoto{
+    top:calc(96px + 55px)!important;left:67px!important;width:32px!important;height:32px!important;
+    min-width:32px!important;min-height:32px!important;
+  }
+  body:has(#myPhotosSection) .profile.profile-reordered>.social-inline,
+  body:has(#profilePhotosSection) .hero.hero-reordered>.social-inline{padding:10px 5px!important;border-radius:15px!important}
+  body:has(#myPhotosSection) .profile-content-tabs,
+  body:has(#profilePhotosSection) .profile-tabs{margin-top:14px!important}
+}
+@media(prefers-reduced-motion:reduce){body:has(#myPhotosSection) .profile.profile-reordered,body:has(#profilePhotosSection) .hero.hero-reordered{transition:none!important}}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered,
+html[data-ls-theme="dark"] body:has(#profilePhotosSection) .hero.hero-reordered{background:#111d2c!important}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered>.social-inline,
+html[data-ls-theme="dark"] body:has(#profilePhotosSection) .hero.hero-reordered>.social-inline{background:#17283c!important;border-color:#30445c!important}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .social-inline-count strong,
+html[data-ls-theme="dark"] body:has(#profilePhotosSection) .social-inline-count strong{color:#eef4fc!important}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-identity h1#name,
+html[data-ls-theme="dark"] body:has(#profilePhotosSection) .hero>.identity h1#name{color:#eef4fc!important}
