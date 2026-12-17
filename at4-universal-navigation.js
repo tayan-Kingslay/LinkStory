@@ -34,12 +34,20 @@
     })).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href','action']});
   }
 
-  /* Logo sazonal global: edição de Natal até 27/12/2026 inclusive. */
+  /* Logo sazonal global: Natal de 10/12/2026 a 26/12/2026; logo original a partir de 27/12. */
   const applyLinkStorySeasonalLogo=()=>{
-    const expired=new Date()>=new Date(2026,11,28,0,0,0,0);
-    const logoPath=expired?'assets/linkstory-logo-default.svg?v=1':'assets/linkstory-logo-exact.svg?v=clean-20261216';
-    document.querySelectorAll('img[src*="linkstory-logo"]').forEach(img=>{if(!img.src.includes(logoPath))img.src=logoPath});
-    document.querySelectorAll('link[rel~="icon"][href*="linkstory-logo"]').forEach(link=>{if(!link.href.includes(logoPath))link.href=logoPath});
+    const now=new Date();
+    const christmasStart=new Date(2026,11,10,0,0,0,0);
+    const christmasEnd=new Date(2026,11,27,0,0,0,0);
+    const isChristmasSeason=now>=christmasStart&&now<christmasEnd;
+    const logoPath=isChristmasSeason?'assets/linkstory-home-natal.webp?v=5':'assets/linkstory-logo-default.svg?v=2';
+    document.querySelectorAll('img[src*="linkstory-logo"],img[src*="linkstory-home-natal"]').forEach(img=>{
+      if(!img.getAttribute('src')?.includes(logoPath))img.setAttribute('src',logoPath);
+    });
+    document.querySelectorAll('link[rel~="icon"]').forEach(link=>{
+      if(!link.getAttribute('href')?.includes('linkstory-logo')&&!link.getAttribute('href')?.includes('linkstory-home-natal'))return;
+      if(!link.getAttribute('href')?.includes(logoPath))link.setAttribute('href',logoPath);
+    });
   };
   applyLinkStorySeasonalLogo();
   if(!window.__lsSeasonalLogoObserver){
