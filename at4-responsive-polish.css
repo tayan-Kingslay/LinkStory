@@ -215,3 +215,83 @@ html[data-ls-theme="dark"] body:has(#profilePhotosSection) .hero-reordered>.soci
 }
 html[data-ls-theme="dark"] body:has(#myPhotosSection) .social-inline-count strong,
 html[data-ls-theme="dark"] body:has(#profilePhotosSection) .social-inline-count strong{color:#edf4fc!important}
+
+
+/* AT4 refinement from the creator's latest iPhone review:
+   edge-to-edge banner, smaller portrait, centered name, compact add-photo control. */
+body:has(#myPhotosSection) .profile.profile-reordered>.profile-banner,
+body:has(#profilePhotosSection) .hero.hero-reordered>.profile-banner{
+  left:0!important;right:0!important;top:0!important;width:100%!important;
+  border-radius:0!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.avatar,
+body:has(#profilePhotosSection) .hero.hero-reordered>.avatar{
+  left:22px!important;top:158px!important;
+  width:104px!important;height:104px!important;min-width:104px!important;
+  padding:2px!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.profile-identity,
+body:has(#profilePhotosSection) .hero.hero-reordered>.identity{
+  left:142px!important;right:14px!important;top:190px!important;
+  min-height:40px!important;justify-content:center!important;
+  align-items:flex-start!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered h1#name,
+body:has(#profilePhotosSection) .hero.hero-reordered h1#name{
+  font-size:clamp(22px,6vw,29px)!important;
+  line-height:1.12!important;letter-spacing:-.65px!important;
+  overflow-wrap:normal!important;word-break:normal!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered #handle,
+body:has(#profilePhotosSection) .hero.hero-reordered #handle{
+  top:-190px!important;left:-120px!important;
+  font-size:clamp(16px,4.2vw,21px)!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.profile-action#publishProfilePhoto{
+  left:94px!important;top:222px!important;
+  width:40px!important;height:40px!important;min-width:40px!important;
+  min-height:40px!important;padding:0!important;
+  border:3px solid #fff!important;border-radius:50%!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  line-height:1!important;font-size:0!important;
+  box-shadow:0 3px 10px rgba(18,65,120,.2)!important;
+}
+body:has(#myPhotosSection) #publishProfilePhoto::before{
+  content:"+"!important;display:block!important;
+  font-family:Arial,sans-serif!important;font-size:23px!important;
+  font-weight:400!important;line-height:1!important;
+  transform:translateY(-1px)!important;
+}
+@media(min-width:700px){
+ body:has(#myPhotosSection) .profile.profile-reordered>.avatar,
+ body:has(#profilePhotosSection) .hero.hero-reordered>.avatar{
+  left:34px!important;top:190px!important;width:120px!important;height:120px!important;
+ }
+ body:has(#myPhotosSection) .profile.profile-reordered>.profile-identity,
+ body:has(#profilePhotosSection) .hero.hero-reordered>.identity{
+  left:180px!important;top:230px!important;
+ }
+ body:has(#myPhotosSection) .profile.profile-reordered #handle,
+ body:has(#profilePhotosSection) .hero.hero-reordered #handle{
+  top:-245px!important;left:-146px!important;
+ }
+ body:has(#myPhotosSection) .profile.profile-reordered>.profile-action#publishProfilePhoto{
+  left:137px!important;top:278px!important;width:44px!important;height:44px!important;
+ }
+}
+@media(max-width:380px){
+ body:has(#myPhotosSection) .profile.profile-reordered>.avatar,
+ body:has(#profilePhotosSection) .hero.hero-reordered>.avatar{
+  left:16px!important;width:94px!important;height:94px!important;top:160px!important;
+ }
+ body:has(#myPhotosSection) .profile.profile-reordered>.profile-identity,
+ body:has(#profilePhotosSection) .hero.hero-reordered>.identity{
+  left:122px!important;top:187px!important;
+ }
+ body:has(#myPhotosSection) .profile.profile-reordered #handle,
+ body:has(#profilePhotosSection) .hero.hero-reordered #handle{left:-106px!important}
+ body:has(#myPhotosSection) .profile.profile-reordered>.profile-action#publishProfilePhoto{
+  left:82px!important;top:220px!important;width:36px!important;height:36px!important;
+ }
+ body:has(#myPhotosSection) #publishProfilePhoto::before{font-size:21px!important}
+}
