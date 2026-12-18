@@ -644,7 +644,38 @@ html[data-ls-theme="dark"] .ig-caption-more{color:#91baff}
   if(result.error){setStatus(result.error.code==='23505'?'Esse nome de usuário já está em uso.':result.error.message||'Não foi possível salvar.');return}
   profile=result.data;renderProfile(profile);$('editModal').close();
  };
- try{
+ // Câmera do banner: este handler fica no mesmo escopo do Supabase e do usuário autenticado.
+const bannerPicker=document.getElementById('profileBannerFile');
+const bannerCamera=document.getElementById('publishProfilePhoto');
+if(bannerCamera&&bannerPicker){
+ bannerCamera.setAttribute('aria-label','Alterar banner do perfil');
+ bannerCamera.setAttribute('title','Alterar banner do perfil');
+ bannerCamera.addEventListener('click',event=>{
+  event.preventDefault();
+  bannerPicker.click();
+ });
+ bannerPicker.addEventListener('change',async()=>{
+  const file=bannerPicker.files?.[0];if(!file)return;
+  bannerPicker.value='';
+  if(!user){alert('Entre na sua conta para escolher um banner.');return;}
+  if(!file.type.startsWith('image/')){alert('Escolha uma imagem válida.');return;}
+  if(file.size>8*1024*1024){alert('A imagem do banner deve ter no máximo 8 MB.');return;}
+  bannerCamera.disabled=true;bannerCamera.style.opacity='.65';
+  try{
+   const ext=(file.type.split('/')[1]||'jpg').replace('jpeg','jpg');
+   const path='banners/'+user.id+'/banner-'+Date.now()+'.'+ext;
+   const upload=await db.storage.from('linkstory-media').upload(path,file,{contentType:file.type,upsert:true});
+   if(upload.error)throw upload.error;
+   const banner_url=db.storage.from('linkstory-media').getPublicUrl(path).data.publicUrl;
+   const saved=await db.from('profiles').update({banner_url,updated_at:new Date().toISOString()}).eq('id',user.id);
+   if(saved.error)throw saved.error;
+   profile={...(profile||{}),banner_url};
+   renderProfile(profile);
+  }catch(error){alert(error?.message||'Não foi possível atualizar o banner.');}
+  finally{bannerCamera.disabled=false;bannerCamera.style.opacity='';}
+ });
+}
+try{
   const session=await db.auth.getSession();user=session.data.session?.user;
   if(!user){$('name').textContent='Visitante';$('handle').textContent='Entre para editar seu perfil.';$('myFollowersCount').textContent='0';$('myFollowingCount').textContent='0';return}
   const result=await getLinkStoryProfile();if(result.error)throw result.error;profile=result.data;
@@ -928,39 +959,10 @@ html[data-ls-theme="dark"] .ig-post-menu-pop{background:rgba(25,39,56,.98)!impor
 html[data-ls-theme="dark"] .ig-post-menu-pop button{color:#e8f1fc!important}html[data-ls-theme="dark"] .ig-post-menu-pop button:last-child{color:#ff8795!important}
 @media(prefers-reduced-motion:reduce){.ig-post-top>button,.ig-post-menu>button{transition:none!important}}
 </style>
-<script src="at4-pfx-image-crop.js?v=1"></script><link rel="stylesheet" href="at4-instagram-profile.css?v=1"><link rel="stylesheet" href="at4-instagram-profile-refined.css?v=1"><link rel="stylesheet" href="at4-profile-minimal-controls.css?v=1"><script src="at4.1-experience.js?v=1"></script><link rel="stylesheet" href="at4.2-precision.css?v=1"><script>
+<script src="at4-pfx-image-crop.js?v=2"></script><link rel="stylesheet" href="at4-instagram-profile.css?v=1"><link rel="stylesheet" href="at4-instagram-profile-refined.css?v=1"><link rel="stylesheet" href="at4-profile-minimal-controls.css?v=1"><script src="at4.1-experience.js?v=1"></script><link rel="stylesheet" href="at4.2-precision.css?v=1"><script>
 (()=>{const dialog=document.getElementById('profilePublishDialog'),frame=document.getElementById('profilePublishFrame'),choices=document.getElementById('profilePublishChoices');if(!dialog||!frame)return;
 const reset=()=>{frame.removeAttribute('src');frame.hidden=true;if(choices)choices.hidden=true};
 const openPhotoComposer=()=>{reset();dialog.showModal();frame.hidden=false;frame.src='fy.html?create=photo&return=profile'};
-
-// A câmera do topo agora seleciona e atualiza o banner do perfil.
-const bannerPicker=document.getElementById('profileBannerFile');
-const bannerCamera=document.getElementById('publishProfilePhoto');
-bannerCamera?.setAttribute('aria-label','Alterar banner do perfil');
-bannerCamera?.setAttribute('title','Alterar banner do perfil');
-bannerCamera?.addEventListener('click',()=>{
- if(!user){alert('Entre na sua conta para escolher um banner.');return;}
- bannerPicker.click();
-});
-bannerPicker.addEventListener('change',async()=>{
- const file=bannerPicker.files?.[0];if(!file)return;
- bannerPicker.value='';
- if(!file.type.startsWith('image/')){alert('Escolha uma imagem válida.');return;}
- if(file.size>8*1024*1024){alert('A imagem do banner deve ter no máximo 8 MB.');return;}
- const camera=bannerCamera;if(camera){camera.disabled=true;camera.style.opacity='.65'}
- try{
-  const ext=(file.type.split('/')[1]||'jpg').replace('jpeg','jpg');
-  const path='banners/'+user.id+'/banner-'+Date.now()+'.'+ext;
-  const upload=await db.storage.from('linkstory-media').upload(path,file,{contentType:file.type,upsert:true});
-  if(upload.error)throw upload.error;
-  const banner_url=db.storage.from('linkstory-media').getPublicUrl(path).data.publicUrl;
-  const saved=await db.from('profiles').update({banner_url,updated_at:new Date().toISOString()}).eq('id',user.id);
-  if(saved.error)throw saved.error;
-  profile={...(profile||{}),banner_url};
-  renderProfile(profile);
- }catch(error){alert(error?.message||'Não foi possível atualizar o banner.');}
- finally{if(camera){camera.disabled=false;camera.style.opacity=''}}
-});
 
 document.getElementById('profilePublishClose')?.addEventListener('click',()=>{dialog.close();reset()});
 dialog.addEventListener('click',event=>{if(event.target===dialog){dialog.close();reset()}});
