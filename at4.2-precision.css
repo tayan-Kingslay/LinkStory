@@ -1,0 +1,147 @@
+/* AT4.2 — requested refinements. Messaging page keeps LinkStory's existing palette. */
+/* PROFILE: larger display name and the two counters grouped in the visual center. */
+@media(max-width:600px){
+ body .profile.profile-reordered>.profile-identity h1#name{
+  font-size:clamp(34px,9.2vw,42px)!important;line-height:1.02!important;
+  letter-spacing:-1.65px!important;margin:0 0 8px!important;
+  max-width:none!important;white-space:normal!important;overflow-wrap:anywhere!important
+ }
+ body .profile.profile-reordered>.social-inline{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  gap:clamp(52px,15vw,92px)!important;width:100%!important;
+  margin:22px 0 0!important;padding:16px 0!important
+ }
+ body .profile.profile-reordered .social-inline-count{
+  flex:0 0 auto!important;min-width:104px!important;align-items:center!important;
+  justify-content:center!important;text-align:center!important
+ }
+ body .profile.profile-reordered .social-inline-count strong{font-size:32px!important}
+}
+@media(min-width:601px){
+ body .profile.profile-reordered>.profile-identity h1#name{font-size:clamp(38px,4.2vw,48px)!important;letter-spacing:-1.8px!important}
+ body .profile.profile-reordered>.social-inline{display:flex!important;justify-content:center!important;gap:100px!important}
+}
+/* MESSAGES ONLY: WhatsApp-like conversation hierarchy, without changing LinkStory colors. */
+body:has(.messages-page-title){background:var(--bg,#f4f7fc)!important}
+body:has(.messages-page-title) .messages-page-title{
+ width:min(760px,100%)!important;margin:0 auto!important;padding:25px 16px 13px!important;
+ text-align:left!important;font-size:clamp(30px,6vw,36px)!important;
+ line-height:1.08!important;letter-spacing:-1.1px!important;color:var(--ink,#17263a)!important
+}
+body:has(.messages-page-title) main{padding:8px 16px 120px!important}
+body:has(.messages-page-title) main>.muted{display:none!important}
+body:has(.messages-page-title) .search{
+ height:49px!important;border-radius:14px!important;padding-left:44px!important;
+ background-color:var(--panel,#fff)!important;border:1px solid var(--line,#dce6f1)!important;
+ box-shadow:none!important
+}
+body:has(.messages-page-title) .tabs{
+ display:flex!important;gap:8px!important;margin:14px 0 13px!important;
+ padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;overflow-x:auto!important
+}
+body:has(.messages-page-title) .tab{
+ flex:0 0 auto!important;min-height:37px!important;padding:0 15px!important;
+ border:1px solid var(--line,#dce6f1)!important;border-radius:999px!important;
+ background:transparent!important;color:var(--muted,#78879a)!important;
+ box-shadow:none!important;font-size:12px!important;font-weight:750!important
+}
+body:has(.messages-page-title) .tab.active{
+ color:var(--blue,#1769d2)!important;background:color-mix(in srgb,var(--blue,#1769d2) 10%,transparent)!important;
+ border-color:color-mix(in srgb,var(--blue,#1769d2) 24%,var(--line,#dce6f1))!important
+}
+body:has(.messages-page-title) #content{margin-top:8px!important}
+body:has(.messages-page-title) #content>.list:has(>.conversation){
+ display:flex!important;flex-direction:column!important;gap:0!important;
+ padding:0!important;overflow:visible!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important
+}
+body:has(.messages-page-title) #content>.list:has(>.conversation)>.conversation{
+ display:flex!important;align-items:center!important;gap:13px!important;
+ min-height:82px!important;padding:12px 3px!important;margin:0!important;
+ border:0!important;border-bottom:1px solid var(--line,#dce6f1)!important;
+ border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ transform:none!important;transition:background .16s ease!important
+}
+body:has(.messages-page-title) #content>.list:has(>.conversation)>.conversation:hover,
+body:has(.messages-page-title) #content>.list:has(>.conversation)>.conversation:active{
+ background:color-mix(in srgb,var(--blue,#1769d2) 6%,transparent)!important
+}
+body:has(.messages-page-title) #content>.list:has(>.conversation) .avatar{
+ width:58px!important;height:58px!important;flex:0 0 58px!important;
+ border:0!important;border-radius:50%!important;box-shadow:none!important;
+ background:color-mix(in srgb,var(--blue,#1769d2) 10%,var(--panel,#fff))!important;
+ color:var(--blue,#1769d2)!important
+}
+body:has(.messages-page-title) #content>.list:has(>.conversation) .copy{
+ display:flex!important;flex:1!important;min-width:0!important;flex-direction:column!important;gap:4px!important
+}
+body:has(.messages-page-title) #content>.list:has(>.conversation) .line1{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important
+}
+body:has(.messages-page-title) #content>.list:has(>.conversation) .line1 strong{
+ color:var(--ink,#17263a)!important;font-size:15px!important;font-weight:800!important;
+ letter-spacing:-.15px!important
+}
+body:has(.messages-page-title) #content>.list:has(>.conversation) .time{
+ flex:0 0 auto!important;padding:0!important;background:transparent!important;
+ color:var(--muted,#78879a)!important;font-size:11px!important;font-weight:500!important
+}
+body:has(.messages-page-title) #content>.list:has(>.conversation) .preview{
+ margin:0!important;color:var(--muted,#78879a)!important;font-size:13px!important;
+ line-height:1.35!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important
+}
+body:has(.messages-page-title) .empty{
+ border:1px solid var(--line,#dce6f1)!important;border-radius:16px!important;
+ background:var(--panel,#fff)!important;box-shadow:none!important
+}
+html[data-ls-theme="dark"] body:has(.messages-page-title) #content>.list:has(>.conversation)>.conversation{border-bottom-color:var(--line,#34465d)!important}
+html[data-ls-theme="dark"] body:has(.messages-page-title) #content>.list:has(>.conversation) .line1 strong{color:var(--ink,#edf4fc)!important}
+@media(max-width:560px){
+ body:has(.messages-page-title) .messages-page-title{padding:22px 15px 12px!important;font-size:32px!important}
+ body:has(.messages-page-title) main{padding:7px 15px 120px!important}
+ body:has(.messages-page-title) #content>.list:has(>.conversation)>.conversation{min-height:78px!important;padding:11px 2px!important;gap:12px!important}
+ body:has(.messages-page-title) #content>.list:has(>.conversation) .avatar{width:56px!important;height:56px!important;flex-basis:56px!important}
+}
+/* LOGIN: refined hierarchy and controls, retaining the existing blue/white identity. */
+body:has(.login-box){background:#f5f8fc!important}
+body:has(.login-box) .topbar{
+ border:1px solid var(--line,#dbe5ef)!important;background:rgba(255,255,255,.94)!important;
+ box-shadow:0 8px 24px rgba(16,32,51,.045)!important
+}
+body:has(.login-box) main{padding-top:clamp(28px,6vh,64px)!important;padding-bottom:calc(48px + env(safe-area-inset-bottom))!important}
+body:has(.login-box) .login-box{width:min(470px,100%)!important;max-width:470px!important}
+body:has(.login-box) .eyebrow{display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ padding:9px 14px!important;border:1px solid color-mix(in srgb,var(--blue) 20%,white)!important;
+ border-radius:999px!important;background:color-mix(in srgb,var(--blue) 7%,white)!important;letter-spacing:2px!important}
+body:has(.login-box) h1{font-size:clamp(42px,9vw,58px)!important;letter-spacing:-2.8px!important;margin:17px 0 10px!important}
+body:has(.login-box) .intro{max-width:360px!important;font-size:15px!important;line-height:1.65!important;margin-bottom:27px!important}
+body:has(.login-box) .form{
+ padding:clamp(21px,5vw,30px)!important;border:1px solid rgba(210,223,239,.9)!important;
+ border-radius:24px!important;background:#fff!important;
+ box-shadow:0 18px 48px rgba(24,53,87,.075),inset 0 1px 0 #fff!important
+}
+body:has(.login-box) .form label{font-size:13px!important;font-weight:800!important;margin-bottom:9px!important}
+body:has(.login-box) .form input{
+ height:56px!important;margin-bottom:20px!important;padding:0 16px!important;
+ border:1px solid #dbe5ef!important;border-radius:14px!important;background:#f9fbfe!important;
+ font-size:15px!important;transition:border-color .18s ease,box-shadow .18s ease,background .18s ease!important
+}
+body:has(.login-box) .form input:focus{background:#fff!important;border-color:var(--blue)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 12%,transparent)!important}
+body:has(.login-box) .form #password{margin-bottom:22px!important}
+body:has(.login-box) .primary{
+ min-height:56px!important;border-radius:14px!important;font-size:15px!important;
+ box-shadow:0 9px 20px color-mix(in srgb,var(--blue) 20%,transparent)!important;
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease!important
+}
+body:has(.login-box) .primary:active{transform:scale(.985)!important;filter:brightness(.97)!important}
+body:has(.login-box) .bottom{font-size:13px!important;margin-top:24px!important}
+body:has(.login-box) .guest-entry{display:flex!important;flex-direction:column!important;gap:5px!important;
+ margin:16px auto 0!important;padding:14px 16px!important;border:1px solid #dbe5ef!important;
+ border-radius:14px!important;background:#fff!important}
+body:has(.login-box) .guest-entry span{font-weight:800!important;color:var(--blue)!important}
+body:has(.login-box) .guest-entry small{color:var(--muted)!important;font-size:11px!important;line-height:1.45!important}
+html[data-ls-theme="dark"] body:has(.login-box){background:#101b29!important}
+html[data-ls-theme="dark"] body:has(.login-box) .form,html[data-ls-theme="dark"] body:has(.login-box) .guest-entry{background:#17283c!important;border-color:#30445c!important}
+html[data-ls-theme="dark"] body:has(.login-box) .form input{background:#101b29!important;border-color:#34485f!important;color:#edf4fc!important}
+@media(max-width:560px){body:has(.login-box) main{padding-top:30px!important}.login-box{max-width:430px!important}}

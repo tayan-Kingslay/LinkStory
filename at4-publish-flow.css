@@ -1,0 +1,32 @@
+/* AT4 · publicação guiada: reduzir carga visual sem mudar o fluxo ou os campos. */
+body:has(#s1) .wrap{width:min(1080px,calc(100% - 30px))!important;padding:clamp(18px,4vw,34px) 0 calc(90px + env(safe-area-inset-bottom))!important}
+body:has(#s1) .intro{margin-bottom:18px!important;padding:clamp(20px,4vw,32px)!important;border:1px solid #e1eaf5!important;border-radius:23px!important;background:linear-gradient(145deg,#fff,#f5f9ff)!important;box-shadow:0 12px 30px rgba(25,55,90,.055)!important}
+body:has(#s1) .intro h1{font-size:clamp(30px,5vw,44px)!important;line-height:1.05!important;letter-spacing:-1.8px!important}
+body:has(#s1) .intro p{font-size:13px!important;line-height:1.55!important}
+body:has(#s1) .test{margin-top:14px!important;border-radius:12px!important}
+body:has(#s1) .steps{gap:6px!important;margin:18px 0 13px!important}
+body:has(#s1) .steps span{height:6px!important;border-radius:20px!important;background:#e5ebf3!important}
+body:has(#s1) .steps span.on{background:linear-gradient(90deg,#1677e8,#70b5ff)!important}
+body:has(#s1) .layout{gap:14px!important;align-items:start!important}
+body:has(#s1) .card{padding:clamp(16px,3vw,24px)!important;border:1px solid #e3ebf5!important;border-radius:20px!important;box-shadow:0 10px 28px rgba(25,55,90,.05)!important}
+body:has(#s1) .head{margin-bottom:17px!important}
+body:has(#s1) .head h2{font-size:21px!important;letter-spacing:-.5px!important}
+body:has(#s1) .head p{font-size:12px!important;line-height:1.5!important}
+body:has(#s1) .grid{gap:12px!important}
+body:has(#s1) .field{gap:6px!important}
+body:has(#s1) .field label{font-size:12px!important;color:#354a63!important}
+body:has(#s1) .field input,body:has(#s1) .field textarea,body:has(#s1) .field select{min-height:46px!important;border-radius:12px!important;border-color:#dfe8f2!important;background:#fbfdff!important;font-size:14px!important;padding:11px 12px!important}
+body:has(#s1) .field textarea{min-height:110px!important}
+body:has(#s1) .upload{min-height:140px!important;border:1.5px dashed #bcd2eb!important;border-radius:15px!important;background:#f8fbff!important}
+body:has(#s1) .actions{gap:9px!important;margin-top:17px!important}
+body:has(#s1) .btn,body:has(#s1) .link{min-height:45px!important;border-radius:12px!important;padding:11px 14px!important;font-size:12px!important}
+body:has(#s1) .mirror{border:1px solid #e1eaf5!important;border-radius:20px!important;box-shadow:0 10px 28px rgba(25,55,90,.05)!important}
+body:has(#s1) .mirror-head{padding:13px 15px!important}
+body:has(#s1) .mirror-body{padding:14px!important}
+body:has(#s1) .mock-title{font-size:17px!important}
+html[data-ls-theme="dark"] body:has(#s1) .intro,html[data-ls-theme="dark"] body:has(#s1) .card,html[data-ls-theme="dark"] body:has(#s1) .mirror{background:#172332!important;border-color:#34485f!important;color:#edf4fc!important}
+html[data-ls-theme="dark"] body:has(#s1) .field label{color:#d7e3f1!important}
+html[data-ls-theme="dark"] body:has(#s1) .field input,html[data-ls-theme="dark"] body:has(#s1) .field textarea,html[data-ls-theme="dark"] body:has(#s1) .field select{background:#111d2b!important;border-color:#3a4e65!important;color:#edf4fc!important}
+html[data-ls-theme="dark"] body:has(#s1) .upload{background:#142235!important;border-color:#3b5878!important}
+@media(max-width:700px){body:has(#s1) .layout{grid-template-columns:1fr!important}body:has(#s1) .mirror{order:-1!important;position:relative!important;top:auto!important}body:has(#s1) .mirror-body{display:grid!important;grid-template-columns:minmax(105px,130px) minmax(0,1fr)!important;gap:12px!important;align-items:start!important}body:has(#s1) .mock-cover{width:100%!important;margin:0!important}body:has(#s1) .mock-title,body:has(#s1) .mock-author,body:has(#s1) .mock-desc{text-align:left!important}}
+@media(max-width:480px){body:has(#s1) .mirror-body{grid-template-columns:1fr!important}body:has(#s1) .mock-cover{width:min(160px,48vw)!important;margin:0 auto!important}body:has(#s1) .mock-title,body:has(#s1) .mock-author,body:has(#s1) .mock-desc{text-align:center!important}}

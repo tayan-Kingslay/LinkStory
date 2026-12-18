@@ -1,4 +1,44 @@
 (()=>{
+  /* Em preview, URLs internas que apontam para o domínio oficial devem continuar no mesmo preview. */
+  const LS_PRODUCTION_HOST='linkstorysite.vercel.app';
+  const lsIsPreview=location.hostname!==LS_PRODUCTION_HOST && location.hostname.startsWith('linkstorysite-') && location.hostname.endsWith('.vercel.app');
+  const lsKeepPreviewOrigin=(root=document)=>{
+    if(!lsIsPreview)return;
+    root.querySelectorAll?.('a[href],form[action]')?.forEach(el=>{
+      const attr=el.tagName==='FORM'?'action':'href';
+      const raw=el.getAttribute(attr);
+      if(!raw)return;
+      try{
+        const url=new URL(raw,location.href);
+        if(url.hostname===LS_PRODUCTION_HOST){
+          url.protocol=location.protocol;
+          url.host=location.host;
+          el.setAttribute(attr,url.href);
+        }
+      }catch{}
+    });
+  };
+  lsKeepPreviewOrigin();
+  if(lsIsPreview&&document.documentElement){
+    new MutationObserver(records=>records.forEach(record=>{
+      record.addedNodes.forEach(node=>{
+        if(node.nodeType===1){
+          if(node.matches?.('a[href],form[action]')){
+            const attr=node.tagName==='FORM'?'action':'href';
+            try{const url=new URL(node.getAttribute(attr),location.href);if(url.hostname===LS_PRODUCTION_HOST){url.protocol=location.protocol;url.host=location.host;node.setAttribute(attr,url.href)}}catch{}
+          }
+          lsKeepPreviewOrigin(node);
+        }
+      });
+      if(record.type==='attributes'&&record.target?.matches?.('a[href],form[action]'))lsKeepPreviewOrigin(record.target.parentElement||document);
+    })).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href','action']});
+  }
+
+  /* AT4 universal dock: shared styling across every page that loads this navigation. */
+  if(!document.querySelector('link[href^="at4-global-navigation.css"]')){
+    const unifiedNavStyle=document.createElement('link');unifiedNavStyle.rel='stylesheet';unifiedNavStyle.href='at4-global-navigation.css?v=1';document.head.appendChild(unifiedNavStyle);
+  }
+
   const mobileStylesheet=document.createElement('link');
   mobileStylesheet.rel='stylesheet';mobileStylesheet.href='mobile.css?v=4';
   if(!document.querySelector('link[href^="mobile.css"]'))document.head.appendChild(mobileStylesheet);
@@ -276,7 +316,7 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
   if(document.querySelector('.reader-title')||currentPage==='chat.html'||currentPage==='reader-experience.html') return;
   if(!document.getElementById('lsBottomNav')){
     const path=location.pathname.split('/').pop()||'index.html';
-    const active=path==='fy.html'?'fy':path==='library.html'?'library':path==='profile.html'?'profile':'home';
+    const active=path==='fy.html'?'fy':path==='messages.html'||path==='chat.html'?'messages':path==='library.html'?'library':path==='profile.html'?'profile':'home';
     const nav=document.createElement('nav');nav.id='lsBottomNav';nav.setAttribute('aria-label','Navegação principal');
     nav.innerHTML=`<a href="index.html" class="${active==='home'?'active':''}"><span class="ls-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v10.5h-17z"/><path d="M9 20.5v-6h6v6"/></svg></span><span>Início</span></a><a href="fy.html" class="${active==='fy'?'active':''}"><span class="ls-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z"/><path d="m19 16 .9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9z"/></svg></span><span>Pra você</span></a><a href="messages.html" class="${path==='messages.html'||path==='chat.html'?'active':''}"><span class="ls-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-9.5A7.5 7.5 0 0 1 10.5 4H12a8 8 0 0 1 8 7.5Z"/><path d="M8 11h8M8 14.5h5"/></svg></span><span>Mensagens</span></a><a href="library.html" class="${active==='library'?'active':''}"><span class="ls-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h13a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2z"/><path d="M4 18.5a2 2 0 0 1 2-2h13M8 8h7M8 11.5h7"/></svg></span><span>Biblioteca</span></a><a href="profile.html" class="${active==='profile'?'active':''}"><span class="ls-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span><span>Perfil</span></a>`;
     document.body.appendChild(nav);
@@ -476,15 +516,15 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
     style.id='ls-page-transition-style';
     style.textContent=`
       html.ls-page-transition body{
-        animation:lsPageEnter .45s cubic-bezier(.22,.72,.2,1) both;
-        will-change:opacity,transform;
+        animation:lsPageEnter .32s cubic-bezier(.2,.7,.25,1) both;
+        will-change:opacity;
       }
       html.ls-page-transition body.ls-page-leaving{
-        animation:lsPageLeave .30s cubic-bezier(.4,0,1,1) both;
+        animation:lsPageLeave .24s ease-in both;
         pointer-events:none!important;
       }
-      @keyframes lsPageEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-      @keyframes lsPageLeave{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-8px)}}
+      @keyframes lsPageEnter{from{opacity:0}to{opacity:1}}
+      @keyframes lsPageLeave{from{opacity:1}to{opacity:0}}
       @media(prefers-reduced-motion:reduce){html.ls-page-transition body{animation:none!important}}
     `;
     (document.head||document.documentElement).appendChild(style);
@@ -514,4 +554,5 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
     document.head.appendChild(menuPolish);
   }
 
+  if(!document.getElementById('lsUnreadBadgesScript')){const s=document.createElement('script');s.id='lsUnreadBadgesScript';s.src='at4-notification-badges.js?v=1';document.body.appendChild(s)}
 })();

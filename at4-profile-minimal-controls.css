@@ -1,0 +1,68 @@
+/* LinkStory AT4 — controles compactos do perfil */
+body:has(#myPhotosSection),body:has(#profilePhotosSection){background:#fff!important}
+body:has(#myPhotosSection) .profile-actions{
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ gap:8px!important;margin:8px 16px 0!important;padding:0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;
+ box-shadow:none!important;min-height:0!important
+}
+body:has(#myPhotosSection) .profile-actions .profile-action{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 auto!important;width:auto!important;min-width:0!important;min-height:34px!important;
+ margin:0!important;padding:0 11px!important;border:1px solid #e3e5e8!important;
+ border-radius:8px!important;background:transparent!important;color:#262a30!important;
+ box-shadow:none!important;font-size:12px!important;font-weight:650!important
+}
+body:has(#myPhotosSection) .profile-actions .profile-action.primary{
+ background:#1685f8!important;border-color:#1685f8!important;color:#fff!important
+}
+/* Publicar foto: somente o botão circular +, sobre a borda inferior direita do avatar. */
+body:has(#myPhotosSection) .profile-reordered{position:relative!important;overflow:visible!important}
+body:has(#myPhotosSection) #publishProfilePhoto{
+ position:absolute!important;z-index:8!important;
+ left:calc(82px + 16px - 18px)!important;top:calc(22px + 82px - 18px)!important;
+ display:grid!important;place-items:center!important;
+ width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+ margin:0!important;padding:0!important;border:3px solid #fff!important;border-radius:50%!important;
+ background:#1685f8!important;color:#fff!important;font-size:0!important;line-height:1!important;
+ box-shadow:0 2px 7px rgba(0,0,0,.2)!important
+}
+body:has(#myPhotosSection) #publishProfilePhoto::before{
+ content:"+"!important;font-size:25px!important;font-weight:500!important;line-height:1!important
+}
+body:has(#myPhotosSection) .profile-content-panel .empty,
+body:has(#profilePhotosSection) .profile-tab-panel .empty{
+ margin:18px 0!important;padding:18px 12px!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important
+}
+body:has(#myPhotosSection) .profile-content-panel .head{display:none!important}
+body:has(#profilePhotosSection) .social-panel{
+ display:flex!important;align-items:center!important;gap:14px!important;
+ margin:12px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;overflow:visible!important
+}
+body:has(#profilePhotosSection) .social-panel::before,
+body:has(#profilePhotosSection) .social-heading{display:none!important}
+body:has(#profilePhotosSection) .social-counts{
+ display:flex!important;align-items:center!important;gap:24px!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important
+}
+body:has(#profilePhotosSection) .social-count{
+ min-width:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important
+}
+body:has(#profilePhotosSection) .follow-button{box-shadow:none!important}
+body:has(#profilePhotosSection) .invite-card{
+ padding:8px 0!important;border:0!important;border-bottom:1px solid #e8e9ec!important;
+ border-radius:0!important;background:transparent!important;box-shadow:none!important
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) #publishProfilePhoto{border-color:#000!important}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-actions .profile-action{
+ color:#f5f5f5!important;border-color:#363636!important
+}
+@media(max-width:480px){
+ body:has(#myPhotosSection) #publishProfilePhoto{
+  left:calc(82px + 16px - 18px)!important;top:calc(22px + 82px - 18px)!important
+ }
+ body:has(#myPhotosSection) .profile-actions{margin:8px 16px 0!important}
+}

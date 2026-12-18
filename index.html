@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(()=>{try{const seen=sessionStorage.getItem('lsStartupShown')==='1';if(seen){document.documentElement.classList.add('ls-startup-returning')}else{sessionStorage.setItem('lsStartupShown','1')}}catch{}})();</script>
 <meta name="theme-color" content="#ffffff">
 <title>LinkStory — Mangás para ler e publicar</title>
-<link rel="icon" type="image/svg+xml" href="assets/linkstory-logo.svg"><link rel="stylesheet" href="mobile.css?v=5">
-<style>
+<link rel="icon" type="image/svg+xml" href="assets/linkstory-home-natal.webp?v=4"><link rel="stylesheet" href="at4.1-experience.css?v=4"><link rel="stylesheet" href="at4-welcome-card.css?v=1"><link rel="stylesheet" href="mobile.css?v=5">
+<style>html.ls-startup-returning #lsStartupSplash{display:none!important;visibility:hidden!important;pointer-events:none!important}
 :root{--b:#0b72e7;--i:#102033;--m:#66788d;--l:#dbe5ef}
 *{box-sizing:border-box}
 html,body{width:100%;max-width:100%;overflow-x:hidden}body{margin:0;background:#fff;color:var(--i);font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
@@ -165,6 +166,7 @@ html[data-ls-theme="dark"] .ls-bottom-nav .bottom-nav-item.active{color:#4b9cff}
   <link rel="stylesheet" href="visual-system.css?v=4">
 <link rel="stylesheet" href="visual-refresh.css?v=2">
 <link rel="stylesheet" href="at3-home.css?v=2">
+<link rel="stylesheet" href="at4-home-gnx.css?v=1">
 
 <style>
 /* Home header: search left, centered brand, actions right. */
@@ -294,20 +296,29 @@ html[data-ls-theme="dark"] #searchDialog input{background:#1c2938!important;colo
 @media(max-width:420px){.catalog .book{height:232px!important}}
 </style>
 <link rel="stylesheet" href="homepage-modernization.css?v=1">
-<style id="ls-auth-entry-transition">html.ls-auth-entry body{animation:ls-auth-page-fade-in .68s cubic-bezier(.2,.72,.2,1) both}@keyframes ls-auth-page-fade-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){html.ls-auth-entry body{animation-duration:.2s}}</style><script>(()=>{const url=new URL(location.href);if(url.searchParams.get('authEntry')==='1'){document.documentElement.classList.add('ls-auth-entry');url.searchParams.delete('authEntry');history.replaceState(history.state,'',url.pathname+url.search+url.hash);window.addEventListener('pageshow',()=>{setTimeout(()=>document.documentElement.classList.remove('ls-auth-entry'),800)},{once:true})}})();</script></head>
+<link rel="stylesheet" href="at4-global-experience.css?v=1">
+<style id="ls-auth-entry-transition">html.ls-auth-entry body{animation:ls-auth-page-fade-in .68s cubic-bezier(.2,.72,.2,1) both}@keyframes ls-auth-page-fade-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){html.ls-auth-entry body{animation-duration:.2s}}</style><script>(()=>{const url=new URL(location.href);if(url.searchParams.get('authEntry')==='1'){document.documentElement.classList.add('ls-auth-entry');url.searchParams.delete('authEntry');history.replaceState(history.state,'',url.pathname+url.search+url.hash);window.addEventListener('pageshow',()=>{setTimeout(()=>document.documentElement.classList.remove('ls-auth-entry'),800)},{once:true})}})();</script><link rel="stylesheet" href="at4-responsive-polish.css?v=1"></head>
 <body>
+<div id="lsStartupSplash" aria-label="Abrindo LinkStory">
+<div class="ls-xmas-logo">
+<img src="assets/linkstory-home-natal.webp?v=4" alt="LinkStory">
+
+</div>
+<div class="ls-splash-progress" role="progressbar" aria-label="Carregando" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+</div>
 <header class="header home-header">
 <button class="circle search" id="openSearch" aria-label="Buscar">⌕</button>
-<a class="logo" href="index.html" aria-label="LinkStory"><img src="assets/linkstory-logo.svg" alt="LinkStory"></a>
+<a class="logo" href="index.html" aria-label="LinkStory"><img src="assets/linkstory-home-natal.webp?v=4" alt="LinkStory"></a>
 <div class="header-actions">
 <a class="circle home-shortcut" href="notifications.html" aria-label="Notificações" title="Notificações"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg></a>
 <button class="circle menu" id="openMenu" aria-label="Abrir menu"></button>
-<a class="login" href="login.html">Entrar</a>
+
 </div>
 </header>
 
 <main>
 <section class="ranking-entry"><a href="ranking.html"><span class="home-entry-copy"><span class="home-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10l2 4-7 3-7-3 2-4Z"/><path d="M5 9v4a7 7 0 0 0 14 0V9"/></svg></span><span><small>COMUNIDADE</small><strong>Pontos corridos</strong><em>Veja quem está liderando a leitura neste mês.</em></span></span><b>Ver ranking&nbsp; ›</b></a></section>
+<section id="welcomeNewAccount" aria-labelledby="welcomeNewAccountTitle"><div class="welcome-copy"><span class="welcome-eyebrow">SEUS PRIMEIROS 3 DIAS</span><h2 id="welcomeNewAccountTitle">Boas-vindas ao LinkStory!</h2><p>Esse espaço é seu. Descubra novas histórias, encontre criadores e comece sua próxima leitura.</p></div><div class="welcome-actions"><a class="welcome-action primary" href="explore.html">Explorar histórias</a><a class="welcome-action" href="fy.html">Ver novidades</a></div></section>
 <div class="catalog">
 <section class="shelf" id="popularShelf"><div class="shelf-head"><span class="shelf-heading"><span class="shelf-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.4l6.1-.9L12 3Z"/></svg></span><span><h2 class="shelf-title">Mais populares</h2><small class="shelf-subtitle">As histórias que estão conquistando leitores</small></span></span></div><div class="track" id="popularTrack" aria-busy="true"><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div></div></section>
 <section class="shelf" id="recentShelf"><div class="shelf-head"><span class="shelf-heading"><span class="shelf-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><path d="M5 5h14v14H5z"/></svg></span><span><h2 class="shelf-title">Recém-publicados</h2><small class="shelf-subtitle">Novas histórias para descobrir</small></span></span></div><div class="track" id="recentTrack" aria-busy="true"><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div><div class="book-skeleton" aria-hidden="true"></div></div></section>
@@ -322,6 +333,7 @@ html[data-ls-theme="dark"] #searchDialog input{background:#1c2938!important;colo
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
 (async()=>{
+const welcomeCard=document.getElementById('welcomeNewAccount');try{const profile=await LinkStoryManga.currentProfile();const createdAt=profile?.created_at?new Date(profile.created_at).getTime():NaN;const withinWelcomeWindow=Number.isFinite(createdAt)&&Date.now()>=createdAt&&Date.now()-createdAt<3*24*60*60*1000;if(withinWelcomeWindow)welcomeCard?.classList.add('is-visible')}catch(e){console.warn('Welcome card:',e)}
 const feature=document.getElementById('feature'),shelves=[document.getElementById('popularShelf'),document.getElementById('recentShelf'),document.getElementById('allShelf')],tracks=[document.getElementById('popularTrack'),document.getElementById('recentTrack'),document.getElementById('allTrack')];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
 let mangas=[];try{mangas=await LinkStoryManga.publishedMangas(200)}catch(e){console.error(e)}
@@ -353,5 +365,5 @@ document.addEventListener('DOMContentLoaded',()=>{
 })();
 });
 </script>
-<script src="menu-button.js?v=1"></script></body>
+<script src="menu-button.js?v=1"></script><script src="at4-universal-navigation.js?v=2"></script><script src="at4.1-experience.js?v=5"></script></body>
 </html>

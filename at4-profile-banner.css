@@ -1,0 +1,111 @@
+/* LinkStory profile cover — shared owner/public profile standard.
+   Cover is 16:5-ish, avatar overlaps its lower edge by exactly half. */
+.profile-banner{
+ position:absolute!important;inset:0 0 auto!important;height:180px!important;z-index:0!important;
+ overflow:hidden!important;border-radius:inherit!important;
+ background:linear-gradient(135deg,#e8edf3 0%,#dce4ed 52%,#eef2f6 100%)!important;
+ pointer-events:none!important;
+}
+.profile-banner img{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:var(--banner-position,50%) center!important
+}
+.profile-banner:after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,rgba(8,24,44,.02),rgba(8,24,44,.12))
+}
+body:has(#profilePhotosSection) .hero.hero-reordered,
+.profile.profile-reordered{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+}
+body:has(#profilePhotosSection) .hero.hero-reordered{padding-top:136px!important}
+.profile.profile-reordered{padding-top:136px!important}
+body:has(#profilePhotosSection) .hero.hero-reordered>.avatar,
+.profile.profile-reordered>.avatar{
+ position:relative!important;z-index:2!important;
+ width:88px!important;height:88px!important;
+ border:4px solid #fff!important;border-radius:50%!important;
+ box-shadow:0 6px 22px rgba(15,49,88,.18)!important;
+}
+body:has(#profilePhotosSection) .hero.hero-reordered>.identity,
+.profile.profile-reordered>.profile-identity,
+.profile.profile-reordered>.profile-action,
+.profile.profile-reordered>.social-inline,
+.profile.profile-reordered>.muted{
+ position:relative!important;z-index:1!important;
+}
+.profile.profile-reordered>.profile-identity{align-self:center!important}
+.profile.profile-reordered .social-inline{
+ background:rgba(255,255,255,.84)!important;border:1px solid rgba(210,225,244,.8)!important;
+ border-radius:18px!important;backdrop-filter:blur(14px)!important
+}
+@media(max-width:560px){
+ .profile-banner{height:160px!important}
+ body:has(#profilePhotosSection) .hero.hero-reordered,
+ .profile.profile-reordered{padding-top:116px!important}
+ body:has(#profilePhotosSection) .hero.hero-reordered>.avatar,
+ .profile.profile-reordered>.avatar{width:88px!important;height:88px!important}
+}
+html[data-ls-theme="dark"] .profile-banner:after{
+ background:linear-gradient(180deg,rgba(3,10,19,.04),rgba(3,10,19,.25))
+}
+html[data-ls-theme="dark"] .profile.profile-reordered>.avatar{border-color:#18283c!important}
+
+
+/* AT4 FIX — perfil próprio: posições originais preservadas; banner compacto e retangular. */
+.profile.profile-reordered{
+ display:grid!important;
+ grid-template-columns:clamp(88px,20vw,124px) minmax(0,1fr)!important;
+ grid-template-rows:auto auto auto!important;
+ column-gap:14px!important;row-gap:15px!important;
+ align-items:center!important;
+ padding:116px 18px 20px!important;
+ overflow:hidden!important;
+ border-radius:22px!important;
+}
+.profile.profile-reordered>.profile-banner{
+ position:absolute!important;inset:0 0 auto!important;
+ width:100%!important;height:160px!important;
+ border-radius:0!important;z-index:0!important;
+}
+.profile.profile-reordered>.avatar{
+ grid-column:1!important;grid-row:1!important;
+ width:88px!important;height:88px!important;
+ margin:0!important;border:0!important;padding:0!important;
+ border-radius:50%!important;box-shadow:none!important;
+ position:relative!important;z-index:2!important;
+}
+.profile.profile-reordered>.avatar img{
+ width:100%!important;height:100%!important;object-fit:cover!important;
+ border:0!important;border-radius:50%!important;
+}
+.profile.profile-reordered>.profile-identity{
+ grid-column:2!important;grid-row:1!important;
+ position:static!important;align-self:center!important;
+ min-width:0!important;z-index:2!important;
+}
+.profile.profile-reordered>.profile-identity .ey{display:none!important}
+.profile.profile-reordered>.profile-identity .muted#handle{
+ position:absolute!important;top:10px!important;left:22px!important;
+ z-index:3!important;margin:0!important;
+ font-size:clamp(15px,4vw,20px)!important;color:#66788d!important;
+}
+.profile.profile-reordered>.profile-action#publishProfilePhoto{
+ position:absolute!important;z-index:4!important;
+ top:166px!important;left:82px!important;
+ width:42px!important;height:42px!important;min-height:42px!important;
+ padding:0!important;border:3px solid #fff!important;border-radius:50%!important;
+ display:grid!important;place-items:center!important;font-size:24px!important;
+ box-shadow:0 3px 12px rgba(0,0,0,.14)!important;
+}
+.profile.profile-reordered>.social-inline{
+ grid-column:1/-1!important;grid-row:2!important;
+ margin:0!important;width:100%!important;
+}
+.profile.profile-reordered>.profile-bio{grid-column:1/-1!important;grid-row:3!important}
+@media(max-width:560px){
+ .profile.profile-reordered{grid-template-columns:88px minmax(0,1fr)!important;padding:116px 16px 20px!important;row-gap:15px!important}
+ .profile.profile-reordered>.profile-banner{height:160px!important}
+ .profile.profile-reordered>.avatar{width:88px!important;height:88px!important}
+ .profile.profile-reordered>.profile-action#publishProfilePhoto{top:166px!important;left:82px!important}
+}

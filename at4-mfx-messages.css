@@ -1,0 +1,30 @@
+/* AT4 — MFX: Messages Flow Experience. Visual-only page layer. */
+:root{--mfx-blue:#0877ed;--mfx-ink:#142238;--mfx-muted:#8190a4;--mfx-line:#e4ebf3}
+body:has(.messages-page-title){min-height:100svh;background:linear-gradient(180deg,#f7faff 0%,#f3f6fa 100%)!important;padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+.messages-page-title{width:min(760px,100%)!important;padding:24px 16px 12px!important;font-size:25px!important;font-weight:900!important;letter-spacing:-.9px!important;text-align:left!important;color:var(--mfx-ink)!important}
+body:has(.messages-page-title) main{width:min(760px,100%)!important;padding:8px 16px 28px!important}
+body:has(.messages-page-title) .muted{margin:0 2px 18px!important;font-size:13px!important;color:var(--mfx-muted)!important}
+body:has(.messages-page-title) .search{height:52px!important;border-radius:16px!important;background-color:rgba(255,255,255,.94)!important;border:1px solid var(--mfx-line)!important;box-shadow:0 7px 20px rgba(24,53,87,.045)!important}
+body:has(.messages-page-title) .tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important;padding:6px!important;border:1px solid var(--mfx-line)!important;border-radius:17px!important;background:rgba(255,255,255,.86)!important;box-shadow:0 7px 20px rgba(24,53,87,.04)!important}
+body:has(.messages-page-title) .tab{min-height:44px!important;border-radius:12px!important;font-size:12px!important}
+body:has(.messages-page-title) .tab.active{background:linear-gradient(135deg,#0877ed,#3694ff)!important;border-color:transparent!important;box-shadow:0 5px 14px rgba(8,119,237,.2)!important}
+body:has(.messages-page-title) .list{border:1px solid var(--mfx-line)!important;border-radius:19px!important;overflow:hidden!important;box-shadow:0 8px 24px rgba(24,53,87,.05)!important}
+body:has(.messages-page-title) .conversation{min-height:80px!important;padding:13px 14px!important;gap:12px!important}
+body:has(.messages-page-title) .conversation .avatar{width:54px!important;height:54px!important;box-shadow:0 3px 11px rgba(24,53,87,.1)!important}
+body:has(.messages-page-title) .line1 strong{font-size:14px!important;font-weight:850!important}
+body:has(.messages-page-title) .empty{border-radius:19px!important;padding:40px 22px!important}
+#lsBottomNav a[href="messages.html"] .ls-icon{width:26px!important;height:26px!important}
+#lsBottomNav a[href="messages.html"] .ls-icon svg{width:23px!important;height:23px!important;stroke-width:1.9!important}
+#lsBottomNav a[href="messages.html"].active{color:#0877ed!important}
+html[data-ls-theme="dark"] body:has(.messages-page-title){background:linear-gradient(180deg,#101a27,#0e1621)!important}
+html[data-ls-theme="dark"] .messages-page-title{color:#edf4fc!important}
+html[data-ls-theme="dark"] body:has(.messages-page-title) .search{background:#1a2736!important;border-color:#344255!important;color:#edf4fc!important}
+html[data-ls-theme="dark"] body:has(.messages-page-title) .tabs{background:#172332!important;border-color:#344255!important}
+html[data-ls-theme="dark"] body:has(.messages-page-title) .tab{background:transparent!important;color:#aebed1!important}
+html[data-ls-theme="dark"] body:has(.messages-page-title) .tab.active{background:linear-gradient(135deg,#1769d2,#3188ed)!important;color:#fff!important}
+@media(max-width:560px){
+ .messages-page-title{padding:20px 15px 10px!important;font-size:23px!important}
+ body:has(.messages-page-title) main{padding:7px 13px 25px!important}
+ body:has(.messages-page-title) .conversation{min-height:76px!important;padding:12px!important}
+}
+@media(prefers-reduced-motion:reduce){body:has(.messages-page-title) *{transition:none!important}}

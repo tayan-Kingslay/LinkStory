@@ -158,3 +158,25 @@ html[data-ls-theme="dark"] .photo-caption-more{color:#9bc5ff!important}
  .my-photo-stream .ig-post-actions,.photo-viewer-actions{min-height:56px!important;padding:7px 14px!important;gap:10px!important}
  .my-photo-stream .ig-post-caption,.photo-viewer-caption{padding:12px 15px 17px!important;font-size:13px!important}
 }
+
+
+/* AT4 PFX · padrão universal de enquadramento das fotos publicadas. */
+.my-photo-stream .ig-post-media,
+.photo-viewer-image-wrap{
+ width:100%!important;aspect-ratio:4/5!important;height:auto!important;
+ max-height:none!important;overflow:hidden!important;background:#edf2f9!important;
+}
+.my-photo-stream .ig-post-media img,
+.photo-viewer-image{
+ display:block!important;width:100%!important;height:100%!important;
+ max-width:100%!important;max-height:none!important;aspect-ratio:4/5!important;
+ object-fit:cover!important;object-position:center!important;
+}
+@media(max-width:560px){
+ .my-photo-stream .ig-post-media,
+ .photo-viewer-image-wrap{aspect-ratio:4/5!important}
+ .my-photo-stream .ig-post-media img,
+ .photo-viewer-image{height:100%!important;object-fit:cover!important}
+}
+html[data-ls-theme="dark"] .my-photo-stream .ig-post-media,
+html[data-ls-theme="dark"] .photo-viewer-image-wrap{background:#101b2a!important}

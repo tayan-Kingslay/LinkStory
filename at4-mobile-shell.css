@@ -1,0 +1,56 @@
+/* LinkStory AT4 — mobile application shell.
+   Additive foundation: preserve each page's existing layout and functionality. */
+:root{
+  --ls-safe-top:env(safe-area-inset-top,0px);
+  --ls-safe-right:env(safe-area-inset-right,0px);
+  --ls-safe-bottom:env(safe-area-inset-bottom,0px);
+  --ls-safe-left:env(safe-area-inset-left,0px);
+}
+html{
+  min-height:100%;
+  -webkit-text-size-adjust:100%;
+  text-size-adjust:100%;
+}
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  -webkit-overflow-scrolling:touch;
+}
+button,a,[role="button"],input,select,textarea{
+  -webkit-tap-highlight-color:transparent;
+}
+button,[role="button"],.btn,.circle,.back,.menu-btn{
+  touch-action:manipulation;
+}
+input,textarea,select{
+  font-size:max(16px,1em);
+}
+@media (display-mode:standalone){
+  html,body{width:100%;max-width:100%;min-height:100%;overscroll-behavior-y:contain}
+  body{
+    min-height:100vh;
+    min-height:100dvh;
+    padding-top:var(--ls-safe-top)!important;
+    padding-right:var(--ls-safe-right);
+    padding-left:var(--ls-safe-left);
+  }
+  :where(.header,.top,.topbar,.chat-header,.library-heading){
+    scroll-margin-top:var(--ls-safe-top);
+  }
+  :where(.header,.top,.topbar,.chat-header){
+    top:var(--ls-safe-top)!important;
+  }
+  :where(.ls-bottom-nav,#lsBottomNav,.bottom-nav){
+    bottom:0!important;
+    padding-bottom:max(5px,var(--ls-safe-bottom))!important;
+  }
+  :where(dialog,.modal,.sheet,.comments-screen,.menu-dialog){
+    max-height:calc(100dvh - var(--ls-safe-top) - var(--ls-safe-bottom));
+  }
+  :where(.modal,.sheet,.comments-screen,.menu-dialog){
+    padding-bottom:max(16px,var(--ls-safe-bottom));
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

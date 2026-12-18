@@ -324,6 +324,7 @@ html[data-ls-theme="dark"] .library-page-title.manga-page-title{color:#eaf1fa!im
 main#main{padding-top:18px!important}
 @media(max-width:600px){.library-page-title.manga-page-title{min-height:58px!important;height:58px!important}}
 </style>
+<link rel="stylesheet" href="at4-manga-detail-gnx.css?v=2">
 </head>
 <body>
 <header class="top">
@@ -378,6 +379,30 @@ main#main{padding-top:18px!important}
     '<div class="comments" id="comments"></div>'+
   '</section>';
 
+  const hero=document.createElement("section");
+  hero.className="manga-hero";
+  hero.setAttribute("aria-label","Apresentação da obra");
+  const heroImage=document.createElement("img");
+  heroImage.className="manga-hero-image";
+  heroImage.alt="";
+  heroImage.setAttribute("aria-hidden","true");
+  heroImage.src=m.banner_url||m.cover_url||"";
+  const heroShade=document.createElement("div");
+  heroShade.className="manga-hero-shade";
+  const heroContent=document.createElement("div");
+  heroContent.className="manga-hero-content";
+  const heroEyebrow=document.createElement("span");
+  heroEyebrow.className="manga-hero-eyebrow";
+  heroEyebrow.textContent="LINKSTORY ORIGINAL";
+  const heroTitle=document.createElement("h1");
+  heroTitle.textContent=m.title||"Mangá";
+  const heroMeta=document.createElement("p");
+  heroMeta.className="manga-hero-meta";
+  heroMeta.textContent=[m.genres||"Mangá",m.age_rating||"Livre"].filter(Boolean).join(" · ");
+  heroContent.append(heroEyebrow,heroTitle,heroMeta);
+  hero.append(heroImage,heroShade,heroContent);
+  $("main").prepend(hero);
+  heroImage.onerror=()=>{hero.classList.add("manga-hero-no-image");heroImage.removeAttribute("src")};
 
   const bioSection=document.createElement("section");
   bioSection.className="block manga-bio";
@@ -505,5 +530,5 @@ main#main{padding-top:18px!important}
  }
 })();
 </script>
-</body>
+<script src="at4-universal-navigation.js?v=1"></script></body>
 </html>
