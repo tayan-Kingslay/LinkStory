@@ -1062,7 +1062,14 @@ body{animation:lsPageEnter .22s ease both}
 a,button{transition:transform .16s ease,opacity .16s ease}
 button:active{transform:scale(.98)}
 @media(prefers-reduced-motion:reduce){body{animation:none!important}a,button{transition:none!important}}
-</style><link rel="stylesheet" href="at4-responsive-polish.css?v=1"><style id="linkstory-gallery-picker-v1">
+</style><link rel="stylesheet" href="at4-responsive-polish.css?v=1"><style id="linkstory-gallery-grid-shared">
+#composeDialog .gallery-selected-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%;margin:12px 0}
+#composeDialog .gallery-selected-item{position:relative;aspect-ratio:1/1;min-width:0;overflow:hidden;border-radius:12px;background:#101923}
+#composeDialog .gallery-selected-item img{display:block;width:100%;height:100%;object-fit:cover}
+#composeDialog .gallery-selected-remove{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;border-radius:50%;background:#101820d9;color:#fff;font-size:18px;line-height:1}
+#composeDialog .gallery-add-more{grid-column:1/-1;min-height:44px;border:1px dashed var(--line,#dce4ed);border-radius:12px;background:transparent;color:var(--blue,#1684ed);font-weight:800}
+</style>
+<style id="linkstory-gallery-picker-v1">
 #composeDialog[data-profile-flow="1"]{background:#080b10!important;color:#f2f5fa!important}
 #composeDialog[data-profile-flow="1"] .composer-page{background:#080b10!important;color:#f2f5fa!important}
 #composeDialog[data-profile-flow="1"] .composer-topbar{background:#080b10!important;border-color:#202832!important}
