@@ -965,4 +965,53 @@ body:has(#myPhotosSection) #publishProfilePhoto .publish-profile-icon{
  }
 }
 </style>
+
+<style id="at4-profile-identity-and-clean-counts">
+/* Ajuste pontual solicitado: identidade sob o banner e contadores sem cartão. */
+body:has(#myPhotosSection) .profile.profile-reordered>.profile-identity{
+  top:110px!important;
+  left:128px!important;
+  right:14px!important;
+  z-index:4!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.social-inline{
+  top:234px!important;
+  left:10px!important;
+  right:10px!important;
+  height:78px!important;
+  min-height:78px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.social-inline .social-inline-count{
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.social-inline .social-inline-count + .social-inline-count{
+  border-left:0!important;
+}
+@media(max-width:390px){
+  body:has(#myPhotosSection) .profile.profile-reordered>.profile-identity{
+    top:110px!important;
+    left:116px!important;
+    right:10px!important;
+  }
+  body:has(#myPhotosSection) .profile.profile-reordered>.social-inline{
+    top:234px!important;
+    left:9px!important;
+    right:9px!important;
+  }
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered>.social-inline,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered>.social-inline .social-inline-count{
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+</style>
 </body></html>
