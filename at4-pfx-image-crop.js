@@ -1,6 +1,6 @@
 /* AT4 · PFX Image Crop — crop local, sem enviar antes da confirmação. */
 (()=>{'use strict';
-const targets=[{id:'editAvatarFile',ratio:1,label:'Foto de perfil',width:1024,height:1024},{id:'cover',ratio:2/3,label:'Capa do mangá',width:1200,height:1800}];
+const targets=[{id:'editAvatarFile',ratio:1,label:'Foto de perfil',width:1024,height:1024},{id:'cover',ratio:2/3,label:'Capa do mangá',width:1200,height:1800},{id:'profileBannerFile',ratio:16/9,label:'Banner do perfil',width:1920,height:1080}];
 const style=document.createElement('style');style.textContent=`
 .ls-crop-dialog{width:min(520px,calc(100% - 20px));max-width:520px;border:1px solid #d9e4f1;border-radius:24px;padding:0;background:#f8fbff;color:#17283e;box-shadow:0 28px 90px #081a3038}
 .ls-crop-dialog::backdrop{background:rgba(5,13,25,.72);backdrop-filter:blur(9px)}
@@ -36,6 +36,7 @@ win.addEventListener('pointermove',event=>{if(!drag)return;panX=event.clientX-dr
 for(const name of ['pointerup','pointercancel','lostpointercapture'])win.addEventListener(name,()=>{drag=null});
 dialog.querySelector('.ls-crop-close').addEventListener('click',()=>{if(active)active.input.value='';cleanup()});
 dialog.querySelector('.cancel').addEventListener('click',()=>{if(active)active.input.value='';cleanup()});
-dialog.addEventListener('click',event=>{if(event.target===dialog){if(active)active.input.value='';cleanup()}});\ndialog.addEventListener('cancel',event=>{event.preventDefault();if(active)active.input.value='';cleanup()});
+dialog.addEventListener('click',event=>{if(event.target===dialog){if(active)active.input.value='';cleanup()}}); 
+dialog.addEventListener('cancel',event=>{event.preventDefault();if(active)active.input.value='';cleanup()});
 dialog.querySelector('.apply').addEventListener('click',async()=>{const button=dialog.querySelector('.apply');if(!active)return;button.disabled=true;button.textContent='Preparando…';try{const file=await outputFile(),dt=new DataTransfer();dt.items.add(file);active.input.files=dt.files;active.input.dataset.lsCropReady='1';active.input.dispatchEvent(new Event('change',{bubbles:true}));cleanup()}catch(error){button.disabled=false;button.textContent='Usar imagem';window.alert(error.message||'Não foi possível recortar a imagem.')}});
 })();
