@@ -245,7 +245,40 @@ html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered
   <iframe id="profilePublishFrame" title="Editor de publicação" allow="camera; microphone" hidden></iframe>
  </div>
 </dialog>
-<style id="profile-publish-sheet-v3">
+<style id="at4-publish-sheet-and-plus-fix">
+/* The profile plus lives in the white identity area, not on the cover. */
+body:has(#myPhotosSection) .profile.profile-reordered>.profile-action#publishProfilePhoto{
+ top:192px!important;left:auto!important;right:18px!important;
+ width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;
+ border:2px solid #fff!important;box-shadow:0 3px 12px rgba(0,0,0,.14)!important;
+}
+body:has(#myPhotosSection) #publishProfilePhoto::before{font-size:26px!important}
+@media(max-width:390px){
+ body:has(#myPhotosSection) .profile.profile-reordered>.profile-action#publishProfilePhoto{
+  top:192px!important;left:auto!important;right:16px!important;
+ }
+}
+/* Keep the creation sheet compact, scroll-safe and fully usable on iOS Safari. */
+#profilePublishDialog{height:100vh!important;height:100dvh!important}
+.profile-publish-shell{
+ width:100%!important;max-width:560px!important;
+ max-height:min(44vh,370px)!important;max-height:min(44dvh,370px)!important;
+ padding:9px 18px calc(16px + env(safe-area-inset-bottom))!important;
+ overflow-y:auto!important;overscroll-behavior:contain!important;
+}
+.profile-publish-head{flex:0 0 48px!important}
+.profile-publish-choices{flex:0 0 auto!important}
+.profile-publish-choices>button{
+ min-height:112px!important;touch-action:manipulation!important;
+ -webkit-tap-highlight-color:transparent!important;
+}
+#profilePublishClose{touch-action:manipulation!important}
+@media(max-width:390px){
+ .profile-publish-shell{max-height:min(46vh,370px)!important;max-height:min(46dvh,370px)!important;padding-left:14px!important;padding-right:14px!important}
+ .profile-publish-choices{gap:9px!important}
+ .profile-publish-choices>button{min-height:108px!important}
+}
+</style><style id="profile-publish-sheet-v3">
 #profilePublishDialog{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--text,#17263a)!important;overflow:hidden!important}
 #profilePublishDialog::backdrop{background:rgba(4,10,18,.48);backdrop-filter:blur(5px)}
 #profilePublishDialog[open]{display:flex!important;align-items:flex-end!important;justify-content:center!important}
