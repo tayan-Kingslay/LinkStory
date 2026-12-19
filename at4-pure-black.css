@@ -1,0 +1,114 @@
+/* LinkStory AT4 — PURE BLACK theme preview.
+   Isolated visual override: preserves layout, behavior, assets and light theme. */
+html[data-ls-theme="dark"]{
+ color-scheme:dark!important;
+ --ls-ink:#F5F5F5!important;
+ --ls-muted:#A3A3A3!important;
+ --ls-line:#303030!important;
+ --ls-surface:#111111!important;
+ --ls-soft:#1A1A1A!important;
+ --page:#000000!important;
+ --at3-ink:#F5F5F5!important;
+ --at3-muted:#A3A3A3!important;
+ --at3-glass:rgba(17,17,17,.92)!important;
+ --at3-glass-strong:rgba(26,26,26,.96)!important;
+ --at3-edge:#303030!important;
+ --at3-shadow:0 12px 34px rgba(0,0,0,.48)!important;
+}
+html[data-ls-theme="dark"],
+html[data-ls-theme="dark"] body{
+ background:#000000!important;
+ background-color:#000000!important;
+ background-image:none!important;
+ color:#F5F5F5!important;
+}
+html[data-ls-theme="dark"] body:not(:has(.reader-title)){
+ background:#000000!important;
+ background-image:none!important;
+}
+html[data-ls-theme="dark"] :where(main,#app,#root,.app,.page,.page-content,.content,.container,.feed,.feed-list,.timeline,.profile-content,.chat-list,.messages-list,.explore-content,.library,.library-content,.settings-content){
+ background-color:transparent!important;
+ color:#F5F5F5!important;
+}
+html[data-ls-theme="dark"] :where(.header,.top,.topbar,.chat-header,.library-heading,.bottom-nav,.ls-bottom-nav,#lsBottomNav,.settings-menu,.menu-wrap,.menu-dialog,.comments-screen,.modal,.sheet,.compose-wrap,.profile-publish-shell,.ig-post-top){
+ background:#080808!important;
+ background-image:none!important;
+ border-color:#303030!important;
+ color:#F5F5F5!important;
+ box-shadow:0 10px 30px rgba(0,0,0,.55)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(120%)!important;
+ backdrop-filter:blur(18px) saturate(120%)!important;
+}
+html[data-ls-theme="dark"] :where(.panel,.card,.form,.login-box,.profile,.intro,.social-panel,.message-card,.conversation,.suggestion-item,.library-card,.legal-card,.stat,.metric,.account-pill,.inspiration,.empty,.creator,.work,.theme-option,.ig-post,.ig-post-author,.ig-post-insights,.ig-post-actions,.ig-post-caption,.empty-state){
+ background:#111111!important;
+ background-image:none!important;
+ border-color:#303030!important;
+ color:#F5F5F5!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.38)!important;
+}
+html[data-ls-theme="dark"] :where(.card,.panel,.form,.message-card,.conversation,.suggestion-item,.library-card,.work,.theme-option){
+ border:1px solid #303030!important;
+}
+html[data-ls-theme="dark"] :where(h1,h2,h3,h4,h5,h6,p,label,strong,b,span,li,a,.title,.section-title,.shelf-title,.profile-name,.identity){
+ color:inherit;
+}
+html[data-ls-theme="dark"] :where(.muted,.subtitle,.desc,.meta,.detail-meta,.ey,.hint,.secondary-text,.timestamp,.handle){
+ color:#A3A3A3!important;
+}
+html[data-ls-theme="dark"] :where(input,textarea,select,.search input,#search,.edit-field input,.edit-field textarea){
+ background:#1A1A1A!important;
+ border:1px solid #383838!important;
+ color:#F5F5F5!important;
+ box-shadow:inset 0 1px 2px rgba(0,0,0,.45)!important;
+}
+html[data-ls-theme="dark"] :where(input,textarea,select)::placeholder{color:#858585!important;opacity:1!important}
+html[data-ls-theme="dark"] :where(button,.btn,.secondary,.tab,.tabs button,.circle,.back,.menu-btn,.profile-action,.account-pill){
+ color:#F5F5F5!important;
+}
+html[data-ls-theme="dark"] :where(button,.btn,.secondary,.tab,.tabs button,.circle,.back,.menu-btn,.profile-action){
+ background:#1A1A1A!important;
+ border-color:#383838!important;
+}
+html[data-ls-theme="dark"] :where(button.primary,.btn.primary,.primary,.login,.login-button,.publish,.tab.active,.tabs button.active,.bottom-nav-item.active){
+ background:#0877ED!important;
+ border-color:#0877ED!important;
+ color:#FFFFFF!important;
+}
+html[data-ls-theme="dark"] :where(a,.link,.publish,.ey,.brand b,.logo b){color:#4A9BFF}
+html[data-ls-theme="dark"] :where(.bottom-nav-item.active,#lsBottomNav a.active){color:#4A9BFF!important}
+html[data-ls-theme="dark"] :where(.bottom-nav-icon,#lsBottomNav .ls-icon){
+ background:#1A1A1A!important;border-color:#383838!important;color:#BDBDBD!important;
+}
+html[data-ls-theme="dark"] :where(.bottom-nav-item.active,#lsBottomNav a.active) .bottom-nav-icon,
+html[data-ls-theme="dark"] #lsBottomNav a.active .ls-icon{
+ background:#102746!important;border-color:#1B4D80!important;color:#58A6FF!important;
+}
+html[data-ls-theme="dark"] :where(.avatar,.cover-shell,.cover-preview,.preview,.mock-cover,.book){box-shadow:0 8px 24px rgba(0,0,0,.48)!important}
+html[data-ls-theme="dark"] :where(.profile-banner,.profile-banner img,.cover img,.work .cover,.ig-post-media,.manga-view,.reader-page,.reader-image){
+ background-color:#000000!important;
+}
+html[data-ls-theme="dark"] .profile.profile-reordered>.profile-banner:after{
+ background:linear-gradient(180deg,rgba(0,0,0,.02) 0%,rgba(0,0,0,0) 40%,rgba(17,17,17,.34) 66%,rgba(17,17,17,.86) 88%,#111111 100%)!important;
+}
+html[data-ls-theme="dark"] .profile.profile-reordered>.avatar{border-color:#111111!important}
+html[data-ls-theme="dark"] .profile.profile-reordered>.profile-identity .muted#handle{color:#A3A3A3!important}
+html[data-ls-theme="dark"] .profile.profile-reordered>.social-inline .social-inline-count,
+html[data-ls-theme="dark"] .profile.profile-reordered>.social-inline .social-inline-count strong{color:#F5F5F5!important}
+html[data-ls-theme="dark"] .my-photo-stream .ig-post-author>div strong{color:#F5F5F5!important}
+html[data-ls-theme="dark"] .my-photo-stream .ig-post-author>div small{color:#A3A3A3!important}
+html[data-ls-theme="dark"] .my-photo-stream .ig-post-media{background:#000000!important}
+html[data-ls-theme="dark"] .ig-post-menu-pop,.ig-post-menu-pop{
+ background:#111111!important;border-color:#303030!important;color:#F5F5F5!important;
+}
+html[data-ls-theme="dark"] .ig-post-menu-pop button{color:#F5F5F5!important}
+html[data-ls-theme="dark"] .ig-post-menu-pop button:active{background:#222222!important}
+html[data-ls-theme="dark"] .edit-modal{background:#111111!important;border-color:#303030!important;color:#F5F5F5!important}
+html[data-ls-theme="dark"] .edit-modal::backdrop{background:rgba(0,0,0,.78)!important}
+html[data-ls-theme="dark"] .empty-state{background:#111111!important}
+html[data-ls-theme="dark"] :where(hr,.divider,.separator){border-color:#303030!important}
+html[data-ls-theme="dark"] :where(button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible){
+ outline-color:#4A9BFF!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html[data-ls-theme="dark"] *,html[data-ls-theme="dark"] *::before,html[data-ls-theme="dark"] *::after{transition-duration:.01ms!important}
+}
