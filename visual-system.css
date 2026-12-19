@@ -292,3 +292,7 @@ html[data-ls-theme="dark"] #lsBottomNav a.active .ls-icon{
   .header.home-header>.logo img{width:clamp(92px,28vw,112px)!important}
   .header.home-header>.header-actions{gap:6px!important}
 }
+
+
+/* AT4 PURE BLACK test layer — imported only from the isolated test branch. */
+@import url("at4-pure-black.css?v=1");
