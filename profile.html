@@ -405,7 +405,7 @@ html[data-ls-theme="dark"] body:has(#myPhotosSection) #myPhotosEmpty{background:
 body:has(#myPhotosSection) .profile.profile-reordered{border-radius:0!important}
 body:has(#myPhotosSection) .profile.profile-reordered>.profile-banner{border-radius:0!important}
 </style>
-</head><body><main><section class="profile profile-reordered"><div class="profile-banner" id="profileBanner" aria-hidden="true"></div><div class="avatar" id="profileAvatar"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4"><circle cx="50" cy="34" r="13"/><path d="M24 82c3-20 14-30 26-30s23 10 26 30"/><circle cx="50" cy="50" r="46"/></svg></div><button type="button" class="profile-action primary" id="publishProfilePhoto" aria-label="Criar publicação" title="Criar publicação"><svg class="publish-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 10v8A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18v-8A1.5 1.5 0 0 1 4 8.5Z"/><circle cx="12" cy="14" r="3.5"/><path d="M19 3v5M16.5 5.5h5"/></svg></button><input id="profileBannerFile" type="file" accept="image/*" hidden aria-label="Escolher imagem do banner"><div class="profile-identity"><span class="ey">LINKSTORY · PERFIL</span><h1 id="name">Perfil</h1><div class="muted" id="handle">Entre para ver suas obras.</div></div><div class="social-inline" aria-label="Seguidores e seguindo"><button type="button" id="openMyFollowers" class="social-inline-count"><strong id="myFollowersCount">—</strong><span>seguidores</span></button><button type="button" id="openMyFollowing" class="social-inline-count"><strong id="myFollowingCount">—</strong><span>seguindo</span></button></div><div class="muted profile-bio" id="bio"></div></section>
+</head><body><main><section class="profile profile-reordered"><div class="profile-banner" id="profileBanner" aria-hidden="true"></div><div class="avatar" id="profileAvatar"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4"><circle cx="50" cy="34" r="13"/><path d="M24 82c3-20 14-30 26-30s23 10 26 30"/><circle cx="50" cy="50" r="46"/></svg></div><button type="button" class="profile-action primary" id="publishProfilePhoto" aria-label="Criar publicação" title="Criar publicação"><svg class="publish-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 10v8A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18v-8A1.5 1.5 0 0 1 4 8.5Z"/><circle cx="12" cy="14" r="3.5"/><path d="M19 3v5M16.5 5.5h5"/></svg></button><div class="profile-identity"><span class="ey">LINKSTORY · PERFIL</span><h1 id="name">Perfil</h1><div class="muted" id="handle">Entre para ver suas obras.</div></div><div class="social-inline" aria-label="Seguidores e seguindo"><button type="button" id="openMyFollowers" class="social-inline-count"><strong id="myFollowersCount">—</strong><span>seguidores</span></button><button type="button" id="openMyFollowing" class="social-inline-count"><strong id="myFollowingCount">—</strong><span>seguindo</span></button></div><div class="muted profile-bio" id="bio"></div></section>
 <nav class="profile-content-tabs" aria-label="Publicações do perfil"><button type="button" class="profile-content-tab active" data-content-tab="photos" aria-selected="true">Fotos</button><button type="button" class="profile-content-tab" data-content-tab="videos" aria-selected="false">Vídeos</button><button type="button" class="profile-content-tab" data-content-tab="mangas" aria-selected="false">Mangás</button></nav>
 
 <style>
@@ -414,7 +414,7 @@ body:has(#myPhotosSection) .profile.profile-reordered>.profile-banner{border-rad
 .verification-chip img{width:24px;height:24px;object-fit:contain}
 .verification-action{border:1px solid #d9b65c;background:#fff8e5;color:#815b08;border-radius:10px;padding:9px 12px;font-size:11px;font-weight:850}
 #verificationStatus{font-size:11px;color:#718198}
-</style><div class="verification-area" id="verificationArea" hidden><div id="verificationChip" class="verification-chip" hidden></div><button id="requestVerification" class="verification-action" hidden>Solicitar selo de influenciador</button><span id="verificationStatus"></span></div><div class="profile-actions"><a class="profile-action" id="openStudioShortcut" href="studio.html" aria-label="Abrir Meu Estúdio">Meu Estúdio ↗</a><button class="profile-action primary" id="editProfile" hidden>Editar perfil</button><a class="profile-action" id="customizeProfile" href="personalizar-perfil.html" hidden>Personalizar perfil</a></div>
+</style><div class="verification-area" id="verificationArea" hidden><div id="verificationChip" class="verification-chip" hidden></div><button id="requestVerification" class="verification-action" hidden>Solicitar selo de influenciador</button><span id="verificationStatus"></span></div><div class="profile-actions"><a class="profile-action" id="openStudioShortcut" href="studio.html" aria-label="Abrir Meu Estúdio">Meu Estúdio ↗</a><button class="profile-action primary" id="editProfile" hidden>Editar perfil</button></div>
 <section class="section profile-content-panel active" id="myPhotosSection"><div class="head"><div><span class="ey">FEED</span><h2>Fotos publicadas</h2></div></div><div id="myPhotos" class="profile-photo-grid"></div><div id="myPhotosEmpty" class="empty" hidden><strong>Nenhuma foto publicada.</strong>Suas fotos do Feed aparecerão aqui.</div></section><section class="section profile-content-panel" id="myVideosSection" hidden><div class="head"><div><span class="ey">VÍDEOS</span><h2>Vídeos publicados</h2></div></div><div id="myVideos" class="profile-video-grid"></div><div id="myVideosEmpty" class="empty" hidden><strong>Nenhum vídeo publicado.</strong>Seus vídeos aparecerão aqui.</div></section><section class="section profile-content-panel" id="myWorksSection" hidden><div class="head"><div><span class="ey">PUBLICAÇÕES</span><h2>Meus mangás</h2></div></div><div id="empty" class="empty"><strong>Nenhuma obra publicada.</strong>Quando você publicar, ela aparecerá aqui.</div><div id="works" class="works"></div></section><style>.profile-content-tabs{display:flex;gap:8px;margin:26px 0 0;padding:5px;border:1px solid rgba(130,150,175,.2);border-radius:16px;background:rgba(255,255,255,.62)}.profile-content-tab{flex:1;min-height:46px;border:0;border-radius:11px;background:transparent;color:#71839a;font:inherit;font-size:13px;font-weight:850;cursor:pointer}.profile-content-tab.active{background:#1769d2;color:#fff;box-shadow:0 5px 13px #1769d226}.profile-content-panel{display:none;margin-top:18px}.profile-content-panel.active{display:block}.profile-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.profile-photo-grid a{display:block;aspect-ratio:1;overflow:hidden;border-radius:13px;background:#edf3fa}.profile-photo-grid img{width:100%;height:100%;object-fit:cover;display:block}@media(max-width:560px){.profile-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.profile-photo-grid a{border-radius:7px}}html[data-ls-theme="dark"] .profile-content-tabs{background:#182330;border-color:#344255}html[data-ls-theme="dark"] .profile-content-tab{color:#a8b5c5}html[data-ls-theme="dark"] .profile-content-tab.active{color:#fff}</style><script>document.querySelectorAll('[data-content-tab]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-content-tab]').forEach(tab=>{const active=tab===button;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active))});const targets={photos:'myPhotosSection',videos:'myVideosSection',mangas:'myWorksSection'};document.querySelectorAll('.profile-content-panel').forEach(panel=>{const active=panel.id===targets[button.dataset.contentTab];panel.classList.toggle('active',active);panel.hidden=!active})}));</script></main>
 <dialog id="profilePublishDialog" aria-label="Criar publicação">
  <div class="profile-publish-shell">
@@ -488,6 +488,7 @@ html[data-ls-theme="dark"] .publish-choice-icon{background:#243246!important}
 <label class="edit-field"><span>Nome público</span><input id="editDisplayName" maxlength="80" required></label>
 <label class="edit-field"><span>Nome de usuário</span><input id="editUsername" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]{3,30}" required></label>
 <label class="edit-field"><span>Foto do perfil</span><input id="editAvatarFile" type="file" accept="image/*"><small id="avatarFileHint">Escolha uma foto da galeria ou tire uma nova.</small></label>
+<label class="edit-field"><span>Banner do perfil</span><input id="editBannerFile" type="file" accept="image/png,image/jpeg,image/webp,image/avif"><small id="bannerFileHint">Mantenha o banner atual ou escolha uma nova imagem (até 8 MB).</small></label>
 <label class="edit-field"><span>Biografia</span><textarea id="editBio" maxlength="500" placeholder="Conte um pouco sobre você…"></textarea></label>
 <div class="edit-status" id="editStatus" role="status"></div><div class="edit-actions"><button type="button" class="profile-action" id="cancelEdit">Cancelar</button><button type="submit" class="profile-action primary" id="saveProfile">Salvar alterações</button></div></form></dialog>
 <dialog id="myPhotoViewer" class="my-photo-viewer" aria-label="Publicações do perfil"><div id="myPhotoStream" class="my-photo-stream"></div></dialog>
@@ -627,10 +628,10 @@ html[data-ls-theme="dark"] .ig-caption-more{color:#91baff}
  }
 
 
- function openEditor(){ $('editDisplayName').value=profile?.display_name||'';$('editAvatarFile').value='';$('avatarFileHint').textContent=profile?.avatar_url?'Foto atual mantida. Escolha outra para substituir.':'Escolha uma foto da galeria do celular.';$('editUsername').value=profile?.username||'';$('editBio').value=profile?.bio||'';setStatus('');$('editModal').showModal() }
+ function openEditor(){ $('editDisplayName').value=profile?.display_name||'';$('editAvatarFile').value='';$('editBannerFile').value='';$('avatarFileHint').textContent=profile?.avatar_url?'Foto atual mantida. Escolha outra para substituir.':'Escolha uma foto da galeria do celular.';$('bannerFileHint').textContent=profile?.banner_url?'Banner atual mantido. Escolha outro para substituir.':'Escolha uma imagem horizontal para o banner.';$('editUsername').value=profile?.username||'';$('editBio').value=profile?.bio||'';setStatus('');$('editModal').showModal() }
  $('editProfile').onclick=openEditor;$('cancelEdit').onclick=()=>$('editModal').close();
  $('profileForm').onsubmit=async e=>{
-  e.preventDefault();const display_name=$('editDisplayName').value.trim(),username=$('editUsername').value.trim(),bio=$('editBio').value.trim();let avatar_url=profile?.avatar_url||null;const avatarFile=$('editAvatarFile').files?.[0]||null;
+  e.preventDefault();const display_name=$('editDisplayName').value.trim(),username=$('editUsername').value.trim(),bio=$('editBio').value.trim();let avatar_url=profile?.avatar_url||null;const avatarFile=$('editAvatarFile').files?.[0]||null,bannerFile=$('editBannerFile').files?.[0]||null;let banner_url=profile?.banner_url||null;
   if(display_name.length<1||display_name.length>80)return setStatus('O nome público deve ter entre 1 e 80 caracteres.');
   if(!/^[A-Za-z0-9_]{3,30}$/.test(username))return setStatus('Use de 3 a 30 letras, números ou underline no usuário.');
   const save=$('saveProfile');save.disabled=true;save.textContent='Salvando…';setStatus('');
@@ -644,48 +645,27 @@ html[data-ls-theme="dark"] .ig-caption-more{color:#91baff}
     if(upload.error)throw upload.error;
     avatar_url=db.storage.from('linkstory-media').getPublicUrl(path).data.publicUrl;
    }
+   if(bannerFile){
+    if(!bannerFile.type.startsWith('image/'))throw new Error('Escolha uma imagem válida para o banner.');
+    if(bannerFile.size>8*1024*1024)throw new Error('O banner deve ter no máximo 8 MB.');
+    const ext=(bannerFile.type.split('/')[1]||'jpg').replace('jpeg','jpg');
+    const path='banners/'+user.id+'/banner-'+Date.now()+'.'+ext;
+    const upload=await db.storage.from('linkstory-media').upload(path,bannerFile,{contentType:bannerFile.type,upsert:true});
+    if(upload.error)throw upload.error;
+    banner_url=db.storage.from('linkstory-media').getPublicUrl(path).data.publicUrl;
+   }
   }catch(error){save.disabled=false;save.textContent='Salvar alterações';setStatus(error.message||'Não foi possível enviar a foto.');return}
-  const result=await db.from('profiles').update({display_name,username,avatar_url,bio,updated_at:new Date().toISOString()}).eq('id',user.id).select('id,username,display_name,role,bio,avatar_url,k_code,verification_type').single();
+  const result=await db.from('profiles').update({display_name,username,avatar_url,bio,banner_url,updated_at:new Date().toISOString()}).eq('id',user.id).select('id,username,display_name,role,bio,avatar_url,banner_url,banner_position,k_code,verification_type').single();
   save.disabled=false;save.textContent='Salvar alterações';
   if(result.error){setStatus(result.error.code==='23505'?'Esse nome de usuário já está em uso.':result.error.message||'Não foi possível salvar.');return}
   profile=result.data;renderProfile(profile);$('editModal').close();
  };
- // Câmera do banner: este handler fica no mesmo escopo do Supabase e do usuário autenticado.
-const bannerPicker=document.getElementById('profileBannerFile');
-const bannerCamera=document.getElementById('publishProfilePhoto');
-if(bannerCamera&&bannerPicker){
- bannerCamera.setAttribute('aria-label','Alterar banner do perfil');
- bannerCamera.setAttribute('title','Alterar banner do perfil');
- bannerCamera.addEventListener('click',event=>{
-  event.preventDefault();
-  bannerPicker.click();
- });
- bannerPicker.addEventListener('change',async()=>{
-  const file=bannerPicker.files?.[0];if(!file)return;
-  bannerPicker.value='';
-  if(!user){alert('Entre na sua conta para escolher um banner.');return;}
-  if(!file.type.startsWith('image/')){alert('Escolha uma imagem válida.');return;}
-  if(file.size>8*1024*1024){alert('A imagem do banner deve ter no máximo 8 MB.');return;}
-  bannerCamera.disabled=true;bannerCamera.style.opacity='.65';
-  try{
-   const ext=(file.type.split('/')[1]||'jpg').replace('jpeg','jpg');
-   const path='banners/'+user.id+'/banner-'+Date.now()+'.'+ext;
-   const upload=await db.storage.from('linkstory-media').upload(path,file,{contentType:file.type,upsert:true});
-   if(upload.error)throw upload.error;
-   const banner_url=db.storage.from('linkstory-media').getPublicUrl(path).data.publicUrl;
-   const saved=await db.from('profiles').update({banner_url,updated_at:new Date().toISOString()}).eq('id',user.id);
-   if(saved.error)throw saved.error;
-   profile={...(profile||{}),banner_url};
-   renderProfile(profile);
-  }catch(error){alert(error?.message||'Não foi possível atualizar o banner.');}
-  finally{bannerCamera.disabled=false;bannerCamera.style.opacity='';}
- });
-}
+
 try{
   const session=await db.auth.getSession();user=session.data.session?.user;
   if(!user){$('name').textContent='Visitante';$('handle').textContent='Entre para editar seu perfil.';$('myFollowersCount').textContent='0';$('myFollowingCount').textContent='0';return}
   const result=await getLinkStoryProfile();if(result.error)throw result.error;profile=result.data;
-  renderProfile(profile);$('editProfile').hidden=false;$('customizeProfile').hidden=false;
+  renderProfile(profile);$('editProfile').hidden=false;
   const [myFollowers,myFollowing]=await Promise.all([
    db.from('follows').select('follower_id',{count:'exact',head:true}).eq('following_id',user.id),
    db.from('follows').select('following_id',{count:'exact',head:true}).eq('follower_id',user.id)
