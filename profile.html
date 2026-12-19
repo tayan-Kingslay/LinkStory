@@ -832,4 +832,4 @@ body:has(#myPhotosSection) #publishProfilePhoto .publish-profile-icon{
  }
 }
 </style>
-<script>/* AT4: edição e personalização agora usam uma única tela. */\ndocument.getElementById('editProfile')?.addEventListener('click',()=>{location.href='personalizar-perfil.html'},{capture:true});\ndocument.getElementById('customizeProfile')?.setAttribute('hidden','');\n</script></body></html>
+<script>/* AT4: edição e personalização agora usam uma única tela. */\nconst editButton=document.getElementById('editProfile');if(editButton)editButton.onclick=()=>{location.href='personalizar-perfil.html'};\ndocument.getElementById('customizeProfile')?.setAttribute('hidden','');\n</script></body></html>
