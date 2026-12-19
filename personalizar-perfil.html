@@ -65,7 +65,7 @@ button:disabled{opacity:.55;cursor:wait}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script>
 <script>
 (async()=>{
- const $=id=>document.getElementById(id),db=window.linkstorySupabase;
+ const $=id=>document.getElementById(id),db=linkstorySupabase;
  let user=null,profile=null,bannerFile=null,avatarFile=null,bannerUrl=null,avatarUrl=null,position=50;
  const say=t=>$('status').textContent=t;
  const ext=f=>(f.type.split('/')[1]||'jpg').replace('jpeg','jpg');
