@@ -1,7 +1,7 @@
 /* LinkStory profile cover — shared owner/public profile standard.
    Cover is 16:5-ish, avatar overlaps its lower edge by exactly half. */
 .profile-banner{
- position:absolute!important;inset:0 0 auto!important;height:180px!important;z-index:0!important;
+ position:absolute!important;inset:0 0 auto!important;width:100%!important;height:auto!important;aspect-ratio:16/5!important;z-index:0!important;
  overflow:hidden!important;border-radius:inherit!important;
  background:linear-gradient(135deg,#e8edf3 0%,#dce4ed 52%,#eef2f6 100%)!important;
  pointer-events:none!important;
@@ -19,7 +19,7 @@ body:has(#profilePhotosSection) .hero.hero-reordered,
  position:relative!important;isolation:isolate!important;overflow:hidden!important;
 }
 body:has(#profilePhotosSection) .hero.hero-reordered{padding-top:136px!important}
-.profile.profile-reordered{padding-top:136px!important}
+.profile.profile-reordered{padding-top:max(80px,calc(min(100vw,900px)*.3125 - 44px))!important}
 body:has(#profilePhotosSection) .hero.hero-reordered>.avatar,
 .profile.profile-reordered>.avatar{
  position:relative!important;z-index:2!important;
@@ -59,13 +59,13 @@ html[data-ls-theme="dark"] .profile.profile-reordered>.avatar{border-color:#1828
  grid-template-rows:auto auto auto!important;
  column-gap:14px!important;row-gap:15px!important;
  align-items:center!important;
- padding:116px 18px 20px!important;
+ padding:max(80px,calc(min(100vw,900px)*.3125 - 44px)) 18px 20px!important;
  overflow:hidden!important;
  border-radius:22px!important;
 }
 .profile.profile-reordered>.profile-banner{
  position:absolute!important;inset:0 0 auto!important;
- width:100%!important;height:160px!important;
+ width:100%!important;height:auto!important;aspect-ratio:16/5!important;
  border-radius:0!important;z-index:0!important;
 }
 .profile.profile-reordered>.avatar{
@@ -104,8 +104,8 @@ html[data-ls-theme="dark"] .profile.profile-reordered>.avatar{border-color:#1828
 }
 .profile.profile-reordered>.profile-bio{grid-column:1/-1!important;grid-row:3!important}
 @media(max-width:560px){
- .profile.profile-reordered{grid-template-columns:88px minmax(0,1fr)!important;padding:116px 16px 20px!important;row-gap:15px!important}
- .profile.profile-reordered>.profile-banner{height:160px!important}
+ .profile.profile-reordered{grid-template-columns:88px minmax(0,1fr)!important;padding:max(80px,calc(min(100vw,900px)*.3125 - 44px)) 16px 20px!important;row-gap:15px!important}
+ .profile.profile-reordered>.profile-banner{height:auto!important;aspect-ratio:16/5!important}
  .profile.profile-reordered>.avatar{width:88px!important;height:88px!important}
  .profile.profile-reordered>.profile-action#publishProfilePhoto{top:166px!important;left:82px!important}
 }
