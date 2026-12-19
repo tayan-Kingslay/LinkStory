@@ -1,6 +1,6 @@
 /* AT4 · PFX Image Crop — crop local, sem enviar antes da confirmação. */
 (()=>{'use strict';
-const targets=[{id:'editAvatarFile',ratio:1,label:'Foto de perfil',width:1024,height:1024},{id:'cover',ratio:2/3,label:'Capa do mangá',width:1200,height:1800},{id:'profileBannerFile',ratio:16/9,label:'Banner do perfil',width:1920,height:1080}];
+const targets=[{id:'editAvatarFile',ratio:1,label:'Foto de perfil',width:1024,height:1024},{id:'cover',ratio:2/3,label:'Capa do mangá',width:1200,height:1800},{id:'bannerFile',ratio:16/5,label:'Banner do perfil',width:1920,height:600}];
 const style=document.createElement('style');style.textContent=`
 .ls-crop-dialog{width:min(520px,calc(100% - 20px));max-width:520px;border:1px solid #d9e4f1;border-radius:24px;padding:0;background:#f8fbff;color:#17283e;box-shadow:0 28px 90px #081a3038}
 .ls-crop-dialog::backdrop{background:rgba(5,13,25,.72);backdrop-filter:blur(9px)}
