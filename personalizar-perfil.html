@@ -81,7 +81,7 @@ button:disabled{opacity:.55;cursor:wait}
  async function save(){const buttons=[$('saveTop'),$('saveBottom')];buttons.forEach(b=>{b.disabled=true;b.textContent='Salvando…'});say('');try{
    const name=$('displayName').value.trim(),handle=$('username').value.trim().replace(/^@/,'').toLowerCase(),bio=$('bio').value.trim();
    if(!name){throw new Error('Informe seu nome.')}
-   if(!/^[a-z0-9._]{3,30}$/.test(handle)){throw new Error('O @ deve ter de 3 a 30 caracteres: letras, números, ponto ou sublinhado.')}
+   if(!/^[A-Za-z0-9_]{3,30}$/.test(handle)){throw new Error('O @ deve ter de 3 a 30 caracteres: letras, números ou sublinhado.')}
    let nextBanner=profile.banner_url||null,nextAvatar=profile.avatar_url||null;
    if(bannerFile)nextBanner=await upload(bannerFile,'banners');
    if(avatarFile)nextAvatar=await upload(avatarFile,'avatars');
