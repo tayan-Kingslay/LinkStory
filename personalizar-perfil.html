@@ -1,42 +1,100 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f4f7fc"><title>Personalizar perfil — LinkStory</title>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111317"><title>Editar perfil — LinkStory</title>
 <link rel="stylesheet" href="visual-system.css?v=4"><link rel="stylesheet" href="at3-global.css?v=2"><link rel="stylesheet" href="visual-refresh.css?v=2">
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0%,rgba(23,105,210,.1),transparent 38%),#f3f6fb;color:#17263a;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{height:64px;position:sticky;top:8px;z-index:5;width:calc(100% - 16px);margin:8px auto 0;padding:0 15px;display:flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.9);border-radius:17px;background:rgba(255,255,255,.78);backdrop-filter:blur(22px);box-shadow:0 8px 26px rgba(24,53,87,.07)}
-.back{width:38px;height:38px;display:grid;place-items:center;border:1px solid #e0e8f2;border-radius:12px;background:#f7faff;color:#1769d2;text-decoration:none;font-size:23px}.brand{font-weight:950;letter-spacing:-1px}.brand b{color:#1769d2}
-main{width:min(680px,calc(100% - 26px));margin:24px auto 70px}.ey{font-size:10px;font-weight:900;letter-spacing:2px;color:#1769d2}h1{margin:6px 0 6px;font-size:clamp(29px,7vw,38px);letter-spacing:-1.5px}.intro{margin:0 0 20px;color:#74849a;font-size:13px;line-height:1.5}
-.card{padding:clamp(17px,4vw,25px);border:1px solid rgba(255,255,255,.95);border-radius:23px;background:rgba(255,255,255,.82);box-shadow:0 14px 38px rgba(24,53,87,.07);backdrop-filter:blur(18px)}
-.preview{position:relative;overflow:hidden;border:1px solid #e0e9f5;border-radius:20px;background:#fff;box-shadow:0 8px 24px rgba(24,53,87,.07)}
-.preview-banner{height:155px;background:linear-gradient(135deg,#dcecff,#9dc8f7 55%,#eef6ff);background-size:cover;background-position:var(--banner-position,50%) center}
-.preview-person{position:relative;display:flex;align-items:center;gap:14px;padding:0 17px 16px;margin-top:-43px}
-.preview-avatar{width:86px;height:86px;flex:none;display:grid;place-items:center;border:4px solid white;border-radius:50%;overflow:hidden;background:#eaf3ff;color:#1769d2;font-size:28px;font-weight:900;box-shadow:0 5px 18px #18355720}
-.preview-avatar img{width:100%;height:100%;object-fit:cover}.preview-name{min-width:0;padding-top:39px}.preview-name strong,.preview-name small{display:block;overflow-wrap:anywhere}.preview-name strong{font-size:17px}.preview-name small{margin-top:4px;color:#7a8aa0;font-size:12px}
-.preview-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0 12px 13px;padding:12px 4px;border:1px solid #e5ebf3;border-radius:15px;background:#f9fbfe;text-align:center}.preview-stats strong,.preview-stats span{display:block}.preview-stats strong{font-size:16px}.preview-stats span{margin-top:3px;color:#8290a2;font-size:11px}
-.field{display:grid;gap:8px;margin-top:21px}.field label{font-size:13px;font-weight:850}.field small{color:#77879b;font-size:11px;line-height:1.45}.field input[type=file]{width:100%;padding:12px;border:1px solid #dfe7f1;border-radius:13px;background:#f8fbff;font:inherit;font-size:12px}.field input[type=range]{width:100%;accent-color:#1769d2}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.btn{min-height:47px;border:1px solid #dce6f2;border-radius:13px;background:#fff;color:#35506f;font:inherit;font-size:13px;font-weight:850}.primary{border-color:#1769d2;background:linear-gradient(135deg,#1684f5,#0865d5);color:#fff}.remove{color:#c33c51}.status{min-height:20px;margin-top:12px;color:#6e7f95;font-size:12px}
-@media(max-width:440px){.preview-banner{height:132px}.preview-person{gap:10px;padding:0 13px 14px;margin-top:-37px}.preview-avatar{width:74px;height:74px}.preview-name{padding-top:34px}.actions{grid-template-columns:1fr}.card{padding:16px}}
-html[data-ls-theme="dark"] body{background:#101a28;color:#eef4fc}html[data-ls-theme="dark"] .card,html[data-ls-theme="dark"] header{background:rgba(24,37,53,.9);border-color:#34485f}html[data-ls-theme="dark"] .preview{background:#172536;border-color:#34485f}html[data-ls-theme="dark"] .preview-stats{background:#1b2d42;border-color:#34485f}html[data-ls-theme="dark"] .preview-name small,html[data-ls-theme="dark"] .intro,html[data-ls-theme="dark"] .field small{color:#a9bad0}html[data-ls-theme="dark"] .field input[type=file],html[data-ls-theme="dark"] .btn:not(.primary){background:#1b2d42;color:#eaf2fc;border-color:#3b5069}
-</style></head><body>
-<header><a class="back" href="profile.html" aria-label="Voltar">‹</a><div class="brand">Link<b>Story</b></div></header>
-<main><span class="ey">SUA IDENTIDADE VISUAL</span><h1>Personalizar perfil</h1><p class="intro">Monte a primeira impressão do seu perfil. Escolha uma imagem de capa e ajuste como ela aparece atrás da sua foto.</p>
-<section class="card">
-<div class="preview" aria-label="Prévia do perfil"><div class="preview-banner" id="bannerPreview"></div><div class="preview-person"><div class="preview-avatar" id="avatarPreview">L</div><div class="preview-name"><strong id="namePreview">Seu perfil</strong><small id="handlePreview">@usuario</small></div></div><div class="preview-stats"><div><strong>—</strong><span>seguidores</span></div><div><strong>—</strong><span>seguindo</span></div><div><strong>—</strong><span>publicações</span></div></div></div>
-<div class="field"><label for="bannerFile">Imagem do banner</label><input id="bannerFile" type="file" accept="image/png,image/jpeg,image/webp,image/avif"><small>Imagem opcional. Recomendado: formato horizontal. Máximo de 8 MB.</small></div>
-<div class="field"><label for="bannerPosition">Enquadramento</label><input id="bannerPosition" type="range" min="0" max="100" value="50"><small>Deslize para escolher qual parte da imagem fica em destaque.</small></div>
-<div class="actions"><button class="btn remove" id="removeBanner" type="button">Remover banner</button><button class="btn primary" id="saveBanner" type="button">Salvar personalização</button></div><div class="status" id="status" role="status" aria-live="polite"></div>
-</section></main>
+:root{--edit-bg:#08090b;--edit-panel:#15171b;--edit-panel2:#1c1f24;--edit-line:#2a2e35;--edit-text:#f5f6f8;--edit-muted:#a1a7b1;--edit-blue:#21c4dc}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--edit-bg);color:var(--edit-text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{padding:0 0 calc(30px + env(safe-area-inset-bottom))}
+.editor{width:min(720px,100%);margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 18px 36px}
+.editor-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.close{width:44px;height:44px;border:0;border-radius:50%;background:#24272d;color:#fff;font-size:28px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.editor-title{font-size:21px;font-weight:850;letter-spacing:-.5px}
+.save{border:0;border-radius:999px;background:#f3f4f6;color:#15171b;padding:11px 17px;font-size:13px;font-weight:850;cursor:pointer}
+.banner-stage{position:relative;height:clamp(190px,36vw,260px);overflow:hidden;background:#252a31}
+.banner-stage:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.02) 15%,rgba(0,0,0,.1) 50%,rgba(0,0,0,.82) 100%);pointer-events:none}
+.banner-stage img{width:100%;height:100%;display:block;object-fit:cover;object-position:var(--banner-position,50%) center}
+.banner-empty{position:absolute;inset:0;background:linear-gradient(135deg,#344254,#1b2028)}
+.banner-change{position:absolute;z-index:2;top:14px;right:14px;border:1px solid #ffffff55;border-radius:999px;padding:11px 15px;background:#090b0dcc;color:#fff;font-size:12px;font-weight:800;backdrop-filter:blur(14px)}
+.avatar-wrap{position:relative;width:112px;height:112px;margin:-56px 0 16px 18px;z-index:3}
+.avatar-wrap img,.avatar-fallback{width:100%;height:100%;border-radius:50%;border:4px solid var(--edit-bg);object-fit:cover;background:#303844}
+.avatar-fallback{display:grid;place-items:center;font-size:38px;font-weight:900;color:#dce5ef}
+.avatar-change{position:absolute;right:0;bottom:0;width:37px;height:37px;border:3px solid var(--edit-bg);border-radius:50%;background:#f3f4f6;color:#15171b;font-size:18px}
+.fields{display:grid;gap:10px;margin-top:14px}
+.field{display:grid;grid-template-columns:minmax(105px, .8fr) minmax(0,1.2fr);gap:12px;align-items:center;padding:17px 15px;border:1px solid var(--edit-line);border-radius:16px;background:var(--edit-panel)}
+.field label{font-size:14px;color:#d5d8de}
+.field input,.field textarea{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:inherit;font-size:15px;text-align:right}
+.field input::placeholder,.field textarea::placeholder{color:#777f8b}
+.field textarea{resize:vertical;min-height:52px;text-align:right}
+.field input:focus,.field textarea:focus{color:#fff}
+.section-label{margin:27px 4px 10px;color:#858c97;font-size:13px;font-weight:750}
+.helper{margin:9px 4px 0;color:#8d96a3;font-size:11px;line-height:1.5}
+.range-row{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid var(--edit-line);border-radius:16px;background:var(--edit-panel)}
+.range-row input{width:100%;accent-color:var(--edit-blue)}
+.file-input{display:none}
+.status{min-height:20px;margin:13px 4px 0;color:#a9b4c2;font-size:12px;line-height:1.5}
+.bottom-save{width:100%;min-height:50px;margin-top:18px;border:0;border-radius:14px;background:var(--edit-blue);color:#071216;font-size:14px;font-weight:900}
+button:disabled{opacity:.55;cursor:wait}
+@media(max-width:480px){.editor{padding-left:14px;padding-right:14px}.editor-title{font-size:19px}.field{grid-template-columns:100px minmax(0,1fr);padding:15px 12px}.field label{font-size:13px}.field input,.field textarea{font-size:14px}.avatar-wrap{width:98px;height:98px;margin-top:-49px}.banner-stage{height:190px}}
+</style>
+</head>
+<body>
+<main class="editor">
+  <div class="editor-top"><button class="close" id="closeEditor" aria-label="Fechar" type="button">×</button><div class="editor-title">Editar perfil</div><button class="save" id="saveTop" type="button">Salvar</button></div>
+  <section class="banner-stage" id="bannerStage"><div class="banner-empty" id="bannerEmpty"></div><img id="bannerImage" alt="" hidden><button class="banner-change" id="changeBanner" type="button">Alterar plano de fundo</button></section>
+  <div class="avatar-wrap"><div class="avatar-fallback" id="avatarFallback">L</div><img id="avatarImage" alt="Foto do perfil" hidden><button class="avatar-change" id="changeAvatar" type="button" aria-label="Alterar foto">＋</button></div>
+  <div class="section-label">Informações do perfil</div>
+  <section class="fields">
+    <div class="field"><label for="displayName">Nome</label><input id="displayName" maxlength="60" placeholder="Seu nome"></div>
+    <div class="field"><label for="username">Nome de usuário</label><input id="username" maxlength="30" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="seuusuario"></div>
+  </section>
+  <div class="section-label">Informações básicas</div>
+  <section class="fields">
+    <div class="field"><label for="bio">Descrição</label><textarea id="bio" maxlength="160" placeholder="Conte um pouco sobre você"></textarea></div>
+  </section>
+  <div class="section-label">Enquadramento do banner</div>
+  <div class="range-row"><span>Posição</span><input id="bannerPosition" type="range" min="0" max="100" value="50"><strong id="positionValue">50%</strong></div>
+  <p class="helper">A imagem original será enviada sem ser redimensionada. O LinkStory ajusta apenas a área visível no perfil, preservando o arquivo original.</p>
+  <input class="file-input" id="bannerFile" type="file" accept="image/png,image/jpeg,image/webp,image/avif">
+  <input class="file-input" id="avatarFile" type="file" accept="image/png,image/jpeg,image/webp,image/avif">
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+  <button class="bottom-save" id="saveBottom" type="button">Salvar alterações</button>
+</main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script>
 <script>
 (async()=>{
- const $=id=>document.getElementById(id),db=linkstorySupabase;
- let user=null,profile=null,bannerUrl=null,position=50,selectedFile=null,removed=false;
- const status=message=>$('status').textContent=message;
- const applyPreview=()=>{$('bannerPreview').style.setProperty('--banner-position',position+'%');$('bannerPreview').style.backgroundImage=bannerUrl?'url("'+bannerUrl.replace(/["\\]/g,'')+'")':''};
- $('bannerFile').addEventListener('change',()=>{const file=$('bannerFile').files?.[0];if(!file)return;if(!file.type.startsWith('image/')){status('Escolha um arquivo de imagem.');$('bannerFile').value='';return}if(file.size>8*1024*1024){status('A imagem precisa ter até 8 MB.');$('bannerFile').value='';return}selectedFile=file;removed=false;bannerUrl=URL.createObjectURL(file);applyPreview();status('Prévia atualizada. Salve para aplicar no perfil.')});
- $('bannerPosition').addEventListener('input',()=>{position=Number($('bannerPosition').value);applyPreview()});
- $('removeBanner').addEventListener('click',()=>{bannerUrl=null;selectedFile=null;removed=true;$('bannerFile').value='';applyPreview();status('O banner será removido quando você salvar.')});
- $('saveBanner').addEventListener('click',async()=>{const button=$('saveBanner');button.disabled=true;button.textContent='Salvando…';status('');try{let nextUrl=profile.banner_url||null;if(selectedFile){const ext=(selectedFile.type.split('/')[1]||'jpg').replace('jpeg','jpg');const path='banners/'+user.id+'/banner-'+Date.now()+'.'+ext;const upload=await db.storage.from('linkstory-media').upload(path,selectedFile,{contentType:selectedFile.type,upsert:true});if(upload.error)throw upload.error;nextUrl=db.storage.from('linkstory-media').getPublicUrl(path).data.publicUrl}if(removed)nextUrl=null;const result=await db.from('profiles').update({banner_url:nextUrl,banner_position:position,updated_at:new Date().toISOString()}).eq('id',user.id).select('id,banner_url,banner_position').single();if(result.error)throw result.error;profile={...profile,...result.data};bannerUrl=profile.banner_url;selectedFile=null;removed=false;applyPreview();status('Personalização salva! Seu perfil já pode exibir o novo banner.')}catch(error){status(error.message||'Não foi possível salvar a personalização.')}finally{button.disabled=false;button.textContent='Salvar personalização'}});
- try{const session=await db.auth.getSession();user=session.data.session?.user;if(!user){location.href='login.html?return='+encodeURIComponent('personalizar-perfil.html');return}const result=await db.from('profiles').select('id,username,display_name,avatar_url,banner_url,banner_position').eq('id',user.id).single();if(result.error)throw result.error;profile=result.data;bannerUrl=profile.banner_url||null;position=Number.isFinite(profile.banner_position)?profile.banner_position:50;$('bannerPosition').value=String(position);$('namePreview').textContent=profile.display_name||profile.username||'Seu perfil';$('handlePreview').textContent='@'+(profile.username||'usuario');const av=$('avatarPreview');if(profile.avatar_url){const img=document.createElement('img');img.src=profile.avatar_url;img.alt='';av.replaceChildren(img)}else av.textContent=(profile.display_name||profile.username||'L').slice(0,1).toUpperCase();applyPreview()}catch(error){status(error.message||'Não foi possível carregar seu perfil.')}
+ const $=id=>document.getElementById(id),db=window.linkstorySupabase;
+ let user=null,profile=null,bannerFile=null,avatarFile=null,bannerUrl=null,avatarUrl=null,position=50;
+ const say=t=>$('status').textContent=t;
+ const ext=f=>(f.type.split('/')[1]||'jpg').replace('jpeg','jpg');
+ const previewBanner=()=>{const img=$('bannerImage');img.style.objectPosition=position+'% center';if(bannerUrl){img.src=bannerUrl;img.hidden=false;$('bannerEmpty').hidden=true}else{img.hidden=true;$('bannerEmpty').hidden=false}};
+ const previewAvatar=()=>{if(avatarUrl){$('avatarImage').src=avatarUrl;$('avatarImage').hidden=false;$('avatarFallback').hidden=true}else{$('avatarImage').hidden=true;$('avatarFallback').hidden=false;$('avatarFallback').textContent=(($('displayName').value||'L').trim()[0]||'L').toUpperCase()}};
+ $('changeBanner').onclick=()=>$('bannerFile').click();$('changeAvatar').onclick=()=>$('avatarFile').click();
+ $('bannerFile').onchange=()=>{const f=$('bannerFile').files?.[0];if(!f)return;if(f.size>8*1024*1024){say('O banner precisa ter até 8 MB.');return}bannerFile=f;bannerUrl=URL.createObjectURL(f);previewBanner();say('Novo banner selecionado. Salve para aplicar.')};
+ $('avatarFile').onchange=()=>{const f=$('avatarFile').files?.[0];if(!f)return;if(f.size>8*1024*1024){say('A foto precisa ter até 8 MB.');return}avatarFile=f;avatarUrl=URL.createObjectURL(f);previewAvatar();say('Nova foto selecionada. Salve para aplicar.')};
+ $('bannerPosition').oninput=()=>{position=Number($('bannerPosition').value);$('positionValue').textContent=position+'%';previewBanner()};
+ $('displayName').oninput=previewAvatar;
+ $('closeEditor').onclick=()=>{if(history.length>1)history.back();else location.href='profile.html'};
+ async function upload(file,folder){const path=folder+'/'+user.id+'/'+folder+'-'+Date.now()+'.'+ext(file);const result=await db.storage.from('linkstory-media').upload(path,file,{contentType:file.type,upsert:true});if(result.error)throw result.error;return db.storage.from('linkstory-media').getPublicUrl(path).data.publicUrl}
+ async function save(){const buttons=[$('saveTop'),$('saveBottom')];buttons.forEach(b=>{b.disabled=true;b.textContent='Salvando…'});say('');try{
+   const name=$('displayName').value.trim(),handle=$('username').value.trim().replace(/^@/,'').toLowerCase(),bio=$('bio').value.trim();
+   if(!name){throw new Error('Informe seu nome.')}
+   if(!/^[a-z0-9._]{3,30}$/.test(handle)){throw new Error('O @ deve ter de 3 a 30 caracteres: letras, números, ponto ou sublinhado.')}
+   let nextBanner=profile.banner_url||null,nextAvatar=profile.avatar_url||null;
+   if(bannerFile)nextBanner=await upload(bannerFile,'banners');
+   if(avatarFile)nextAvatar=await upload(avatarFile,'avatars');
+   const patch={display_name:name,username:handle,bio,banner_url:nextBanner,banner_position:position,avatar_url:nextAvatar,updated_at:new Date().toISOString()};
+   const result=await db.from('profiles').update(patch).eq('id',user.id).select('id,display_name,username,bio,banner_url,banner_position,avatar_url').single();
+   if(result.error)throw result.error;profile={...profile,...result.data};bannerUrl=profile.banner_url;avatarUrl=profile.avatar_url;bannerFile=null;avatarFile=null;previewBanner();previewAvatar();say('Perfil atualizado com sucesso!');setTimeout(()=>{location.href='profile.html'},650);
+ }catch(e){say(e.message||'Não foi possível salvar as alterações.')}finally{buttons.forEach((b,i)=>{b.disabled=false;b.textContent=i?'Salvar alterações':'Salvar'})}}
+ $('saveTop').onclick=save;$('saveBottom').onclick=save;
+ try{const session=await db.auth.getSession();user=session.data.session?.user;if(!user){location.href='login.html?return='+encodeURIComponent('personalizar-perfil.html');return}
+  const result=await db.from('profiles').select('id,username,display_name,bio,avatar_url,banner_url,banner_position').eq('id',user.id).single();if(result.error)throw result.error;profile=result.data;
+  $('displayName').value=profile.display_name||'';$('username').value=profile.username||'';$('bio').value=profile.bio||'';
+  bannerUrl=profile.banner_url||null;avatarUrl=profile.avatar_url||null;position=Number.isFinite(profile.banner_position)?profile.banner_position:50;$('bannerPosition').value=String(position);$('positionValue').textContent=position+'%';previewBanner();previewAvatar();
+ }catch(e){say(e.message||'Não foi possível carregar os dados do perfil.')}
 })();
-</script></body></html>
+</script>
+</body></html>
