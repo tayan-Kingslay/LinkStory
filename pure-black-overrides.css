@@ -1,0 +1,16 @@
+/* PURE BLACK dark theme */
+html[data-ls-theme="dark"],html[data-ls-theme="dark"] body,html[data-ls-theme="dark"] body:has(.conversation),html[data-ls-theme="dark"] body:has(.profile),html[data-ls-theme="dark"] body:has(.post){background:#000!important;background-image:none!important;color:#f5f5f5!important}
+html[data-ls-theme="dark"] body *{border-color:#262626!important}
+html[data-ls-theme="dark"] body h1,html[data-ls-theme="dark"] body h2,html[data-ls-theme="dark"] body h3,html[data-ls-theme="dark"] body h4,html[data-ls-theme="dark"] body h5,html[data-ls-theme="dark"] body h6,html[data-ls-theme="dark"] body strong,html[data-ls-theme="dark"] body label{color:#f5f5f5!important}
+html[data-ls-theme="dark"] body p,html[data-ls-theme="dark"] body small,html[data-ls-theme="dark"] body .muted{color:#b8b8b8!important}
+html[data-ls-theme="dark"] body input,html[data-ls-theme="dark"] body textarea,html[data-ls-theme="dark"] body select{background:#0b0b0b!important;color:#f5f5f5!important;border-color:#333!important}
+html[data-ls-theme="dark"] body .topbar,html[data-ls-theme="dark"] body .top,html[data-ls-theme="dark"] body .header,html[data-ls-theme="dark"] body .tabs{background:#050505!important}
+html[data-ls-theme="dark"] body .list,html[data-ls-theme="dark"] body .conversation,html[data-ls-theme="dark"] body .request,html[data-ls-theme="dark"] body .empty,html[data-ls-theme="dark"] body .profile,html[data-ls-theme="dark"] body .section,html[data-ls-theme="dark"] body .account-pill,html[data-ls-theme="dark"] body .work,html[data-ls-theme="dark"] body .post,html[data-ls-theme="dark"] body .composer,html[data-ls-theme="dark"] body .loading,html[data-ls-theme="dark"] body .card,html[data-ls-theme="dark"] body .feature{background:#080808!important;color:#f5f5f5!important;border-color:#262626!important;box-shadow:none!important}
+html[data-ls-theme="dark"] body .conversation:active,html[data-ls-theme="dark"] body .tab,html[data-ls-theme="dark"] body .compose-open,html[data-ls-theme="dark"] body .chip,html[data-ls-theme="dark"] body .action,html[data-ls-theme="dark"] body .profile-action{background:#111!important;color:#eee!important;border-color:#303030!important}
+html[data-ls-theme="dark"] body .tab.active{background:#174b7d!important;color:#fff!important;border-color:#2878bd!important}
+html[data-ls-theme="dark"] body dialog,html[data-ls-theme="dark"] body .menu-dialog,html[data-ls-theme="dark"] body #menuDialog,html[data-ls-theme="dark"] body .ls-menu-dialog,html[data-ls-theme="dark"] body #lsMenu{background:#050505!important;color:#f5f5f5!important;border-color:#292929!important}
+html[data-ls-theme="dark"] #lsBottomNav{background:#000!important;border-color:#262626!important;box-shadow:0 -5px 22px rgba(0,0,0,.55)!important}
+html[data-ls-theme="dark"] #lsBottomNav a{color:#aaa!important}html[data-ls-theme="dark"] #lsBottomNav a.active{color:#69b2ff!important}
+html[data-ls-theme="dark"] body .empty-list,html[data-ls-theme="dark"] body .empty-state{background:#080808!important;color:#bbb!important;border-color:#262626!important}
+html[data-ls-theme="dark"] body .menu-list a,html[data-ls-theme="dark"] body .ls-menu-links a{background:#080808!important;color:#f5f5f5!important;border-color:#262626!important}
+html[data-ls-theme="dark"] body .ey,html[data-ls-theme="dark"] body .eyebrow{color:#9bcaff!important}
