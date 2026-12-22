@@ -559,4 +559,38 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
   }
 
   if(!document.getElementById('lsUnreadBadgesScript')){const s=document.createElement('script');s.id='lsUnreadBadgesScript';s.src='at4-notification-badges.js?v=1';document.body.appendChild(s)}
+  /* PURE BLACK final pass: precisa entrar depois dos estilos legados e inline do perfil. */
+  if(localStorage.getItem('linkstory-theme')==='dark'&&!document.getElementById('lsPureBlackFinal')){
+    const finalBlack=document.createElement('style');
+    finalBlack.id='lsPureBlackFinal';
+    finalBlack.textContent=`
+      html[data-ls-theme="dark"] body,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection){background:#000!important;color:#f2f4f7!important}
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-reordered,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) #myPhotosSection,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content-tabs,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-tab-content,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .empty-state,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .empty-list,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-empty{background:#000!important;background-image:none!important;color:#f2f4f7!important;border-color:#242424!important;box-shadow:none!important}
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content-tabs button,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content-tabs a,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-tab{background:#080808!important;color:#aeb8c5!important;border-color:#242424!important}
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content-tabs .active,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-tab.active{background:#151515!important;color:#8fc2ff!important;border-color:#333!important}
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile h1,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile h2,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile strong,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content strong{color:#f2f4f7!important}
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile p,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile small,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile .muted,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content p{color:#aeb8c5!important}
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) #lsBottomNav{background:#050505!important;border-color:#242424!important}
+    `;
+    (document.body||document.documentElement).appendChild(finalBlack);
+  }
+
 })();
