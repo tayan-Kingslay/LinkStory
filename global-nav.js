@@ -700,37 +700,49 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
     (document.body||document.documentElement).appendChild(finalBlack);
   }
 
-  /* Pra você / Feed: a mesma superfície PURE BLACK do perfil, sem azul-marinho. */
-  if(localStorage.getItem('linkstory-theme')==='dark'&&!document.getElementById('lsPureBlackFeed')){
-    const feedBlack=document.createElement('style');
-    feedBlack.id='lsPureBlackFeed';
-    feedBlack.textContent=`
-      html[data-ls-theme="dark"] body:has(.post){
-        background:#000!important;background-image:none!important;color:#f2f4f7!important;
-      }
-      html[data-ls-theme="dark"] body:has(.post) :is(.topbar,.tabs,.post,.composer,.empty,.loading,.section,.feed,.feed-list,.feed-content,.compose-box,.post-card,.post-content,.post-body,.idea-card,.suggestion-card){
-        background:#000!important;background-color:#000!important;background-image:none!important;
-        color:#f2f4f7!important;box-shadow:none!important;
-        border-color:rgba(220,232,248,.24)!important;
-      }
-      html[data-ls-theme="dark"] body:has(.post) :is(.tab,.tab.active,.compose-open,.chip,.action,.field,.field input,.field textarea,.field select,dialog){
-        background:#000!important;background-color:#000!important;background-image:none!important;
-        color:#e8edf4!important;border-color:rgba(220,232,248,.26)!important;
-        box-shadow:none!important;
-      }
-      html[data-ls-theme="dark"] body:has(.post) :is(.tab.active,.topbar a.active,[aria-selected="true"]){
-        color:#8fc5ff!important;border-color:rgba(143,197,255,.5)!important;
-      }
-      html[data-ls-theme="dark"] body:has(.post) :is(h1,h2,h3,h4,strong,b,label,.body,.idea-title,.post-head strong){
-        color:#f2f4f7!important;
-      }
-      html[data-ls-theme="dark"] body:has(.post) :is(p,small,.muted,.post-stats,.author small,.description,.meta,.time){
-        color:#b9c3d0!important;
-      }
-      html[data-ls-theme="dark"] body:has(.post) :is(input,textarea,select)::placeholder{color:#929eae!important}
-      html[data-ls-theme="dark"] body:has(.post) :is(img,video,svg,canvas){background-color:transparent!important}
-    `;
-    (document.head||document.documentElement).appendChild(feedBlack);
-  }
+
+  /* PURE BLACK global: remove superfícies azuladas e padroniza texto e controles. */
+  const pureBlack=document.createElement('style');
+  pureBlack.id='lsPureBlackGlobalFinal';
+  pureBlack.textContent=`
+    html[data-ls-theme="dark"],html[data-ls-theme="dark"] body{
+      background:#000!important;background-color:#000!important;background-image:none!important;color:#fff!important;
+    }
+    html[data-ls-theme="dark"] body :where(*){
+      color:#fff!important;border-color:rgba(235,242,250,.25)!important;
+    }
+    html[data-ls-theme="dark"] body :where(*):not(img):not(video):not(canvas):not(svg):not(path):not(.ls-bottom-nav):not(.ls-bottom-nav *){
+      background-image:none!important;
+    }
+    html[data-ls-theme="dark"] body :where(main,section,article,header,footer,nav,aside,div,form,fieldset,details,summary,ul,ol,li){
+      background-color:#000!important;
+    }
+    html[data-ls-theme="dark"] body :where(p,span,small,strong,b,em,i,label,h1,h2,h3,h4,h5,h6,a,time){
+      color:#fff!important;
+    }
+    html[data-ls-theme="dark"] body :where(button,[role="button"],input,textarea,select,.btn,.button,.chip,.tab,.action-link){
+      color:#fff!important;background:rgba(0,0,0,.42)!important;
+      border:1px solid rgba(235,242,250,.48)!important;border-radius:999px!important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important;
+      -webkit-backdrop-filter:blur(16px) saturate(125%)!important;
+      backdrop-filter:blur(16px) saturate(125%)!important;
+    }
+    html[data-ls-theme="dark"] body :where(button,[role="button"],.btn,.button){
+      padding-inline:1.15em!important;
+    }
+    html[data-ls-theme="dark"] body :where(input,textarea,select){
+      background:rgba(0,0,0,.55)!important;color:#fff!important;
+    }
+    html[data-ls-theme="dark"] body :where(input,textarea)::placeholder{color:rgba(255,255,255,.68)!important}
+    html[data-ls-theme="dark"] body :where(img,video,canvas){background-color:transparent!important}
+    html[data-ls-theme="dark"] body :where(.ls-bottom-nav,.ls-bottom-nav *){
+      background-color:#000!important;color:#fff!important;
+    }
+    html[data-ls-theme="dark"] body :where(.active,[aria-selected="true"],[aria-current="page"]){
+      color:#fff!important;border-color:rgba(255,255,255,.52)!important;
+    }
+  `;
+  (document.head||document.documentElement).appendChild(pureBlack);
+
 
 })();
