@@ -559,6 +559,58 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
   }
 
   if(!document.getElementById('lsUnreadBadgesScript')){const s=document.createElement('script');s.id='lsUnreadBadgesScript';s.src='at4-notification-badges.js?v=1';document.body.appendChild(s)}
+
+  /* PURE BLACK global: mesma linguagem visual em todas as páginas do LinkStory. */
+  if(localStorage.getItem('linkstory-theme')==='dark'&&!document.getElementById('lsPureBlackSiteWide')){
+    const siteBlack=document.createElement('style');
+    siteBlack.id='lsPureBlackSiteWide';
+    siteBlack.textContent=`
+      html[data-ls-theme="dark"],html[data-ls-theme="dark"] body{
+        background:#000!important;background-image:none!important;color:#f2f2f2!important;
+      }
+      html[data-ls-theme="dark"] body *{
+        border-color:rgba(255,255,255,.13)!important;
+      }
+      html[data-ls-theme="dark"] body *:not(img):not(video):not(svg):not(path):not(canvas):not(iframe):not(.profile-banner):not(.banner):not(.cover):not(.book-cover):not(.post-media):not(.media):not(.avatar):not(.avatar img):not(.logo img):not(.brand img):not(.footer-logo img){
+        background-color:#000!important;
+        background-image:none!important;
+        box-shadow:none!important;
+      }
+      html[data-ls-theme="dark"] body :is(main,header,footer,nav,section,article,aside,form,dialog,.container,.wrap,.wrapper,.content,.page,.page-content,.layout,.panel,.card,.surface,.section,.profile,.profile-reordered,.profile-content-panel,.profile-content-tabs,.profile-actions,.post,.composer,.work,.empty,.empty-state,.empty-list,.list,.conversation,.request,.tabs,.tab,.topbar,.header,.modal,.modal-content,.settings,.settings-card,.settings-panel,.reader,.reader-page,.studio,.explore,.feed,.messages,.library){
+        background:#000!important;background-image:none!important;color:#f2f2f2!important;
+        border-color:rgba(255,255,255,.13)!important;box-shadow:none!important;
+      }
+      html[data-ls-theme="dark"] body :is(h1,h2,h3,h4,h5,h6,strong,b,label,legend,th){color:#f4f4f4!important}
+      html[data-ls-theme="dark"] body :is(p,small,.muted,.ey,.eyebrow,.description,.subtitle,.helper,.hint,.meta,.time,.preview){color:#bdbdbd!important}
+      html[data-ls-theme="dark"] body :is(input,textarea,select){
+        background:#000!important;color:#f2f2f2!important;border:1px solid rgba(255,255,255,.18)!important;
+        box-shadow:none!important;
+      }
+      html[data-ls-theme="dark"] body :is(input,textarea)::placeholder{color:#888!important;opacity:1}
+      html[data-ls-theme="dark"] body :is(button,.btn,.button,.profile-action,.action,.chip,.tab,.compose-open){
+        background:#000!important;color:#f2f2f2!important;border-color:rgba(255,255,255,.16)!important;
+        box-shadow:none!important;
+      }
+      html[data-ls-theme="dark"] body :is(button,.btn,.button,.profile-action,.action,.chip,.tab,.compose-open):is(.active,[aria-selected="true"],[aria-current="page"]){
+        color:#80baff!important;border-color:rgba(255,255,255,.2)!important;
+      }
+      html[data-ls-theme="dark"] body :is(a,.link){color:inherit}
+      html[data-ls-theme="dark"] #lsBottomNav{
+        background:#000!important;border:1px solid rgba(255,255,255,.14)!important;
+        box-shadow:none!important;
+      }
+      html[data-ls-theme="dark"] #lsBottomNav a{color:#bdbdbd!important}
+      html[data-ls-theme="dark"] #lsBottomNav a.active{color:#80baff!important;background:#000!important}
+      html[data-ls-theme="dark"] body :is(.profile-banner,.banner,.cover,.book-cover,.post-media,.media,.avatar,.hero){
+        background-color:transparent!important;
+      }
+      html[data-ls-theme="dark"] body img,html[data-ls-theme="dark"] body video{
+        background-color:transparent!important;
+      }
+    `;
+    (document.head||document.documentElement).appendChild(siteBlack);
+  }
+
   /* PURE BLACK final pass: precisa entrar depois dos estilos legados e inline do perfil. */
   if(localStorage.getItem('linkstory-theme')==='dark'&&!document.getElementById('lsPureBlackFinal')){
     const finalBlack=document.createElement('style');
