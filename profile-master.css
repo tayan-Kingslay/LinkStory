@@ -1,0 +1,37 @@
+/* LinkStory — Perfil Mestre
+   Camada compartilhada de tokens para a página dinâmica de perfis.
+   Dados individuais (nome, avatar, banner, posts e contagens) permanecem no perfil de cada conta.
+   Alterações visuais comuns devem ser feitas aqui, não em cópias por usuário.
+*/
+:root {
+  --ls-profile-page: #ffffff;
+  --ls-profile-surface: #ffffff;
+  --ls-profile-text: #17263a;
+  --ls-profile-muted: #66788d;
+  --ls-profile-border: rgba(23, 38, 58, .12);
+  --ls-profile-accent: #0b72e7;
+}
+html[data-ls-theme="dark"] {
+  color-scheme: dark;
+  --ls-profile-page: #000000;
+  --ls-profile-surface: #000000;
+  --ls-profile-text: #f4f4f4;
+  --ls-profile-muted: #b5b5b5;
+  --ls-profile-border: rgba(255, 255, 255, .16);
+  --ls-profile-accent: #0b72e7;
+}
+/* Aplicação dos tokens somente à página compartilhada de perfil. */
+body:has(#myPhotosSection),
+body:has(#profilePhotosSection) {
+  --ls-page: var(--ls-profile-page);
+  --ls-surface: var(--ls-profile-surface);
+  --ls-text: var(--ls-profile-text);
+  --ls-muted: var(--ls-profile-muted);
+  --ls-line: var(--ls-profile-border);
+  --ls-blue: var(--ls-profile-accent);
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection),
+html[data-ls-theme="dark"] body:has(#profilePhotosSection) {
+  background: var(--ls-profile-page);
+  color: var(--ls-profile-text);
+}
