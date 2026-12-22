@@ -405,6 +405,41 @@ html[data-ls-theme="dark"] body:has(#myPhotosSection) #myPhotosEmpty{background:
 body:has(#myPhotosSection) .profile.profile-reordered{border-radius:0!important}
 body:has(#myPhotosSection) .profile.profile-reordered>.profile-banner{border-radius:0!important}
 </style>
+
+<style id="at4-profile-universal-theme-final">
+/* Todos os perfis seguem o tema global: preto no escuro, branco no claro. */
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered>.social-inline{
+ background:#000!important;background-color:#000!important;background-image:none!important;
+ border-color:rgba(220,232,248,.20)!important;box-shadow:none!important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered>.profile-banner{
+ background-color:#000!important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered>.profile-banner::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(to bottom,rgba(0,0,0,0) 35%,rgba(0,0,0,.42) 68%,#000 100%);
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered .social-inline-count{
+ background:transparent!important;border-color:rgba(220,232,248,.18)!important;
+ box-shadow:none!important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered #handle,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered .profile-bio,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered .social-inline-count span{
+ color:#b9c7d8!important;
+}
+html:not([data-ls-theme="dark"]) body:has(#myPhotosSection) .profile.profile-reordered{
+ background:#fff!important;background-color:#fff!important;
+}
+html:not([data-ls-theme="dark"]) body:has(#myPhotosSection) .profile.profile-reordered>.profile-banner{
+ background-color:#fff!important;
+}
+html:not([data-ls-theme="dark"]) body:has(#myPhotosSection) .profile.profile-reordered>.profile-banner::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(to bottom,rgba(255,255,255,0) 35%,rgba(255,255,255,.42) 68%,#fff 100%);
+}
+</style>
 </head><body><main><section class="profile profile-reordered"><div class="profile-banner" id="profileBanner" aria-hidden="true"></div><div class="avatar" id="profileAvatar"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4"><circle cx="50" cy="34" r="13"/><path d="M24 82c3-20 14-30 26-30s23 10 26 30"/><circle cx="50" cy="50" r="46"/></svg></div><div class="profile-identity"><span class="ey">LINKSTORY · PERFIL</span><h1 id="name">Perfil</h1><div class="muted" id="handle">Entre para ver suas obras.</div></div><div class="social-inline" aria-label="Seguidores e seguindo"><button type="button" id="openMyFollowers" class="social-inline-count"><strong id="myFollowersCount">—</strong><span>seguidores</span></button><button type="button" id="openMyFollowing" class="social-inline-count"><strong id="myFollowingCount">—</strong><span>seguindo</span></button></div><div class="muted profile-bio" id="bio"></div></section>
 <nav class="profile-content-tabs" aria-label="Publicações do perfil"><button type="button" class="profile-content-tab active" data-content-tab="photos" aria-selected="true">Fotos</button><button type="button" class="profile-content-tab" data-content-tab="videos" aria-selected="false">Vídeos</button><button type="button" class="profile-content-tab" data-content-tab="mangas" aria-selected="false">Mangás</button></nav>
 
