@@ -611,6 +611,61 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
     (document.head||document.documentElement).appendChild(siteBlack);
   }
 
+
+  /* Ajuste fino final: preto uniforme, vidro discreto e estados ativos sem blocos azuis/verdes. */
+  if(localStorage.getItem('linkstory-theme')==='dark'&&!document.getElementById('lsPureBlackGlassFinish')){
+    const glass=document.createElement('style');
+    glass.id='lsPureBlackGlassFinish';
+    glass.textContent=`
+      html[data-ls-theme="dark"] body,
+      html[data-ls-theme="dark"] body :is(main,header,footer,nav,section,article,aside,form,dialog),
+      html[data-ls-theme="dark"] body :is([class*="card"],[class*="panel"],[class*="composer"],[class*="post"],[class*="feed"],[class*="conversation"],[class*="message"],[class*="empty"],[class*="tabs"],[class*="tab"],[class*="profile"],[class*="suggestion"],[class*="prompt"],[class*="editor"],[class*="modal"],[class*="container"]){
+        background-color:#000!important;
+        background-image:none!important;
+        color:#f2f4f7!important;
+        box-shadow:none!important;
+      }
+      html[data-ls-theme="dark"] body :is(main,header,footer,nav,section,article,aside,form,dialog,[class*="card"],[class*="panel"],[class*="composer"],[class*="post"],[class*="feed"],[class*="conversation"],[class*="message"],[class*="empty"],[class*="tabs"],[class*="tab"],[class*="profile"],[class*="suggestion"],[class*="prompt"],[class*="editor"],[class*="modal"]){
+        border-color:rgba(210,225,245,.22)!important;
+      }
+      html[data-ls-theme="dark"] body :is(button,a,[role="tab"],[role="button"],.active,[aria-selected="true"],[aria-current="page"]){
+        background-color:#000!important;
+        box-shadow:none!important;
+      }
+      html[data-ls-theme="dark"] body :is(button.active,a.active,[role="tab"][aria-selected="true"],[aria-current="page"],.active[role="button"]){
+        color:#8fc5ff!important;
+        border-color:rgba(170,205,245,.32)!important;
+      }
+      html[data-ls-theme="dark"] body :is([class*="primary"],[class*="principal"],[class*="inbox"],[class*="message-tab"],[class*="tab-active"]){
+        background-color:#000!important;
+        color:#dce7f4!important;
+        border-color:rgba(210,225,245,.24)!important;
+      }
+      html[data-ls-theme="dark"] body :is(h1,h2,h3,h4,h5,h6,strong,b,label,legend){
+        color:#f3f5f8!important;
+      }
+      html[data-ls-theme="dark"] body :is(p,small,.muted,.ey,.eyebrow,.description,.subtitle,.helper,.hint,.meta,.time){
+        color:#b9c3d0!important;
+      }
+      html[data-ls-theme="dark"] #lsBottomNav,
+      html[data-ls-theme="dark"] #lsBottomNav a,
+      html[data-ls-theme="dark"] #lsBottomNav a.active{
+        background:#000!important;
+        border-color:rgba(210,225,245,.22)!important;
+        box-shadow:none!important;
+      }
+      html[data-ls-theme="dark"] body :is(img,video,svg,canvas,iframe){
+        background-color:transparent!important;
+      }
+      html[data-ls-theme="dark"] body :is(input,textarea,select){
+        background:#000!important;color:#f2f4f7!important;
+        border:1px solid rgba(210,225,245,.28)!important;
+      }
+      html[data-ls-theme="dark"] body :is(input,textarea)::placeholder{color:#929eae!important}
+    `;
+    (document.head||document.documentElement).appendChild(glass);
+  }
+
   /* PURE BLACK final pass: precisa entrar depois dos estilos legados e inline do perfil. */
   if(localStorage.getItem('linkstory-theme')==='dark'&&!document.getElementById('lsPureBlackFinal')){
     const finalBlack=document.createElement('style');
