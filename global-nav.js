@@ -700,4 +700,37 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
     (document.body||document.documentElement).appendChild(finalBlack);
   }
 
+  /* Pra você / Feed: a mesma superfície PURE BLACK do perfil, sem azul-marinho. */
+  if(localStorage.getItem('linkstory-theme')==='dark'&&!document.getElementById('lsPureBlackFeed')){
+    const feedBlack=document.createElement('style');
+    feedBlack.id='lsPureBlackFeed';
+    feedBlack.textContent=`
+      html[data-ls-theme="dark"] body:has(.post){
+        background:#000!important;background-image:none!important;color:#f2f4f7!important;
+      }
+      html[data-ls-theme="dark"] body:has(.post) :is(.topbar,.tabs,.post,.composer,.empty,.loading,.section,.feed,.feed-list,.feed-content,.compose-box,.post-card,.post-content,.post-body,.idea-card,.suggestion-card){
+        background:#000!important;background-color:#000!important;background-image:none!important;
+        color:#f2f4f7!important;box-shadow:none!important;
+        border-color:rgba(220,232,248,.24)!important;
+      }
+      html[data-ls-theme="dark"] body:has(.post) :is(.tab,.tab.active,.compose-open,.chip,.action,.field,.field input,.field textarea,.field select,dialog){
+        background:#000!important;background-color:#000!important;background-image:none!important;
+        color:#e8edf4!important;border-color:rgba(220,232,248,.26)!important;
+        box-shadow:none!important;
+      }
+      html[data-ls-theme="dark"] body:has(.post) :is(.tab.active,.topbar a.active,[aria-selected="true"]){
+        color:#8fc5ff!important;border-color:rgba(143,197,255,.5)!important;
+      }
+      html[data-ls-theme="dark"] body:has(.post) :is(h1,h2,h3,h4,strong,b,label,.body,.idea-title,.post-head strong){
+        color:#f2f4f7!important;
+      }
+      html[data-ls-theme="dark"] body:has(.post) :is(p,small,.muted,.post-stats,.author small,.description,.meta,.time){
+        color:#b9c3d0!important;
+      }
+      html[data-ls-theme="dark"] body:has(.post) :is(input,textarea,select)::placeholder{color:#929eae!important}
+      html[data-ls-theme="dark"] body:has(.post) :is(img,video,svg,canvas){background-color:transparent!important}
+    `;
+    (document.head||document.documentElement).appendChild(feedBlack);
+  }
+
 })();
