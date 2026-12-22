@@ -39,6 +39,10 @@
     const unifiedNavStyle=document.createElement('link');unifiedNavStyle.rel='stylesheet';unifiedNavStyle.href='at4-global-navigation.css?v=1';document.head.appendChild(unifiedNavStyle);
   }
 
+  const pureBlackStylesheet=document.createElement('link');
+  pureBlackStylesheet.rel='stylesheet';pureBlackStylesheet.href='pure-black-overrides.css?v=1';
+  if(!document.querySelector('link[href^="pure-black-overrides.css"]'))document.head.appendChild(pureBlackStylesheet);
+
   const mobileStylesheet=document.createElement('link');
   mobileStylesheet.rel='stylesheet';mobileStylesheet.href='mobile.css?v=4';
   if(!document.querySelector('link[href^="mobile.css"]'))document.head.appendChild(mobileStylesheet);
