@@ -1,37 +1,65 @@
-/* LinkStory — Perfil Mestre
-   Camada compartilhada de tokens para a página dinâmica de perfis.
-   Dados individuais (nome, avatar, banner, posts e contagens) permanecem no perfil de cada conta.
-   Alterações visuais comuns devem ser feitas aqui, não em cópias por usuário.
+/* LinkStory — PERFIL MESTRE
+   Fonte única dos tokens visuais compartilhados entre o perfil do titular
+   (profile.html) e os perfis públicos (public-profile.html).
+   Não contém dados de usuário nem altera autenticação, consultas, posts ou permissões.
+   Para mudar uma cor/contorno comum dos perfis, alterar primeiro este arquivo.
 */
 :root {
   --ls-profile-page: #ffffff;
   --ls-profile-surface: #ffffff;
+  --ls-profile-surface-soft: #f7f9fc;
   --ls-profile-text: #17263a;
   --ls-profile-muted: #66788d;
   --ls-profile-border: rgba(23, 38, 58, .12);
   --ls-profile-accent: #0b72e7;
+  --ls-profile-radius: 18px;
 }
 html[data-ls-theme="dark"] {
   color-scheme: dark;
   --ls-profile-page: #000000;
   --ls-profile-surface: #000000;
+  --ls-profile-surface-soft: #080808;
   --ls-profile-text: #f4f4f4;
   --ls-profile-muted: #b5b5b5;
   --ls-profile-border: rgba(255, 255, 255, .16);
   --ls-profile-accent: #0b72e7;
 }
-/* Aplicação dos tokens somente à página compartilhada de perfil. */
+
+/* Os dois documentos são modelos dinâmicos: os dados pessoais continuam individuais. */
 body:has(#myPhotosSection),
 body:has(#profilePhotosSection) {
-  --ls-page: var(--ls-profile-page);
-  --ls-surface: var(--ls-profile-surface);
-  --ls-text: var(--ls-profile-text);
-  --ls-muted: var(--ls-profile-muted);
-  --ls-line: var(--ls-profile-border);
-  --ls-blue: var(--ls-profile-accent);
+  --profile-ink: var(--ls-profile-text);
+  --profile-muted: var(--ls-profile-muted);
+  --profile-line: var(--ls-profile-border);
+  --profile-blue: var(--ls-profile-accent);
+  color: var(--ls-profile-text);
+  background: var(--ls-profile-page);
 }
 html[data-ls-theme="dark"] body:has(#myPhotosSection),
 html[data-ls-theme="dark"] body:has(#profilePhotosSection) {
-  background: var(--ls-profile-page);
+  background: var(--ls-profile-page) !important;
+  color: var(--ls-profile-text) !important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) :is(.top, header, .profile, .hero, .bio-card, .profile-content-panel, .profile-tab-panel, .profile-content-tabs, .profile-media-tabs),
+html[data-ls-theme="dark"] body:has(#profilePhotosSection) :is(.top, header, .profile, .hero, .bio-card, .profile-content-panel, .profile-tab-panel, .profile-content-tabs, .profile-media-tabs) {
+  background-color: var(--ls-profile-surface) !important;
+  color: var(--ls-profile-text) !important;
+  border-color: var(--ls-profile-border) !important;
+  box-shadow: none !important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) :is(h1,h2,h3,p,small,strong,span,label,.muted,.handle,.ey,.profile-identity,.identity,.bio),
+html[data-ls-theme="dark"] body:has(#profilePhotosSection) :is(h1,h2,h3,p,small,strong,span,label,.muted,.handle,.ey,.profile-identity,.identity,.bio) {
   color: var(--ls-profile-text);
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) :is(.muted,.handle,small,.ey),
+html[data-ls-theme="dark"] body:has(#profilePhotosSection) :is(.muted,.handle,small,.ey) {
+  color: var(--ls-profile-muted) !important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) :is(.profile-action,.follow-button,.profile-content-tab,.profile-tab,.more,.post-menu-btn),
+html[data-ls-theme="dark"] body:has(#profilePhotosSection) :is(.profile-action,.follow-button,.profile-content-tab,.profile-tab,.more,.post-menu-btn) {
+  border-color: var(--ls-profile-border) !important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) :is(.profile-banner img,.avatar img,.profile-photo-grid img,.profile-video-grid video),
+html[data-ls-theme="dark"] body:has(#profilePhotosSection) :is(.profile-banner img,.avatar img,.profile-photo-grid img,.profile-video-grid video) {
+  filter: none !important;
 }
