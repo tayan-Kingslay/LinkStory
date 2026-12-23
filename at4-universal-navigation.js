@@ -58,7 +58,10 @@
   if(!document.querySelector('link[href^="at4-global-visual.css"]')){
     const visualLink=document.createElement('link');visualLink.rel='stylesheet';visualLink.href=visualHref;document.head.appendChild(visualLink);
   }
-  const cssHref='at4-global-navigation.css?v=1';
+  if(!document.querySelector('link[href^="pure-black-overrides.css"]')){
+    const themeLink=document.createElement('link');themeLink.rel='stylesheet';themeLink.href='pure-black-overrides.css?v=2';document.head.appendChild(themeLink);
+  }
+  const cssHref='at4-global-navigation.css?v=2';
   if(!document.querySelector('link[href^="at4-global-navigation.css"]')){
     const link=document.createElement('link');link.rel='stylesheet';link.href=cssHref;document.head.appendChild(link);
   }
@@ -74,6 +77,23 @@
       <a href="profile.html" class="${active==='profile'?'active':''}"><span class="ls-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg></span><span>Perfil</span></a>`;
     document.body.appendChild(nav);
   }
+
+  /* Desktop: persistent vertical navigation, independent from the mobile dock. */
+  if(!document.getElementById('lsDesktopNav')){
+    const desktop=document.createElement('nav');
+    desktop.id='lsDesktopNav';
+    desktop.setAttribute('aria-label','Navegação do LinkStory');
+    desktop.innerHTML=`
+      <a href="index.html" class="${active==='home'?'active':''}"><span class="lsd-icon">⌂</span><span>Início</span></a>
+      <a href="fy.html" class="${active==='fy'?'active':''}"><span class="lsd-icon">✦</span><span>Pra você</span></a>
+      <a href="messages.html" class="${active==='messages'?'active':''}"><span class="lsd-icon">▤</span><span>Mensagens</span></a>
+      <a href="library.html" class="${active==='library'?'active':''}"><span class="lsd-icon">▣</span><span>Biblioteca</span></a>
+      <a href="profile.html" class="${active==='profile'?'active':''}"><span class="lsd-icon">◎</span><span>Perfil</span></a>
+      <a href="studio.html"><span class="lsd-icon">✎</span><span>Meu Estúdio</span></a>
+    `;
+    document.body.appendChild(desktop);
+  }
+
   document.body.classList.add('ls-has-global-dock');
   const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!reduced&&!document.documentElement.classList.contains('ls-page-transition')){

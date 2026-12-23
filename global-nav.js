@@ -39,6 +39,10 @@
     const unifiedNavStyle=document.createElement('link');unifiedNavStyle.rel='stylesheet';unifiedNavStyle.href='at4-global-navigation.css?v=1';document.head.appendChild(unifiedNavStyle);
   }
 
+  const pureBlackStylesheet=document.createElement('link');
+  pureBlackStylesheet.rel='stylesheet';pureBlackStylesheet.href='pure-black-overrides.css?v=1';
+  if(!document.querySelector('link[href^="pure-black-overrides.css"]'))document.head.appendChild(pureBlackStylesheet);
+
   const mobileStylesheet=document.createElement('link');
   mobileStylesheet.rel='stylesheet';mobileStylesheet.href='mobile.css?v=4';
   if(!document.querySelector('link[href^="mobile.css"]'))document.head.appendChild(mobileStylesheet);
@@ -555,4 +559,190 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
   }
 
   if(!document.getElementById('lsUnreadBadgesScript')){const s=document.createElement('script');s.id='lsUnreadBadgesScript';s.src='at4-notification-badges.js?v=1';document.body.appendChild(s)}
+
+  /* PURE BLACK global: mesma linguagem visual em todas as páginas do LinkStory. */
+  if(localStorage.getItem('linkstory-theme')==='dark'&&!document.getElementById('lsPureBlackSiteWide')){
+    const siteBlack=document.createElement('style');
+    siteBlack.id='lsPureBlackSiteWide';
+    siteBlack.textContent=`
+      html[data-ls-theme="dark"],html[data-ls-theme="dark"] body{
+        background:#000!important;background-image:none!important;color:#f2f2f2!important;
+      }
+      html[data-ls-theme="dark"] body *{
+        border-color:rgba(255,255,255,.13)!important;
+      }
+      html[data-ls-theme="dark"] body *:not(img):not(video):not(svg):not(path):not(canvas):not(iframe):not(.profile-banner):not(.banner):not(.cover):not(.book-cover):not(.post-media):not(.media):not(.avatar):not(.avatar img):not(.logo img):not(.brand img):not(.footer-logo img){
+        background-color:#000!important;
+        background-image:none!important;
+        box-shadow:none!important;
+      }
+      html[data-ls-theme="dark"] body :is(main,header,footer,nav,section,article,aside,form,dialog,.container,.wrap,.wrapper,.content,.page,.page-content,.layout,.panel,.card,.surface,.section,.profile,.profile-reordered,.profile-content-panel,.profile-content-tabs,.profile-actions,.post,.composer,.work,.empty,.empty-state,.empty-list,.list,.conversation,.request,.tabs,.tab,.topbar,.header,.modal,.modal-content,.settings,.settings-card,.settings-panel,.reader,.reader-page,.studio,.explore,.feed,.messages,.library){
+        background:#000!important;background-image:none!important;color:#f2f2f2!important;
+        border-color:rgba(255,255,255,.13)!important;box-shadow:none!important;
+      }
+      html[data-ls-theme="dark"] body :is(h1,h2,h3,h4,h5,h6,strong,b,label,legend,th){color:#f4f4f4!important}
+      html[data-ls-theme="dark"] body :is(p,small,.muted,.ey,.eyebrow,.description,.subtitle,.helper,.hint,.meta,.time,.preview){color:#bdbdbd!important}
+      html[data-ls-theme="dark"] body :is(input,textarea,select){
+        background:#000!important;color:#f2f2f2!important;border:1px solid rgba(255,255,255,.18)!important;
+        box-shadow:none!important;
+      }
+      html[data-ls-theme="dark"] body :is(input,textarea)::placeholder{color:#888!important;opacity:1}
+      html[data-ls-theme="dark"] body :is(button,.btn,.button,.profile-action,.action,.chip,.tab,.compose-open){
+        background:#000!important;color:#f2f2f2!important;border-color:rgba(255,255,255,.16)!important;
+        box-shadow:none!important;
+      }
+      html[data-ls-theme="dark"] body :is(button,.btn,.button,.profile-action,.action,.chip,.tab,.compose-open):is(.active,[aria-selected="true"],[aria-current="page"]){
+        color:#80baff!important;border-color:rgba(255,255,255,.2)!important;
+      }
+      html[data-ls-theme="dark"] body :is(a,.link){color:inherit}
+      html[data-ls-theme="dark"] #lsBottomNav{
+        background:#000!important;border:1px solid rgba(255,255,255,.14)!important;
+        box-shadow:none!important;
+      }
+      html[data-ls-theme="dark"] #lsBottomNav a{color:#bdbdbd!important}
+      html[data-ls-theme="dark"] #lsBottomNav a.active{color:#80baff!important;background:#000!important}
+      html[data-ls-theme="dark"] body :is(.profile-banner,.banner,.cover,.book-cover,.post-media,.media,.avatar,.hero){
+        background-color:transparent!important;
+      }
+      html[data-ls-theme="dark"] body img,html[data-ls-theme="dark"] body video{
+        background-color:transparent!important;
+      }
+    `;
+    (document.head||document.documentElement).appendChild(siteBlack);
+  }
+
+
+  /* Ajuste fino final: preto uniforme, vidro discreto e estados ativos sem blocos azuis/verdes. */
+  if(localStorage.getItem('linkstory-theme')==='dark'&&!document.getElementById('lsPureBlackGlassFinish')){
+    const glass=document.createElement('style');
+    glass.id='lsPureBlackGlassFinish';
+    glass.textContent=`
+      html[data-ls-theme="dark"] body,
+      html[data-ls-theme="dark"] body :is(main,header,footer,nav,section,article,aside,form,dialog),
+      html[data-ls-theme="dark"] body :is([class*="card"],[class*="panel"],[class*="composer"],[class*="post"],[class*="feed"],[class*="conversation"],[class*="message"],[class*="empty"],[class*="tabs"],[class*="tab"],[class*="profile"],[class*="suggestion"],[class*="prompt"],[class*="editor"],[class*="modal"],[class*="container"]){
+        background-color:#000!important;
+        background-image:none!important;
+        color:#f2f4f7!important;
+        box-shadow:none!important;
+      }
+      html[data-ls-theme="dark"] body :is(main,header,footer,nav,section,article,aside,form,dialog,[class*="card"],[class*="panel"],[class*="composer"],[class*="post"],[class*="feed"],[class*="conversation"],[class*="message"],[class*="empty"],[class*="tabs"],[class*="tab"],[class*="profile"],[class*="suggestion"],[class*="prompt"],[class*="editor"],[class*="modal"]){
+        border-color:rgba(210,225,245,.22)!important;
+      }
+      html[data-ls-theme="dark"] body :is(button,a,[role="tab"],[role="button"],.active,[aria-selected="true"],[aria-current="page"]){
+        background-color:#000!important;
+        box-shadow:none!important;
+      }
+      html[data-ls-theme="dark"] body :is(button.active,a.active,[role="tab"][aria-selected="true"],[aria-current="page"],.active[role="button"]){
+        color:#8fc5ff!important;
+        border-color:rgba(170,205,245,.32)!important;
+      }
+      html[data-ls-theme="dark"] body :is([class*="primary"],[class*="principal"],[class*="inbox"],[class*="message-tab"],[class*="tab-active"]){
+        background-color:#000!important;
+        color:#dce7f4!important;
+        border-color:rgba(210,225,245,.24)!important;
+      }
+      html[data-ls-theme="dark"] body :is(h1,h2,h3,h4,h5,h6,strong,b,label,legend){
+        color:#f3f5f8!important;
+      }
+      html[data-ls-theme="dark"] body :is(p,small,.muted,.ey,.eyebrow,.description,.subtitle,.helper,.hint,.meta,.time){
+        color:#b9c3d0!important;
+      }
+      html[data-ls-theme="dark"] #lsBottomNav,
+      html[data-ls-theme="dark"] #lsBottomNav a,
+      html[data-ls-theme="dark"] #lsBottomNav a.active{
+        background:#000!important;
+        border-color:rgba(210,225,245,.22)!important;
+        box-shadow:none!important;
+      }
+      html[data-ls-theme="dark"] body :is(img,video,svg,canvas,iframe){
+        background-color:transparent!important;
+      }
+      html[data-ls-theme="dark"] body :is(input,textarea,select){
+        background:#000!important;color:#f2f4f7!important;
+        border:1px solid rgba(210,225,245,.28)!important;
+      }
+      html[data-ls-theme="dark"] body :is(input,textarea)::placeholder{color:#929eae!important}
+    `;
+    (document.head||document.documentElement).appendChild(glass);
+  }
+
+  /* PURE BLACK final pass: precisa entrar depois dos estilos legados e inline do perfil. */
+  if(localStorage.getItem('linkstory-theme')==='dark'&&!document.getElementById('lsPureBlackFinal')){
+    const finalBlack=document.createElement('style');
+    finalBlack.id='lsPureBlackFinal';
+    finalBlack.textContent=`
+      html[data-ls-theme="dark"] body,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection){background:#000!important;color:#f2f4f7!important}
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-reordered,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) #myPhotosSection,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content-tabs,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-tab-content,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .empty-state,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .empty-list,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-empty{background:#000!important;background-image:none!important;color:#f2f4f7!important;border-color:#242424!important;box-shadow:none!important}
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content-tabs button,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content-tabs a,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-tab{background:#080808!important;color:#aeb8c5!important;border-color:#242424!important}
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content-tabs .active,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-tab.active{background:#151515!important;color:#8fc2ff!important;border-color:#333!important}
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile h1,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile h2,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile strong,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content strong{color:#f2f4f7!important}
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile p,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile small,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile .muted,
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content p{color:#aeb8c5!important}
+      html[data-ls-theme="dark"] body:has(#myPhotosSection) #lsBottomNav{background:#050505!important;border-color:#242424!important}
+    `;
+    (document.body||document.documentElement).appendChild(finalBlack);
+  }
+
+
+  /* PURE BLACK global: remove superfícies azuladas e padroniza texto e controles. */
+  const pureBlack=document.createElement('style');
+  pureBlack.id='lsPureBlackGlobalFinal';
+  pureBlack.textContent=`
+    html[data-ls-theme="dark"],html[data-ls-theme="dark"] body{
+      background:#000!important;background-color:#000!important;background-image:none!important;color:#fff!important;
+    }
+    html[data-ls-theme="dark"] body :where(*){
+      color:#fff!important;border-color:rgba(235,242,250,.25)!important;
+    }
+    html[data-ls-theme="dark"] body :where(*):not(img):not(video):not(canvas):not(svg):not(path):not(.ls-bottom-nav):not(.ls-bottom-nav *){
+      background-image:none!important;
+    }
+    html[data-ls-theme="dark"] body :where(main,section,article,header,footer,nav,aside,div,form,fieldset,details,summary,ul,ol,li){
+      background-color:#000!important;
+    }
+    html[data-ls-theme="dark"] body :where(p,span,small,strong,b,em,i,label,h1,h2,h3,h4,h5,h6,a,time){
+      color:#fff!important;
+    }
+    html[data-ls-theme="dark"] body :where(button,[role="button"],input,textarea,select,.btn,.button,.chip,.tab,.action-link){
+      color:#fff!important;background:rgba(0,0,0,.42)!important;
+      border:1px solid rgba(235,242,250,.48)!important;border-radius:999px!important;
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important;
+      -webkit-backdrop-filter:blur(16px) saturate(125%)!important;
+      backdrop-filter:blur(16px) saturate(125%)!important;
+    }
+    html[data-ls-theme="dark"] body :where(button,[role="button"],.btn,.button){
+      padding-inline:1.15em!important;
+    }
+    html[data-ls-theme="dark"] body :where(input,textarea,select){
+      background:rgba(0,0,0,.55)!important;color:#fff!important;
+    }
+    html[data-ls-theme="dark"] body :where(input,textarea)::placeholder{color:rgba(255,255,255,.68)!important}
+    html[data-ls-theme="dark"] body :where(img,video,canvas){background-color:transparent!important}
+    html[data-ls-theme="dark"] body :where(.ls-bottom-nav,.ls-bottom-nav *){
+      background-color:#000!important;color:#fff!important;
+    }
+    html[data-ls-theme="dark"] body :where(.active,[aria-selected="true"],[aria-current="page"]){
+      color:#fff!important;border-color:rgba(255,255,255,.52)!important;
+    }
+  `;
+  (document.head||document.documentElement).appendChild(pureBlack);
+
+
 })();

@@ -266,7 +266,182 @@ html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered
 html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered>.profile-action#publishProfilePhoto::before{color:#72b2ff!important}
 
 </style>
-</head><body><main><section class="profile profile-reordered"><div class="profile-banner" id="profileBanner" aria-hidden="true"></div><div class="avatar" id="profileAvatar"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4"><circle cx="50" cy="34" r="13"/><path d="M24 82c3-20 14-30 26-30s23 10 26 30"/><circle cx="50" cy="50" r="46"/></svg></div><button type="button" class="profile-action primary" id="publishProfilePhoto" aria-label="Criar publicação" title="Criar publicação"><svg class="publish-profile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h3l1.5-2h7l1.5 2h3A1.5 1.5 0 0 1 21.5 10v8A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18v-8A1.5 1.5 0 0 1 4 8.5Z"/><circle cx="12" cy="14" r="3.5"/><path d="M19 3v5M16.5 5.5h5"/></svg></button><div class="profile-identity"><span class="ey">LINKSTORY · PERFIL</span><h1 id="name">Perfil</h1><div class="muted" id="handle">Entre para ver suas obras.</div></div><div class="social-inline" aria-label="Seguidores e seguindo"><button type="button" id="openMyFollowers" class="social-inline-count"><strong id="myFollowersCount">—</strong><span>seguidores</span></button><button type="button" id="openMyFollowing" class="social-inline-count"><strong id="myFollowingCount">—</strong><span>seguindo</span></button></div><div class="muted profile-bio" id="bio"></div></section>
+<style id="at4-profile-compact-finish">
+/* AT4 — compactação visual do perfil. Somente layout; sem alterar handlers, dados ou permissões. */
+body:has(#myPhotosSection)>main{
+  width:min(880px,calc(100% - 24px))!important;
+  margin:8px auto 0!important;
+  padding:6px 0 calc(112px + env(safe-area-inset-bottom))!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered{
+  display:block!important;position:relative!important;box-sizing:border-box!important;
+  width:100%!important;height:264px!important;min-height:264px!important;
+  margin:0!important;padding:0!important;overflow:hidden!important;
+  border:1px solid #dce6f2!important;border-radius:22px!important;
+  background:#fff!important;box-shadow:0 8px 24px rgba(22,48,80,.07)!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.profile-banner{
+  position:absolute!important;inset:0 0 auto!important;width:100%!important;
+  height:98px!important;min-height:98px!important;margin:0!important;
+  border-radius:21px 21px 0 0!important;overflow:hidden!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.avatar{
+  position:absolute!important;z-index:4!important;left:17px!important;top:66px!important;
+  width:88px!important;height:88px!important;min-width:88px!important;
+  margin:0!important;padding:3px!important;border:2px solid #fff!important;
+  border-radius:50%!important;background:#fff!important;overflow:hidden!important;
+  box-shadow:0 3px 12px rgba(16,42,75,.14)!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.avatar img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;border-radius:50%!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.profile-identity{
+  position:absolute!important;z-index:3!important;left:119px!important;right:58px!important;
+  top:78px!important;width:auto!important;height:auto!important;min-width:0!important;
+  margin:0!important;padding:0!important;display:flex!important;
+  flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;
+  gap:4px!important;text-align:left!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.profile-identity .ey{display:none!important}
+body:has(#myPhotosSection) .profile.profile-reordered h1#name{
+  display:block!important;width:100%!important;margin:0!important;padding:0!important;
+  color:#172438!important;font-size:clamp(21px,5.6vw,29px)!important;
+  line-height:1.12!important;letter-spacing:-.65px!important;font-weight:900!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered #handle{
+  position:static!important;display:block!important;width:100%!important;max-width:100%!important;
+  margin:0!important;padding:0!important;color:#718198!important;
+  font-size:clamp(13px,3.7vw,16px)!important;line-height:1.3!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.profile-action#publishProfilePhoto{
+  position:absolute!important;z-index:8!important;top:12px!important;right:12px!important;
+  left:auto!important;width:44px!important;height:44px!important;min-width:44px!important;
+  min-height:44px!important;margin:0!important;padding:0!important;
+  display:grid!important;place-items:center!important;border-radius:14px!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.social-inline{
+  position:absolute!important;z-index:2!important;left:12px!important;right:12px!important;
+  top:169px!important;width:auto!important;height:78px!important;min-height:78px!important;
+  margin:0!important;padding:6px 4px!important;display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:center!important;gap:0!important;
+  border:1px solid #dce6f2!important;border-radius:17px!important;
+  background:#f9fbfe!important;box-shadow:none!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.social-inline .social-inline-count{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:2px!important;min-width:0!important;
+  margin:0!important;padding:2px 5px!important;border:0!important;
+  background:transparent!important;color:#718198!important;font-size:12px!important;font-weight:700!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.social-inline .social-inline-count+ .social-inline-count{
+  border-left:1px solid #dce6f2!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.social-inline .social-inline-count strong{
+  color:#172438!important;font-size:25px!important;line-height:1!important;font-weight:900!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.profile-bio{display:none!important}
+body:has(#myPhotosSection) .profile-content-tabs{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:5px!important;margin:10px 0 0!important;padding:4px!important;
+  border:1px solid #dce6f2!important;border-radius:15px!important;background:#edf3fa!important;
+}
+body:has(#myPhotosSection) .profile-content-tab{
+  min-width:0!important;min-height:42px!important;padding:0 4px!important;
+  border:0!important;border-radius:11px!important;background:transparent!important;
+  color:#718198!important;font-size:13px!important;font-weight:850!important;
+}
+body:has(#myPhotosSection) .profile-content-tab.active{
+  background:#fff!important;color:#0878ed!important;box-shadow:0 2px 8px rgba(20,50,90,.1)!important;
+}
+body:has(#myPhotosSection) .profile-actions{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:7px!important;width:100%!important;margin:10px 0 0!important;padding:0!important;
+}
+body:has(#myPhotosSection) .profile-action{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  min-width:0!important;min-height:42px!important;margin:0!important;padding:0 5px!important;
+  border-radius:11px!important;font-size:clamp(10px,2.8vw,12px)!important;
+  line-height:1.15!important;text-align:center!important;white-space:normal!important;
+}
+body:has(#myPhotosSection) .profile-content-panel{margin-top:18px!important;min-width:0!important}
+body:has(#myPhotosSection) .profile-content-panel>.head{margin:0 2px 12px!important}
+body:has(#myPhotosSection) .profile-content-panel>.head h2{
+  margin:0!important;font-size:19px!important;line-height:1.25!important;
+}
+body:has(#myPhotosSection) #myPhotosEmpty{
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  align-items:center!important;min-height:270px!important;margin-top:0!important;
+  padding:28px 18px!important;border:1px dashed #dce6f2!important;
+  border-radius:16px!important;background:#fff!important;text-align:center!important;
+}
+body:has(#myPhotosSection) #myPhotosEmpty[hidden]{display:none!important}
+body:has(#myPhotosSection) .profile-photo-grid{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;
+}
+body:has(#myPhotosSection) .profile-photo-grid a{
+  aspect-ratio:1!important;overflow:hidden!important;border-radius:6px!important;
+}
+@media(min-width:700px){
+  body:has(#myPhotosSection) .profile.profile-reordered{height:302px!important;min-height:302px!important}
+  body:has(#myPhotosSection) .profile.profile-reordered>.profile-banner{height:112px!important}
+  body:has(#myPhotosSection) .profile.profile-reordered>.avatar{left:24px!important;top:76px!important;width:104px!important;height:104px!important}
+  body:has(#myPhotosSection) .profile.profile-reordered>.profile-identity{left:146px!important;top:94px!important}
+  body:has(#myPhotosSection) .profile.profile-reordered>.social-inline{top:207px!important;height:78px!important}
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered{background:#142235!important;border-color:#2a3c53!important}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered h1#name{color:#edf4fc!important}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered>.social-inline{background:#1a2a3e!important;border-color:#2a3c53!important}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered>.social-inline .social-inline-count strong{color:#edf4fc!important}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content-tabs{background:#1a2a3e!important;border-color:#2a3c53!important}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content-tab.active{background:#263c57!important;color:#8dc2ff!important}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) #myPhotosEmpty{background:#142235!important;border-color:#2a3c53!important}
+</style>
+
+<style id="at4-banner-square-edges-fix">
+/* AT4: banner do perfil sem cantos arredondados; mantém o restante do cartão intacto. */
+body:has(#myPhotosSection) .profile.profile-reordered{border-radius:0!important}
+body:has(#myPhotosSection) .profile.profile-reordered>.profile-banner{border-radius:0!important}
+</style>
+
+<style id="at4-profile-universal-theme-final">
+/* Todos os perfis seguem o tema global: preto no escuro, branco no claro. */
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered>.social-inline{
+ background:#000!important;background-color:#000!important;background-image:none!important;
+ border-color:rgba(220,232,248,.20)!important;box-shadow:none!important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered>.profile-banner{
+ background-color:#000!important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered>.profile-banner::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(to bottom,rgba(0,0,0,0) 35%,rgba(0,0,0,.42) 68%,#000 100%);
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered .social-inline-count{
+ background:transparent!important;border-color:rgba(220,232,248,.18)!important;
+ box-shadow:none!important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered #handle,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered .profile-bio,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered .social-inline-count span{
+ color:#b9c7d8!important;
+}
+html:not([data-ls-theme="dark"]) body:has(#myPhotosSection) .profile.profile-reordered{
+ background:#fff!important;background-color:#fff!important;
+}
+html:not([data-ls-theme="dark"]) body:has(#myPhotosSection) .profile.profile-reordered>.profile-banner{
+ background-color:#fff!important;
+}
+html:not([data-ls-theme="dark"]) body:has(#myPhotosSection) .profile.profile-reordered>.profile-banner::after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(to bottom,rgba(255,255,255,0) 35%,rgba(255,255,255,.42) 68%,#fff 100%);
+}
+</style>
+<link rel="stylesheet" href="profile-master.css?v=2">
+</head><body><main><section class="profile profile-reordered"><div class="profile-banner" id="profileBanner" aria-hidden="true"></div><div class="avatar" id="profileAvatar"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4"><circle cx="50" cy="34" r="13"/><path d="M24 82c3-20 14-30 26-30s23 10 26 30"/><circle cx="50" cy="50" r="46"/></svg></div><div class="profile-identity"><span class="ey">LINKSTORY · PERFIL</span><h1 id="name">Perfil</h1><div class="muted" id="handle">Entre para ver suas obras.</div></div><div class="social-inline" aria-label="Seguidores e seguindo"><button type="button" id="openMyFollowers" class="social-inline-count"><strong id="myFollowersCount">—</strong><span>seguidores</span></button><button type="button" id="openMyFollowing" class="social-inline-count"><strong id="myFollowingCount">—</strong><span>seguindo</span></button></div><div class="muted profile-bio" id="bio"></div></section>
 <nav class="profile-content-tabs" aria-label="Publicações do perfil"><button type="button" class="profile-content-tab active" data-content-tab="photos" aria-selected="true">Fotos</button><button type="button" class="profile-content-tab" data-content-tab="videos" aria-selected="false">Vídeos</button><button type="button" class="profile-content-tab" data-content-tab="mangas" aria-selected="false">Mangás</button></nav>
 
 <style>
@@ -275,7 +450,7 @@ html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered
 .verification-chip img{width:24px;height:24px;object-fit:contain}
 .verification-action{border:1px solid #d9b65c;background:#fff8e5;color:#815b08;border-radius:10px;padding:9px 12px;font-size:11px;font-weight:850}
 #verificationStatus{font-size:11px;color:#718198}
-</style><div class="verification-area" id="verificationArea" hidden><div id="verificationChip" class="verification-chip" hidden></div><button id="requestVerification" class="verification-action" hidden>Solicitar selo de influenciador</button><span id="verificationStatus"></span></div><div class="profile-actions"><a class="profile-action" id="openStudioShortcut" href="studio.html" aria-label="Abrir Meu Estúdio">Meu Estúdio ↗</a><button class="profile-action primary" id="editProfile" hidden>Editar perfil</button><a class="profile-action" id="customizeProfile" href="personalizar-perfil.html" hidden>Personalizar perfil</a></div>
+</style><div class="verification-area" id="verificationArea" hidden><div id="verificationChip" class="verification-chip" hidden></div><button id="requestVerification" class="verification-action" hidden>Solicitar selo de influenciador</button><span id="verificationStatus"></span></div><div class="profile-actions"><a class="profile-action" id="openStudioShortcut" href="studio.html" aria-label="Abrir Meu Estúdio">Meu Estúdio ↗</a><a class="profile-action primary" id="editProfile" href="personalizar-perfil.html">Personalizar perfil</a></div>
 <section class="section profile-content-panel active" id="myPhotosSection"><div class="head"><div><span class="ey">FEED</span><h2>Fotos publicadas</h2></div></div><div id="myPhotos" class="profile-photo-grid"></div><div id="myPhotosEmpty" class="empty" hidden><strong>Nenhuma foto publicada.</strong>Suas fotos do Feed aparecerão aqui.</div></section><section class="section profile-content-panel" id="myVideosSection" hidden><div class="head"><div><span class="ey">VÍDEOS</span><h2>Vídeos publicados</h2></div></div><div id="myVideos" class="profile-video-grid"></div><div id="myVideosEmpty" class="empty" hidden><strong>Nenhum vídeo publicado.</strong>Seus vídeos aparecerão aqui.</div></section><section class="section profile-content-panel" id="myWorksSection" hidden><div class="head"><div><span class="ey">PUBLICAÇÕES</span><h2>Meus mangás</h2></div></div><div id="empty" class="empty"><strong>Nenhuma obra publicada.</strong>Quando você publicar, ela aparecerá aqui.</div><div id="works" class="works"></div></section><style>.profile-content-tabs{display:flex;gap:8px;margin:26px 0 0;padding:5px;border:1px solid rgba(130,150,175,.2);border-radius:16px;background:rgba(255,255,255,.62)}.profile-content-tab{flex:1;min-height:46px;border:0;border-radius:11px;background:transparent;color:#71839a;font:inherit;font-size:13px;font-weight:850;cursor:pointer}.profile-content-tab.active{background:#1769d2;color:#fff;box-shadow:0 5px 13px #1769d226}.profile-content-panel{display:none;margin-top:18px}.profile-content-panel.active{display:block}.profile-photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.profile-photo-grid a{display:block;aspect-ratio:1;overflow:hidden;border-radius:13px;background:#edf3fa}.profile-photo-grid img{width:100%;height:100%;object-fit:cover;display:block}@media(max-width:560px){.profile-photo-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.profile-photo-grid a{border-radius:7px}}html[data-ls-theme="dark"] .profile-content-tabs{background:#182330;border-color:#344255}html[data-ls-theme="dark"] .profile-content-tab{color:#a8b5c5}html[data-ls-theme="dark"] .profile-content-tab.active{color:#fff}</style><script>document.querySelectorAll('[data-content-tab]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-content-tab]').forEach(tab=>{const active=tab===button;tab.classList.toggle('active',active);tab.setAttribute('aria-selected',String(active))});const targets={photos:'myPhotosSection',videos:'myVideosSection',mangas:'myWorksSection'};document.querySelectorAll('.profile-content-panel').forEach(panel=>{const active=panel.id===targets[button.dataset.contentTab];panel.classList.toggle('active',active);panel.hidden=!active})}));</script></main>
 <dialog id="profilePublishDialog" aria-label="Criar publicação">
  <div class="profile-publish-shell">
@@ -349,6 +524,7 @@ html[data-ls-theme="dark"] .publish-choice-icon{background:#243246!important}
 <label class="edit-field"><span>Nome público</span><input id="editDisplayName" maxlength="80" required></label>
 <label class="edit-field"><span>Nome de usuário</span><input id="editUsername" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]{3,30}" required></label>
 <label class="edit-field"><span>Foto do perfil</span><input id="editAvatarFile" type="file" accept="image/*"><small id="avatarFileHint">Escolha uma foto da galeria ou tire uma nova.</small></label>
+<label class="edit-field"><span>Banner do perfil</span><input id="editBannerFile" type="file" accept="image/png,image/jpeg,image/webp,image/avif"><small id="bannerFileHint">Mantenha o banner atual ou escolha uma nova imagem (até 8 MB).</small></label>
 <label class="edit-field"><span>Biografia</span><textarea id="editBio" maxlength="500" placeholder="Conte um pouco sobre você…"></textarea></label>
 <div class="edit-status" id="editStatus" role="status"></div><div class="edit-actions"><button type="button" class="profile-action" id="cancelEdit">Cancelar</button><button type="submit" class="profile-action primary" id="saveProfile">Salvar alterações</button></div></form></dialog>
 <dialog id="myPhotoViewer" class="my-photo-viewer" aria-label="Publicações do perfil"><div id="myPhotoStream" class="my-photo-stream"></div></dialog>
@@ -488,10 +664,10 @@ html[data-ls-theme="dark"] .ig-caption-more{color:#91baff}
  }
 
 
- function openEditor(){ $('editDisplayName').value=profile?.display_name||'';$('editAvatarFile').value='';$('avatarFileHint').textContent=profile?.avatar_url?'Foto atual mantida. Escolha outra para substituir.':'Escolha uma foto da galeria do celular.';$('editUsername').value=profile?.username||'';$('editBio').value=profile?.bio||'';setStatus('');$('editModal').showModal() }
- $('editProfile').onclick=openEditor;$('cancelEdit').onclick=()=>$('editModal').close();
+ function openEditor(){ $('editDisplayName').value=profile?.display_name||'';$('editAvatarFile').value='';$('editBannerFile').value='';$('avatarFileHint').textContent=profile?.avatar_url?'Foto atual mantida. Escolha outra para substituir.':'Escolha uma foto da galeria do celular.';$('bannerFileHint').textContent=profile?.banner_url?'Banner atual mantido. Escolha outro para substituir.':'Escolha uma imagem horizontal para o banner.';$('editUsername').value=profile?.username||'';$('editBio').value=profile?.bio||'';setStatus('');$('editModal').showModal() }
+ $('editProfile').onclick=()=>{location.href='personalizar-perfil.html'};$('cancelEdit').onclick=()=>$('editModal').close();
  $('profileForm').onsubmit=async e=>{
-  e.preventDefault();const display_name=$('editDisplayName').value.trim(),username=$('editUsername').value.trim(),bio=$('editBio').value.trim();let avatar_url=profile?.avatar_url||null;const avatarFile=$('editAvatarFile').files?.[0]||null;
+  e.preventDefault();const display_name=$('editDisplayName').value.trim(),username=$('editUsername').value.trim(),bio=$('editBio').value.trim();let avatar_url=profile?.avatar_url||null;const avatarFile=$('editAvatarFile').files?.[0]||null,bannerFile=$('editBannerFile').files?.[0]||null;let banner_url=profile?.banner_url||null;
   if(display_name.length<1||display_name.length>80)return setStatus('O nome público deve ter entre 1 e 80 caracteres.');
   if(!/^[A-Za-z0-9_]{3,30}$/.test(username))return setStatus('Use de 3 a 30 letras, números ou underline no usuário.');
   const save=$('saveProfile');save.disabled=true;save.textContent='Salvando…';setStatus('');
@@ -505,17 +681,27 @@ html[data-ls-theme="dark"] .ig-caption-more{color:#91baff}
     if(upload.error)throw upload.error;
     avatar_url=db.storage.from('linkstory-media').getPublicUrl(path).data.publicUrl;
    }
+   if(bannerFile){
+    if(!bannerFile.type.startsWith('image/'))throw new Error('Escolha uma imagem válida para o banner.');
+    if(bannerFile.size>8*1024*1024)throw new Error('O banner deve ter no máximo 8 MB.');
+    const ext=(bannerFile.type.split('/')[1]||'jpg').replace('jpeg','jpg');
+    const path='banners/'+user.id+'/banner-'+Date.now()+'.'+ext;
+    const upload=await db.storage.from('linkstory-media').upload(path,bannerFile,{contentType:bannerFile.type,upsert:true});
+    if(upload.error)throw upload.error;
+    banner_url=db.storage.from('linkstory-media').getPublicUrl(path).data.publicUrl;
+   }
   }catch(error){save.disabled=false;save.textContent='Salvar alterações';setStatus(error.message||'Não foi possível enviar a foto.');return}
-  const result=await db.from('profiles').update({display_name,username,avatar_url,bio,updated_at:new Date().toISOString()}).eq('id',user.id).select('id,username,display_name,role,bio,avatar_url,k_code,verification_type').single();
+  const result=await db.from('profiles').update({display_name,username,avatar_url,bio,banner_url,updated_at:new Date().toISOString()}).eq('id',user.id).select('id,username,display_name,role,bio,avatar_url,banner_url,banner_position,k_code,verification_type').single();
   save.disabled=false;save.textContent='Salvar alterações';
   if(result.error){setStatus(result.error.code==='23505'?'Esse nome de usuário já está em uso.':result.error.message||'Não foi possível salvar.');return}
   profile=result.data;renderProfile(profile);$('editModal').close();
  };
- try{
+
+try{
   const session=await db.auth.getSession();user=session.data.session?.user;
-  if(!user){$('name').textContent='Visitante';$('handle').textContent='Entre para editar seu perfil.';return}
+  if(!user){$('name').textContent='Visitante';$('handle').textContent='Entre para editar seu perfil.';$('myFollowersCount').textContent='0';$('myFollowingCount').textContent='0';return}
   const result=await getLinkStoryProfile();if(result.error)throw result.error;profile=result.data;
-  renderProfile(profile);$('editProfile').hidden=false;$('customizeProfile').hidden=false;
+  renderProfile(profile);$('editProfile').hidden=false;
   const [myFollowers,myFollowing]=await Promise.all([
    db.from('follows').select('follower_id',{count:'exact',head:true}).eq('following_id',user.id),
    db.from('follows').select('following_id',{count:'exact',head:true}).eq('follower_id',user.id)
@@ -795,11 +981,11 @@ html[data-ls-theme="dark"] .ig-post-menu-pop{background:rgba(25,39,56,.98)!impor
 html[data-ls-theme="dark"] .ig-post-menu-pop button{color:#e8f1fc!important}html[data-ls-theme="dark"] .ig-post-menu-pop button:last-child{color:#ff8795!important}
 @media(prefers-reduced-motion:reduce){.ig-post-top>button,.ig-post-menu>button{transition:none!important}}
 </style>
-<script src="at4-pfx-image-crop.js?v=1"></script><link rel="stylesheet" href="at4-instagram-profile.css?v=1"><link rel="stylesheet" href="at4-instagram-profile-refined.css?v=1"><link rel="stylesheet" href="at4-profile-minimal-controls.css?v=1"><script src="at4.1-experience.js?v=1"></script><link rel="stylesheet" href="at4.2-precision.css?v=1"><script>
+<script src="at4-pfx-image-crop.js?v=2"></script><link rel="stylesheet" href="at4-instagram-profile.css?v=1"><link rel="stylesheet" href="at4-instagram-profile-refined.css?v=1"><link rel="stylesheet" href="at4-profile-minimal-controls.css?v=1"><script src="at4.1-experience.js?v=1"></script><link rel="stylesheet" href="at4.2-precision.css?v=1"><script>
 (()=>{const dialog=document.getElementById('profilePublishDialog'),frame=document.getElementById('profilePublishFrame'),choices=document.getElementById('profilePublishChoices');if(!dialog||!frame)return;
 const reset=()=>{frame.removeAttribute('src');frame.hidden=true;if(choices)choices.hidden=true};
 const openPhotoComposer=()=>{reset();dialog.showModal();frame.hidden=false;frame.src='fy.html?create=photo&return=profile'};
-document.getElementById('publishProfilePhoto')?.addEventListener('click',openPhotoComposer);
+
 document.getElementById('profilePublishClose')?.addEventListener('click',()=>{dialog.close();reset()});
 dialog.addEventListener('click',event=>{if(event.target===dialog){dialog.close();reset()}});
 window.addEventListener('message',event=>{if(event.origin!==location.origin||event.source!==frame.contentWindow)return;if(event.data?.type==='linkstory:profile-post-published'){dialog.close();reset();location.reload()}});
@@ -832,4 +1018,236 @@ body:has(#myPhotosSection) #publishProfilePhoto .publish-profile-icon{
  }
 }
 </style>
-</body></html>
+
+<style id="at4-profile-identity-and-clean-counts">
+/* Ajuste pontual solicitado: identidade sob o banner e contadores sem cartão. */
+body:has(#myPhotosSection) .profile.profile-reordered>.profile-identity{
+  top:110px!important;
+  left:128px!important;
+  right:14px!important;
+  z-index:4!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.social-inline{
+  top:234px!important;
+  left:10px!important;
+  right:10px!important;
+  height:78px!important;
+  min-height:78px!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.social-inline .social-inline-count{
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.social-inline .social-inline-count + .social-inline-count{
+  border-left:0!important;
+}
+@media(max-width:390px){
+  body:has(#myPhotosSection) .profile.profile-reordered>.profile-identity{
+    top:110px!important;
+    left:116px!important;
+    right:10px!important;
+  }
+  body:has(#myPhotosSection) .profile.profile-reordered>.social-inline{
+    top:234px!important;
+    left:9px!important;
+    right:9px!important;
+  }
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered>.social-inline,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered>.social-inline .social-inline-count{
+  background:transparent!important;
+  border-color:transparent!important;
+  box-shadow:none!important;
+}
+</style>
+
+<style id="at4-profile-banner-camera-counters-tabs">
+/* Ajustes finais solicitados: câmera para banner, números visíveis e abas mais próximas. */
+body:has(#myPhotosSection) .profile.profile-reordered>.profile-action#publishProfilePhoto{
+ position:absolute!important;inset:12px 12px auto auto!important;
+ width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;
+ border:0!important;border-radius:18px!important;background:rgba(255,255,255,.96)!important;
+ box-shadow:0 8px 22px rgba(22,48,80,.14)!important;color:#1677e8!important;
+}
+body:has(#myPhotosSection) #publishProfilePhoto::before{content:none!important;display:none!important}
+body:has(#myPhotosSection) #publishProfilePhoto .publish-profile-icon{
+ display:block!important;width:27px!important;height:27px!important;
+ stroke:currentColor!important;fill:none!important;stroke-width:1.8!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.social-inline{
+ position:absolute!important;z-index:5!important;left:12px!important;right:12px!important;
+ top:174px!important;width:auto!important;height:68px!important;min-height:68px!important;
+ margin:0!important;padding:0!important;display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:center!important;gap:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.social-inline .social-inline-count{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:3px!important;min-width:0!important;margin:0!important;padding:2px 5px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ color:#718198!important;font-size:13px!important;font-weight:700!important;
+}
+body:has(#myPhotosSection) .profile.profile-reordered>.social-inline .social-inline-count strong{
+ display:block!important;color:#172438!important;font-size:26px!important;line-height:1!important;font-weight:900!important;
+}
+body:has(#myPhotosSection) .profile-content-tabs{margin-top:8px!important}
+@media(max-width:390px){
+ body:has(#myPhotosSection) .profile.profile-reordered>.social-inline{top:174px!important;left:10px!important;right:10px!important}
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered>.social-inline .social-inline-count strong{color:#edf4fc!important}
+</style>
+<style id="at4-profile-avatar-no-ring">
+/* Foto de perfil sem aro, borda ou bolha externa. */
+body:has(#myPhotosSection) #profileAvatar{
+ border:0!important;outline:0!important;padding:0!important;
+ box-shadow:none!important;background:transparent!important;
+}
+body:has(#myPhotosSection) #profileAvatar img{
+ display:block!important;width:100%!important;height:100%!important;
+ border:0!important;outline:0!important;border-radius:50%!important;
+ box-shadow:none!important;object-fit:cover!important;
+}
+</style>
+<style id="at4-pure-black-profile-finish">
+/* Perfil PURE BLACK: preto uniforme, com divisórias discretas e sem superfícies azuladas. */
+html[data-ls-theme="dark"] body:has(#myPhotosSection),
+html[data-ls-theme="dark"] body:has(#myPhotosSection) main,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content-panel,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) #myPhotosSection,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) #myVideosSection,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) #myWorksSection{
+ background:#000!important;background-image:none!important;color:#f3f3f3!important;
+ border-color:rgba(255,255,255,.12)!important;box-shadow:none!important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile.profile-reordered{
+ border:0!important;border-bottom:1px solid rgba(255,255,255,.12)!important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content-tabs{
+ background:#000!important;border:1px solid rgba(255,255,255,.13)!important;
+ border-radius:12px!important;box-shadow:none!important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content-tab,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content-tab.active{
+ background:#000!important;color:#bdbdbd!important;border:0!important;
+ box-shadow:none!important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content-tab.active{
+ color:#fff!important;box-shadow:inset 0 -2px 0 #e5e5e5!important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-actions .profile-action,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-actions .profile-action.primary{
+ background:#080808!important;color:#f2f2f2!important;
+ border:1px solid rgba(255,255,255,.15)!important;box-shadow:none!important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .empty,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) #myPhotosEmpty,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) #myVideosEmpty,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) #empty{
+ background:#000!important;background-image:none!important;color:#bdbdbd!important;
+ border:1px solid rgba(255,255,255,.14)!important;border-radius:16px!important;
+ box-shadow:none!important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .empty strong,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .head h2,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile h1,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile strong{
+ color:#f4f4f4!important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile .muted,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile .ey,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .empty,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .profile-content-tab{color:#b5b5b5!important}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .social-inline,
+html[data-ls-theme="dark"] body:has(#myPhotosSection) .social-inline-count{
+ background:transparent!important;border-color:rgba(255,255,255,.12)!important;
+ box-shadow:none!important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) #lsBottomNav{
+ background:#000!important;border:1px solid rgba(255,255,255,.14)!important;
+ box-shadow:none!important;
+}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) #lsBottomNav a{color:#bdbdbd!important}
+html[data-ls-theme="dark"] body:has(#myPhotosSection) #lsBottomNav a.active{
+ color:#fff!important;background:#090909!important;border:1px solid rgba(255,255,255,.15)!important;
+}
+</style>
+
+<style id="ls-profile-dark-amoled-p1">
+/* LinkStory perfil, modo escuro preto total. Parte 1. */
+html[data-ls-theme="dark"]{
+ color-scheme:dark;
+ --b:#fff;--i:#f5f5f5;--m:#8a8a8a;--l:#1f1f1f;
+ --ls-blue:#fff;--ls-deep:#000;--ls-ink:#f5f5f5;--ls-muted:#8a8a8a;--ls-line:#1f1f1f;--ls-soft:#0a0a0a;
+ -webkit-tap-highlight-color:transparent;
+}
+html[data-ls-theme="dark"],
+html[data-ls-theme="dark"] body{background:#000!important;background-image:none!important;color:#f5f5f5!important}
+
+/* Cabeçalho */
+html[data-ls-theme="dark"] .top,
+html[data-ls-theme="dark"] .topbar{
+ background:rgba(0,0,0,.82)!important;border-color:#1f1f1f!important;
+ box-shadow:0 1px 0 #1a1a1a!important;
+ -webkit-backdrop-filter:blur(24px) saturate(160%)!important;backdrop-filter:blur(24px) saturate(160%)!important;
+}
+html[data-ls-theme="dark"] .back,
+html[data-ls-theme="dark"] .menu,
+html[data-ls-theme="dark"] .menu-btn{background:#111!important;border-color:#262626!important;color:#fff!important;transition:background .22s ease,transform .16s ease!important}
+html[data-ls-theme="dark"] .back:active,
+html[data-ls-theme="dark"] .menu:active,
+html[data-ls-theme="dark"] .menu-btn:active{transform:scale(.92)!important}
+html[data-ls-theme="dark"] .brand,
+html[data-ls-theme="dark"] .logo{color:#fff!important}
+html[data-ls-theme="dark"] .brand b{color:#fff!important}
+
+/* Nome e informações */
+html[data-ls-theme="dark"] h1,
+html[data-ls-theme="dark"] h2,
+html[data-ls-theme="dark"] h3{color:#fff!important}
+html[data-ls-theme="dark"] .ey{color:#bdbdbd!important}
+html[data-ls-theme="dark"] .muted,
+html[data-ls-theme="dark"] .info p{color:#8a8a8a!important}
+html[data-ls-theme="dark"] .profile{border-bottom-color:#1f1f1f!important}
+html[data-ls-theme="dark"] .account-pill{background:#0a0a0a!important;border-color:#262626!important;color:#9a9a9a!important}
+html[data-ls-theme="dark"] .account-pill strong{color:#fff!important}
+
+/* Cabeçalho de seção e vazio */
+html[data-ls-theme="dark"] .publish,
+html[data-ls-theme="dark"] .edit{color:#fff!important}
+html[data-ls-theme="dark"] .empty{background:#0a0a0a!important;border-color:#2a2a2a!important;color:#8a8a8a!important}
+html[data-ls-theme="dark"] .empty strong{color:#fff!important}
+
+/* Cartões das obras */
+html[data-ls-theme="dark"] .work{background:#0a0a0a!important;border-color:#1f1f1f!important;box-shadow:0 10px 30px rgba(0,0,0,.6)!important;transition:border-color .22s ease,transform .18s ease!important}
+html[data-ls-theme="dark"] .work:hover{border-color:#3a3a3a!important}
+html[data-ls-theme="dark"] .work:active{transform:scale(.985)!important}
+html[data-ls-theme="dark"] .work-number{background:#fff!important;color:#000!important;box-shadow:0 3px 10px rgba(0,0,0,.5)!important}
+html[data-ls-theme="dark"] .cover{background-color:#111!important;color:#fff!important}
+html[data-ls-theme="dark"] .info h3{color:#fff!important}
+
+/* Botões com transição */
+html[data-ls-theme="dark"] .btn{background:#111!important;border-color:#262626!important;color:#e5e5e5!important;transition:background .22s ease,border-color .22s ease,transform .16s ease!important}
+html[data-ls-theme="dark"] .btn:hover{background:#1a1a1a!important;border-color:#fff!important}
+html[data-ls-theme="dark"] .btn:active{transform:scale(.95)!important}
+html[data-ls-theme="dark"] .primary,
+html[data-ls-theme="dark"] .btn.primary{background:#fff!important;color:#000!important;border-color:#fff!important}
+html[data-ls-theme="dark"] .primary:hover,
+html[data-ls-theme="dark"] .btn.primary:hover{background:#e5e5e5!important}
+
+/* Seleção, rolagem e movimento reduzido */
+html[data-ls-theme="dark"] ::selection{background:#fff;color:#000}
+html[data-ls-theme="dark"] *{scrollbar-color:#2a2a2a transparent}
+@media(prefers-reduced-motion:reduce){
+ html[data-ls-theme="dark"] *{transition:none!important}
+}
+</style>
+</body>
+</html>

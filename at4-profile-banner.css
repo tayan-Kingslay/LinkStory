@@ -109,3 +109,13 @@ html[data-ls-theme="dark"] .profile.profile-reordered>.avatar{border-color:#1828
  .profile.profile-reordered>.avatar{width:88px!important;height:88px!important}
  .profile.profile-reordered>.profile-action#publishProfilePhoto{top:166px!important;left:82px!important}
 }
+
+
+/* AT4.2 — degradê suave na base do banner, integrando-o visualmente ao cartão do perfil. */
+.profile.profile-reordered>.profile-banner:after{
+ content:""!important;position:absolute!important;inset:0!important;pointer-events:none!important;
+ background:linear-gradient(180deg,rgba(8,24,44,.035) 0%,rgba(8,24,44,0) 42%,rgba(247,248,250,.28) 67%,rgba(247,248,250,.82) 88%,rgba(247,248,250,.98) 100%)!important;
+}
+html[data-ls-theme="dark"] .profile.profile-reordered>.profile-banner:after{
+ background:linear-gradient(180deg,rgba(3,10,19,.06) 0%,rgba(3,10,19,0) 40%,rgba(24,32,43,.30) 66%,rgba(24,32,43,.82) 88%,rgba(24,32,43,.98) 100%)!important;
+}
