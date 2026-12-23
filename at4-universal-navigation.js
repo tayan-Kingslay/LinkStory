@@ -58,7 +58,7 @@
   if(!document.querySelector('link[href^="at4-global-visual.css"]')){
     const visualLink=document.createElement('link');visualLink.rel='stylesheet';visualLink.href=visualHref;document.head.appendChild(visualLink);
   }
-  const cssHref='at4-global-navigation.css?v=1';
+  const cssHref='at4-global-navigation.css?v=2';
   if(!document.querySelector('link[href^="at4-global-navigation.css"]')){
     const link=document.createElement('link');link.rel='stylesheet';link.href=cssHref;document.head.appendChild(link);
   }
