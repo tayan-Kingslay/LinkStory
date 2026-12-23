@@ -14,3 +14,20 @@ html[data-ls-theme="dark"] #lsBottomNav a{color:#aaa!important}html[data-ls-them
 html[data-ls-theme="dark"] body .empty-list,html[data-ls-theme="dark"] body .empty-state{background:#080808!important;color:#bbb!important;border-color:#262626!important}
 html[data-ls-theme="dark"] body .menu-list a,html[data-ls-theme="dark"] body .ls-menu-links a{background:#080808!important;color:#f5f5f5!important;border-color:#262626!important}
 html[data-ls-theme="dark"] body .ey,html[data-ls-theme="dark"] body .eyebrow{color:#9bcaff!important}
+
+
+/* AT4 — padronização do tema escuro. O tema claro permanece intacto. */
+html[data-ls-theme="dark"]{color-scheme:dark;--ls-theme-surface:#080808;--ls-theme-line:#262626;--ls-theme-text:#f5f5f5;--ls-theme-muted:#b8b8b8}
+html[data-ls-theme="dark"] body{background:#000!important;background-image:none!important;color:var(--ls-theme-text)!important}
+html[data-ls-theme="dark"] :where(.topbar,.top,.header,.header.home-header,.tabs,.library-heading,.panel,.list,.section,.profile,.composer,.settings-card,.setting-card,.stat-card,.work,.account-pill,.request,.suggestions,.empty,.empty-state,.empty-list,.library-card,.continue-card,.post,.loading,.preview,.pages,.summary,.mirror,.menu-dialog,.ls-menu-dialog,dialog){background-color:var(--ls-theme-surface)!important;background-image:none!important;color:var(--ls-theme-text)!important;border-color:var(--ls-theme-line)!important;box-shadow:none!important}
+html[data-ls-theme="dark"] :where(input,textarea,select){background:#080808!important;color:var(--ls-theme-text)!important;border-color:#303030!important}
+html[data-ls-theme="dark"] :where(input,textarea,select)::placeholder{color:#929292!important}
+html[data-ls-theme="dark"] :where(h1,h2,h3,h4,h5,h6,strong,label,.library-info strong,.panel-top h2){color:#f5f5f5!important}
+html[data-ls-theme="dark"] :where(p,small,.muted,.library-info small,.count,.status){color:var(--ls-theme-muted)!important}
+html[data-ls-theme="dark"] :where(.tabs button:not(.active),.tab:not(.active),.chip,.action,.compose-open,.profile-action){background:#101010!important;color:#d8d8d8!important;border-color:#292929!important;box-shadow:none!important}
+html[data-ls-theme="dark"] :where(.tabs button.active,.tab.active){background:#174b7d!important;color:#fff!important;border-color:#2878bd!important}
+/* Ação principal de leitura: azul LinkStory e texto branco nos dois temas. */
+html[data-ls-theme="dark"] .continue-action,html[data-ls-theme="dark"] .continue-card .continue-action,html[data-ls-theme="dark"] .empty a{background:#0877ed!important;background-image:none!important;color:#fff!important;border:1px solid #0877ed!important;box-shadow:0 5px 14px rgba(8,119,237,.22)!important}
+html[data-ls-theme="dark"] .continue-label,html[data-ls-theme="dark"] .eyebrow{color:#78b8ff!important}
+html[data-ls-theme="dark"] :where(.heading-mark,.empty-icon,.library-cover){background:#101010!important;border-color:#292929!important;color:#8fc5ff!important}
+html[data-ls-theme="dark"] :where(.topbar,.header,.header.home-header){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
