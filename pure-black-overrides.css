@@ -31,3 +31,25 @@ html[data-ls-theme="dark"] .continue-action,html[data-ls-theme="dark"] .continue
 html[data-ls-theme="dark"] .continue-label,html[data-ls-theme="dark"] .eyebrow{color:#78b8ff!important}
 html[data-ls-theme="dark"] :where(.heading-mark,.empty-icon,.library-cover){background:#101010!important;border-color:#292929!important;color:#8fc5ff!important}
 html[data-ls-theme="dark"] :where(.topbar,.header,.header.home-header){backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+
+
+/* Specificity pass: remove legacy blue gradients from the Library dark theme. */
+html[data-ls-theme="dark"] body .continue-card,
+html[data-ls-theme="dark"] body .library-card,
+html[data-ls-theme="dark"] body .tabs,
+html[data-ls-theme="dark"] body .tabs button.active,
+html[data-ls-theme="dark"] body .empty,
+html[data-ls-theme="dark"] body .count{
+  background:#080808!important;background-image:none!important;color:#f5f5f5!important;
+  border-color:#262626!important;box-shadow:none!important;
+}
+html[data-ls-theme="dark"] body .continue-card .library-cover,
+html[data-ls-theme="dark"] body .library-card .library-cover{
+  background:#101010!important;
+}
+html[data-ls-theme="dark"] body .tabs button.active{
+  background:#174b7d!important;color:#fff!important;border-color:#2878bd!important;
+}
+html[data-ls-theme="dark"] body .continue-card .continue-action{
+  background:#0877ed!important;color:#fff!important;border-color:#0877ed!important;
+}
