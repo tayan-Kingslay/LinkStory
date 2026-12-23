@@ -58,6 +58,9 @@
   if(!document.querySelector('link[href^="at4-global-visual.css"]')){
     const visualLink=document.createElement('link');visualLink.rel='stylesheet';visualLink.href=visualHref;document.head.appendChild(visualLink);
   }
+  if(!document.querySelector('link[href^="pure-black-overrides.css"]')){
+    const themeLink=document.createElement('link');themeLink.rel='stylesheet';themeLink.href='pure-black-overrides.css?v=2';document.head.appendChild(themeLink);
+  }
   const cssHref='at4-global-navigation.css?v=2';
   if(!document.querySelector('link[href^="at4-global-navigation.css"]')){
     const link=document.createElement('link');link.rel='stylesheet';link.href=cssHref;document.head.appendChild(link);
