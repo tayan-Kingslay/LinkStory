@@ -1180,3 +1180,72 @@ html[data-ls-theme="dark"] body:has(#myPhotosSection) #lsBottomNav a.active{
 }
 </style>
 </body></html>
+<style id="ls-profile-dark-amoled-p1">
+/* LinkStory perfil, modo escuro preto total. Parte 1. */
+html[data-ls-theme="dark"]{
+ color-scheme:dark;
+ --b:#fff;--i:#f5f5f5;--m:#8a8a8a;--l:#1f1f1f;
+ --ls-blue:#fff;--ls-deep:#000;--ls-ink:#f5f5f5;--ls-muted:#8a8a8a;--ls-line:#1f1f1f;--ls-soft:#0a0a0a;
+ -webkit-tap-highlight-color:transparent;
+}
+html[data-ls-theme="dark"],
+html[data-ls-theme="dark"] body{background:#000!important;background-image:none!important;color:#f5f5f5!important}
+
+/* Cabeçalho */
+html[data-ls-theme="dark"] .top,
+html[data-ls-theme="dark"] .topbar{
+ background:rgba(0,0,0,.82)!important;border-color:#1f1f1f!important;
+ box-shadow:0 1px 0 #1a1a1a!important;
+ -webkit-backdrop-filter:blur(24px) saturate(160%)!important;backdrop-filter:blur(24px) saturate(160%)!important;
+}
+html[data-ls-theme="dark"] .back,
+html[data-ls-theme="dark"] .menu,
+html[data-ls-theme="dark"] .menu-btn{background:#111!important;border-color:#262626!important;color:#fff!important;transition:background .22s ease,transform .16s ease!important}
+html[data-ls-theme="dark"] .back:active,
+html[data-ls-theme="dark"] .menu:active,
+html[data-ls-theme="dark"] .menu-btn:active{transform:scale(.92)!important}
+html[data-ls-theme="dark"] .brand,
+html[data-ls-theme="dark"] .logo{color:#fff!important}
+html[data-ls-theme="dark"] .brand b{color:#fff!important}
+
+/* Nome e informações */
+html[data-ls-theme="dark"] h1,
+html[data-ls-theme="dark"] h2,
+html[data-ls-theme="dark"] h3{color:#fff!important}
+html[data-ls-theme="dark"] .ey{color:#bdbdbd!important}
+html[data-ls-theme="dark"] .muted,
+html[data-ls-theme="dark"] .info p{color:#8a8a8a!important}
+html[data-ls-theme="dark"] .profile{border-bottom-color:#1f1f1f!important}
+html[data-ls-theme="dark"] .account-pill{background:#0a0a0a!important;border-color:#262626!important;color:#9a9a9a!important}
+html[data-ls-theme="dark"] .account-pill strong{color:#fff!important}
+
+/* Cabeçalho de seção e vazio */
+html[data-ls-theme="dark"] .publish,
+html[data-ls-theme="dark"] .edit{color:#fff!important}
+html[data-ls-theme="dark"] .empty{background:#0a0a0a!important;border-color:#2a2a2a!important;color:#8a8a8a!important}
+html[data-ls-theme="dark"] .empty strong{color:#fff!important}
+
+/* Cartões das obras */
+html[data-ls-theme="dark"] .work{background:#0a0a0a!important;border-color:#1f1f1f!important;box-shadow:0 10px 30px rgba(0,0,0,.6)!important;transition:border-color .22s ease,transform .18s ease!important}
+html[data-ls-theme="dark"] .work:hover{border-color:#3a3a3a!important}
+html[data-ls-theme="dark"] .work:active{transform:scale(.985)!important}
+html[data-ls-theme="dark"] .work-number{background:#fff!important;color:#000!important;box-shadow:0 3px 10px rgba(0,0,0,.5)!important}
+html[data-ls-theme="dark"] .cover{background-color:#111!important;color:#fff!important}
+html[data-ls-theme="dark"] .info h3{color:#fff!important}
+
+/* Botões com transição */
+html[data-ls-theme="dark"] .btn{background:#111!important;border-color:#262626!important;color:#e5e5e5!important;transition:background .22s ease,border-color .22s ease,transform .16s ease!important}
+html[data-ls-theme="dark"] .btn:hover{background:#1a1a1a!important;border-color:#fff!important}
+html[data-ls-theme="dark"] .btn:active{transform:scale(.95)!important}
+html[data-ls-theme="dark"] .primary,
+html[data-ls-theme="dark"] .btn.primary{background:#fff!important;color:#000!important;border-color:#fff!important}
+html[data-ls-theme="dark"] .primary:hover,
+html[data-ls-theme="dark"] .btn.primary:hover{background:#e5e5e5!important}
+
+/* Seleção, rolagem e movimento reduzido */
+html[data-ls-theme="dark"] ::selection{background:#fff;color:#000}
+html[data-ls-theme="dark"] *{scrollbar-color:#2a2a2a transparent}
+@media(prefers-reduced-motion:reduce){
+ html[data-ls-theme="dark"] *{transition:none!important}
+}
+</style>
