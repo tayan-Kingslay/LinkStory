@@ -215,3 +215,13 @@ body:has(#s1) .studio-extra-remove svg{display:block!important;width:21px!import
 body:has(#s1) .studio-extra-remove.empty-slot{opacity:.78}
 body:has(#s1) .studio-extra-remove.has-image{opacity:.9}
 body:has(#s1) .studio-extra-remove:active{transform:scale(.92)}
+
+/* Acabamento dos controles: X discreto e ícone extra consistente */
+body:has(#s1) .studio-page-remove{position:absolute!important;top:17px!important;right:17px!important;display:grid!important;place-items:center!important;width:28px!important;height:28px!important;padding:0!important;border:0!important;border-radius:50%!important;background:transparent!important;color:#64748b!important;box-shadow:none!important;font-size:0!important;line-height:1!important;opacity:.82!important;z-index:4!important}
+body:has(#s1) .studio-page-remove svg{width:20px!important;height:20px!important}
+body:has(#s1) .studio-page-remove:active{background:transparent!important;transform:scale(.9)}
+html[data-ls-theme="dark"] body:has(#s1) .studio-page-remove{color:#cbd5e1!important}
+body:has(#s1) .studio-extra-remove{width:28px!important;height:28px!important;top:17px!important;right:17px!important;color:#64748b!important;opacity:.82!important}
+body:has(#s1) .studio-extra-remove svg{width:19px!important;height:19px!important}
+body:has(#s1) .studio-action-icon{position:relative!important;width:42px!important;height:42px!important}
+body:has(#s1) .studio-extra-action-icon svg{width:40px!important;height:40px!important;overflow:visible!important}
