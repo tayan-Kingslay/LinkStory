@@ -208,3 +208,10 @@ body:has(#s1) .studio-extra-remove svg{width:21px;height:21px}
 html[data-ls-theme="dark"] body:has(#s1) .studio-extra-slot{background:#050505!important;color:#f5f5f5!important;border-color:#303030!important}
 html[data-ls-theme="dark"] body:has(#s1) .studio-extra-preview{background:#2d2d2d!important;color:#c7c7c7!important;border-color:#484848!important}
 @media(max-width:600px){body:has(#s1) .studio-extra-preview{min-height:132px}}
+
+/* X remove o espaço vazio; lixeira remove apenas a imagem preenchida */
+body:has(#s1) .studio-extra-remove{position:absolute!important;top:24px!important;right:24px!important;z-index:3!important;display:grid!important;place-items:center!important;width:34px!important;height:34px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:inherit!important;box-shadow:none!important;cursor:pointer!important}
+body:has(#s1) .studio-extra-remove svg{display:block!important;width:21px!important;height:21px!important}
+body:has(#s1) .studio-extra-remove.empty-slot{opacity:.78}
+body:has(#s1) .studio-extra-remove.has-image{opacity:.9}
+body:has(#s1) .studio-extra-remove:active{transform:scale(.92)}
