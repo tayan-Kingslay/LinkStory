@@ -72,3 +72,15 @@ body:has(#s1) #studioPreview{background:#080808!important}
 .studio-reader-preview-top{position:sticky;top:62px}
 .studio-reader-preview-top button{width:auto;border-radius:10px;padding:0 10px;font-size:11px}
 @media(max-width:520px){.studio-presentation{padding:16px}.studio-preview-footer{grid-template-columns:1fr 1fr}.studio-preview-shell{border-radius:16px}}
+
+/* Mobile publishing page fixes */
+html{background:#000!important}
+html body:has(#s1){background:#000!important;color:#f5f5f5!important;min-height:100vh}
+html body:has(#s1) .wrap{background:transparent!important}
+html body:has(#s1) #lsBottomNav{display:none!important}
+html body:has(#s1) .top,html body:has(#s1) .topbar{background:#080808!important;border-color:#222!important}
+html body:has(#s1) .intro{background:#080808!important;color:#fff!important}
+html body:has(#s1) .card{background:#080808!important;color:#f5f5f5!important}
+html body:has(#s1) .actions{position:relative;z-index:2}
+html body:has(#s1) .btn{min-height:48px;touch-action:manipulation}
+html body:has(#s1) .wrap{padding-bottom:calc(36px + env(safe-area-inset-bottom))!important}
