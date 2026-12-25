@@ -1,5 +1,5 @@
 (()=>{
-  const src="assets/linkstory-logo-default.svg?v=1";
+  const src="assets/linkstory-logo.svg?v=1";
   const version="4";
   const add=(rel,href)=>{const x=document.createElement("link");x.rel=rel;x.href=href;document.head.appendChild(x)};
   add("icon",src); add("apple-touch-icon",src);
