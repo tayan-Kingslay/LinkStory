@@ -167,3 +167,29 @@ html[data-ls-theme="dark"] body:has(#s1) .studio-preview-shell{background:#08080
 html[data-ls-theme="dark"] body:has(#s1) .studio-preview-top,
 html[data-ls-theme="dark"] body:has(#s1) .studio-reader-preview-top,
 html[data-ls-theme="dark"] body:has(#s1) .studio-preview-footer{background:#101010!important;color:#f5f5f5!important;border-color:#292929!important}
+
+
+/* AT4 · cartões de página em coluna, ícones fotográficos e ações condicionais */
+body:has(#s1) .page-list{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:14px!important;width:100%!important}
+body:has(#s1) .studio-page-card{width:100%!important;min-height:0!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;padding:16px!important;border-radius:16px!important;gap:12px!important}
+body:has(#s1) .studio-page-preview{width:100%!important;min-height:150px!important;padding:20px!important;border:1px dashed currentColor!important;border-radius:12px!important;box-sizing:border-box!important}
+body:has(#s1) .studio-page-preview img{display:block!important;width:100%!important;max-width:100%!important;max-height:560px!important;height:auto!important;object-fit:contain!important;border-radius:8px!important}
+body:has(#s1) .studio-photo-icon{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;font-size:0!important;line-height:1!important}
+body:has(#s1) .studio-photo-icon svg{display:block!important;width:30px!important;height:30px!important}
+body:has(#s1) .studio-photo-add svg{width:32px!important;height:32px!important}
+body:has(#s1) .studio-page-remove{display:grid!important;place-items:center!important;width:36px!important;height:36px!important;top:12px!important;right:12px!important;padding:0!important;border:1px solid currentColor!important;border-radius:10px!important;background:transparent!important;color:inherit!important;font-size:0!important;line-height:1!important}
+body:has(#s1) .studio-page-remove svg{display:block!important;width:19px!important;height:19px!important}
+body:has(#s1) .studio-add-controls{grid-template-columns:1fr 1fr!important;align-items:stretch!important}
+body:has(#s1) .studio-add-option{min-height:132px!important;border:1px solid var(--ls-line,#dce2e9)!important;border-radius:14px!important;background:#eef1f5!important;color:#17212d!important}
+html[data-ls-theme="dark"] body:has(#s1) .studio-add-option{background:#2d2d2d!important;border-color:#484848!important;color:#f5f5f5!important}
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-page-card{background:#fff!important;border-color:#d6dce4!important;color:#17212d!important}
+html[data-ls-theme="dark"] body:has(#s1) .studio-page-card{background:#050505!important;border-color:#303030!important;color:#f5f5f5!important}
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-page-preview{background:#eef1f5!important;color:#526174!important;border-color:#cbd3dd!important}
+html[data-ls-theme="dark"] body:has(#s1) .studio-page-preview{background:#2d2d2d!important;color:#c7c7c7!important;border-color:#484848!important}
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-page-remove{background:#fff!important;color:#526174!important;border-color:#cbd3dd!important}
+html[data-ls-theme="dark"] body:has(#s1) .studio-page-remove{background:#171717!important;color:#f5f5f5!important;border-color:#484848!important}
+body:has(#s1) .studio-bottom-actions .btn{background:var(--ls-button-bg,#fff)!important;color:var(--ls-ink,#17212d)!important;border:1px solid var(--ls-line,#cbd3dd)!important}
+body:has(#s1) .studio-bottom-actions .btn.primary{background:var(--ls-blue,#0877ed)!important;color:#fff!important;border:1px solid var(--ls-blue,#0877ed)!important}
+html[data-ls-theme="dark"] body:has(#s1) .studio-bottom-actions .btn{background:#171717!important;color:#f5f5f5!important;border-color:#484848!important}
+html[data-ls-theme="dark"] body:has(#s1) .studio-bottom-actions .btn.primary{background:#0877ed!important;color:#fff!important;border-color:#0877ed!important}
+@media(max-width:600px){body:has(#s1) .studio-page-preview{min-height:132px!important}body:has(#s1) .studio-add-controls{grid-template-columns:1fr 1fr!important}}
