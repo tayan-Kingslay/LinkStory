@@ -225,3 +225,45 @@ body:has(#s1) .studio-extra-remove{width:28px!important;height:28px!important;to
 body:has(#s1) .studio-extra-remove svg{width:19px!important;height:19px!important}
 body:has(#s1) .studio-action-icon{position:relative!important;width:42px!important;height:42px!important}
 body:has(#s1) .studio-extra-action-icon svg{width:40px!important;height:40px!important;overflow:visible!important}
+
+
+/* Correção final dos controles X e dos botões de ação */
+body:has(#s1) .studio-page-card{position:relative!important}
+body:has(#s1) .studio-page-remove,
+body:has(#s1) .studio-extra-remove{
+  position:absolute!important;top:10px!important;right:10px!important;
+  width:26px!important;height:26px!important;min-width:26px!important;min-height:26px!important;
+  display:grid!important;place-items:center!important;padding:0!important;margin:0!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  background-color:transparent!important;box-shadow:none!important;outline:0!important;
+  appearance:none!important;-webkit-appearance:none!important;
+  color:#64748b!important;opacity:.9!important;z-index:8!important;
+}
+body:has(#s1) .studio-page-remove svg,
+body:has(#s1) .studio-extra-remove svg{display:block!important;width:19px!important;height:19px!important}
+body:has(#s1) .studio-page-remove:focus,
+body:has(#s1) .studio-extra-remove:focus{outline:none!important;box-shadow:none!important}
+body:has(#s1) .studio-page-remove:active,
+body:has(#s1) .studio-extra-remove:active{background:transparent!important;transform:scale(.9)}
+html[data-ls-theme="dark"] body:has(#s1) .studio-page-remove,
+html[data-ls-theme="dark"] body:has(#s1) .studio-extra-remove{color:#d1d5db!important}
+
+/* Preview neutro e publicar como ação principal, com contraste nos dois temas */
+body:has(#s1) #studioPreview{
+  min-height:58px!important;border:1.5px solid #cbd5e1!important;
+  border-radius:14px!important;background:#f1f5f9!important;
+  color:#17212d!important;font-weight:700!important;box-shadow:none!important;
+}
+body:has(#s1) #publish{
+  min-height:58px!important;border:1.5px solid #0877ed!important;
+  border-radius:14px!important;background:#0877ed!important;
+  color:#fff!important;font-weight:700!important;box-shadow:0 5px 14px #0877ed20!important;
+}
+body:has(#s1) #studioPreview:active,
+body:has(#s1) #publish:active{transform:translateY(1px)}
+html[data-ls-theme="dark"] body:has(#s1) #studioPreview{
+  background:#202020!important;color:#f5f5f5!important;border-color:#454545!important;
+}
+html[data-ls-theme="dark"] body:has(#s1) #publish{
+  background:#0877ed!important;color:#fff!important;border-color:#0877ed!important;
+}
