@@ -11,7 +11,7 @@ const steps=[
 ];
 const robot='<svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 7v7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="5" r="3" fill="#2d8bea"/><rect x="10" y="16" width="44" height="36" rx="12" fill="#fff" stroke="#2879ce" stroke-width="3"/><path d="M18 27h28" stroke="#d9eaff" stroke-width="3" stroke-linecap="round"/><circle cx="23" cy="34" r="4" fill="#2879ce"/><circle cx="41" cy="34" r="4" fill="#2879ce"/><path d="M24 43c4 4 12 4 16 0" stroke="#2879ce" stroke-width="3" stroke-linecap="round"/><path d="M5 30h5M54 30h5M20 55v4M44 55v4" stroke="#2879ce" stroke-width="3" stroke-linecap="round"/></svg>';
 let index=0,overlay,dialog,copy,title,dots,next,skip;
-function open(start=0){index=start;render();overlay.hidden=false;document.body.style.overflow='hidden';next.focus()}
+function open(start=0){index=start;render();try{localStorage.setItem('lsStudioGuideSeen','1')}catch{}overlay.hidden=false;document.body.style.overflow='hidden';next.focus()}
 function close(){overlay.hidden=true;document.body.style.overflow='';try{localStorage.setItem('lsStudioGuideSeen','1')}catch{}}
 function render(){const s=steps[index];title.textContent=s.title;copy.textContent=s.copy;dots.replaceChildren();steps.forEach((_,i)=>{const dot=document.createElement('i');if(i<=index)dot.className='on';dots.append(dot)});next.textContent=index===steps.length-1?'Começar a publicar':'Próximo';skip.textContent=index===0?'Pular explicação':'Fechar'}
 function init(){const intro=document.querySelector('.intro');if(!intro||document.getElementById('lsGuideOverlay'))return;
