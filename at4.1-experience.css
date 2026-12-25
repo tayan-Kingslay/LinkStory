@@ -92,171 +92,31 @@ html[data-ls-theme="dark"] body:has(.messages-page-title) .empty strong{color:#e
  .ls-tap-pulse{transform:scale(.95)!important;filter:brightness(.97);transition:transform .12s ease!important}
 }
 
-/* Natal discreto — logo, pequeno gorro e barra de carregamento. */
+/* Splash original do LinkStory: marca original e carregamento azul, sem tema sazonal. */
 #lsStartupSplash{
-  gap:0!important;
-  overflow:hidden!important;
-  background:#fff!important;
-  color:#176fd2!important;
+ gap:0!important;
+ overflow:hidden!important;
+ background:radial-gradient(ellipse at 50% 43%,rgba(31,125,232,.10),transparent 48%),linear-gradient(145deg,#fff 0%,#f4f8ff 100%)!important;
+ color:#126fce!important;
 }
-#lsStartupSplash .ls-xmas-logo{
-  position:relative!important;
-  display:grid!important;
-  place-items:center!important;
-  width:min(210px,60vw)!important;
-  margin:0 0 24px!important;
-  padding:0!important;
-  background:transparent!important;
-  border:0!important;
-  box-shadow:none!important;
+#lsStartupSplash .ls-startup-brand{
+ display:grid!important;place-items:center!important;
+ width:min(250px,68vw)!important;margin:0 0 34px!important;
+ padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;
 }
-#lsStartupSplash .ls-xmas-logo:before{content:none!important}
-#lsStartupSplash .ls-xmas-logo img{
-  display:block!important;
-  width:100%!important;
-  max-height:82px!important;
-  object-fit:contain!important;
-  animation:lsSplashLogoIn .38s cubic-bezier(.2,.8,.2,1) both!important;
-}
-#lsStartupSplash .ls-xmas-hat{
-  position:absolute!important;
-  top:-8px!important;
-  right:12px!important;
-  width:24px!important;
-  height:15px!important;
-  transform:rotate(17deg)!important;
-  border-radius:15px 15px 3px 3px!important;
-  background:#c92b3b!important;
-  box-shadow:none!important;
-}
-#lsStartupSplash .ls-xmas-hat:before{
-  content:"";
-  position:absolute;
-  right:-3px;
-  bottom:-2px;
-  width:29px;
-  height:5px;
-  border-radius:8px;
-  background:#fff;
-}
-#lsStartupSplash .ls-xmas-hat:after{
-  content:"";
-  position:absolute;
-  right:-2px;
-  top:-4px;
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:#fff;
+#lsStartupSplash .ls-startup-brand img{
+ display:block!important;width:100%!important;max-height:104px!important;
+ object-fit:contain!important;animation:lsSplashLogoIn .38s cubic-bezier(.2,.8,.2,1) both!important;
 }
 #lsStartupSplash .ls-splash-progress{
-  width:min(260px,70vw)!important;
-  height:8px!important;
-  border:0!important;
-  border-radius:99px!important;
-  background:#e9eef4!important;
-  overflow:hidden!important;
-  box-shadow:none!important;
+ width:min(300px,76vw)!important;height:10px!important;border:1px solid rgba(20,105,195,.08)!important;
+ border-radius:999px!important;background:#e3edf9!important;
+ box-shadow:0 5px 18px rgba(28,104,184,.08),inset 0 1px 2px rgba(33,81,130,.06)!important;
+ overflow:hidden!important;
 }
 #lsStartupSplash .ls-splash-progress span{
-  display:block!important;
-  width:34%!important;
-  height:100%!important;
-  border:0!important;
-  border-radius:inherit!important;
-  background:linear-gradient(90deg,#0b72e7 0%,#0b72e7 78%,#c92b3b 78%,#c92b3b 100%)!important;
-  transform:translateX(-110%)!important;
-  animation:lsChristmasProgress 1.05s linear infinite!important;
-  box-shadow:none!important;
-  will-change:transform;
+ display:block!important;width:0%;height:100%!important;border:0!important;border-radius:inherit!important;
+ background:linear-gradient(90deg,#0b72e7,#56a8ff)!important;transform:none!important;
+ animation:none!important;transition:width .16s linear!important;box-shadow:none!important;
 }
-@keyframes lsChristmasProgress{
-  from{transform:translateX(-110%)}
-  to{transform:translateX(310%)}
-}
-@media(prefers-reduced-motion:reduce){
-  #lsStartupSplash .ls-xmas-logo img{animation:none!important}
-  #lsStartupSplash .ls-splash-progress span{transition:none!important}
-}
-
-
-/* Startup: progresso real e revelação da página somente após o carregamento. */
-#lsStartupSplash .ls-splash-progress span{
-  width:0%;
-  transform:none!important;
-  animation:none!important;
-  transition:width .16s linear!important;
-}
-@media(prefers-reduced-motion:no-preference){
-  html.ls-startup-ready body{animation:lsHomeReveal .42s cubic-bezier(.2,.72,.22,1) both!important}
-  #lsStartupSplash.is-hiding{animation:lsSplashOut .42s ease-in both!important}
-  @keyframes lsHomeReveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-}
-@media(prefers-reduced-motion:reduce){
-  #lsStartupSplash .ls-splash-progress span{transition:none!important}
-  html.ls-startup-ready body{opacity:1!important;transform:none!important}
-}
-
-
-/* Startup azul moderno: marca idêntica à home e pausa curta antes da conclusão. */
-#lsStartupSplash{
-  gap:0!important;
-  background:
-    radial-gradient(ellipse at 50% 43%,rgba(31,125,232,.10),transparent 48%),
-    linear-gradient(145deg,#ffffff 0%,#f4f8ff 100%)!important;
-  color:#126fce!important;
-}
-#lsStartupSplash .ls-xmas-logo{
-  width:min(250px,68vw)!important;
-  margin:0 0 34px!important;
-}
-#lsStartupSplash .ls-xmas-logo img{
-  width:100%!important;
-  max-height:104px!important;
-  object-fit:contain!important;
-}
-#lsStartupSplash .ls-xmas-hat{display:none!important}
-#lsStartupSplash .ls-splash-progress{
-  width:min(300px,76vw)!important;
-  height:10px!important;
-  border:1px solid rgba(20,105,195,.08)!important;
-  border-radius:999px!important;
-  background:#e3edf9!important;
-  box-shadow:0 5px 18px rgba(28,104,184,.08),inset 0 1px 2px rgba(33,81,130,.06)!important;
-  overflow:hidden!important;
-}
-#lsStartupSplash .ls-splash-progress span{
-  height:100%!important;
-  border-radius:inherit!important;
-  background:linear-gradient(90deg,#0b72e7 0%,#1688f5 55%,#55b4ff 100%)!important;
-  box-shadow:0 0 12px rgba(16,126,232,.3)!important;
-  transform:none!important;
-  animation:none!important;
-  transition:width .28s cubic-bezier(.2,.7,.2,1)!important;
-}
-@media(prefers-reduced-motion:reduce){
-  #lsStartupSplash .ls-splash-progress span{transition:none!important}
-}
-
-
-/* Startup progress: mantém o progresso real e devolve o brilho animado da barrinha. */
-#lsStartupSplash .ls-splash-progress span{
-  position:relative!important;
-  overflow:hidden!important;
-}
-#lsStartupSplash .ls-splash-progress span::after{
-  content:""!important;
-  position:absolute!important;
-  inset:0!important;
-  border-radius:inherit!important;
-  background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,.08) 34%,rgba(255,255,255,.72) 50%,rgba(255,255,255,.08) 66%,transparent 100%)!important;
-  transform:translateX(-110%)!important;
-  animation:lsStartupProgressShine 1.05s linear infinite!important;
-  pointer-events:none!important;
-}
-@keyframes lsStartupProgressShine{
-  to{transform:translateX(110%)}
-}
-@media(prefers-reduced-motion:reduce){
-  #lsStartupSplash .ls-splash-progress span::after{animation:none!important;display:none!important}
-}
+@media(prefers-reduced-motion:reduce){#lsStartupSplash .ls-startup-brand img{animation:none!important}#lsStartupSplash .ls-splash-progress span{transition:none!important}}
