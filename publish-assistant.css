@@ -1,5 +1,5 @@
 /* LinkStory · Assistente guiado do Estúdio */
-.ls-guide-launch{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:10px 14px;border:1px solid var(--l,#dbe5f0);border-radius:999px;background:var(--card,#fff);color:inherit;font:700 13px inherit;cursor:pointer}
+.ls-guide-launch{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:10px 14px;border:1px solid var(--l,#dbe5f0);border-radius:999px;background:var(--card,#fff);color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .ls-guide-launch .ls-guide-mini{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#e8f3ff;color:#1769c2;font-size:17px}
 .ls-guide-overlay[hidden]{display:none!important}.ls-guide-overlay{position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:18px;background:rgba(8,17,30,.58);backdrop-filter:blur(7px)}
 .ls-guide-dialog{width:min(480px,100%);max-height:min(88dvh,760px);overflow:auto;border:1px solid #dce7f4;border-radius:24px;background:#fff;color:#172337;box-shadow:0 28px 90px rgba(0,0,0,.28);padding:22px}
