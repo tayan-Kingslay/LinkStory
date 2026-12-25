@@ -84,3 +84,86 @@ html body:has(#s1) .card{background:#080808!important;color:#f5f5f5!important}
 html body:has(#s1) .actions{position:relative;z-index:2}
 html body:has(#s1) .btn{min-height:48px;touch-action:manipulation}
 html body:has(#s1) .wrap{padding-bottom:calc(36px + env(safe-area-inset-bottom))!important}
+
+/* Theme-aware publishing studio: follows the user's LinkStory theme */
+html:not([data-ls-theme="dark"]),html:not([data-ls-theme="dark"]) body:has(#s1){
+  background:#f3f4f6!important;color:#17212d!important;
+}
+html:not([data-ls-theme="dark"]) body:has(#s1) .top,
+html:not([data-ls-theme="dark"]) body:has(#s1) .topbar,
+html:not([data-ls-theme="dark"]) body:has(#s1) .intro,
+html:not([data-ls-theme="dark"]) body:has(#s1) .card,
+html:not([data-ls-theme="dark"]) body:has(#s1) .mirror{
+  background:#fff!important;color:#17212d!important;border-color:#dce2e9!important;
+}
+html:not([data-ls-theme="dark"]) body:has(#s1) .intro h1,
+html:not([data-ls-theme="dark"]) body:has(#s1) .head h2,
+html:not([data-ls-theme="dark"]) body:has(#s1) .field label,
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-section-title strong,
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-page-top,
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-add-option,
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-bottom-actions .btn{
+  color:#17212d!important;
+}
+html:not([data-ls-theme="dark"]) body:has(#s1) .intro p,
+html:not([data-ls-theme="dark"]) body:has(#s1) .head p,
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-help,
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-page-bottom,
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-add-option small{
+  color:#647184!important;
+}
+html:not([data-ls-theme="dark"]) body:has(#s1) .field input,
+html:not([data-ls-theme="dark"]) body:has(#s1) .field textarea,
+html:not([data-ls-theme="dark"]) body:has(#s1) .field select{
+  background:#fff!important;color:#17212d!important;border-color:#cbd3dd!important;
+}
+html:not([data-ls-theme="dark"]) body:has(#s1) .upload,
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-upload-tile{
+  background:#eef1f5!important;color:#17212d!important;border-color:#cbd3dd!important;
+}
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-page-card{
+  background:#fff!important;color:#17212d!important;border-color:#d6dce4!important;
+}
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-page-preview,
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-photo-icon,
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-plus-icon,
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-grip{color:#526174!important}
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-section-title span{background:#e8edf3!important;color:#586579!important}
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-bottom-actions .btn{
+  background:#fff!important;border-color:#cbd3dd!important;
+}
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-bottom-actions .btn.primary{
+  background:#f0f2f5!important;border-color:#00a85a!important;color:#17212d!important;
+}
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-preview-shell{
+  background:#fff!important;color:#17212d!important;border-color:#d6dce4!important;
+}
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-preview-top,
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-reader-preview-top,
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-preview-footer{
+  background:#f3f5f8!important;color:#17212d!important;border-color:#d6dce4!important;
+}
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-presentation p,
+html:not([data-ls-theme="dark"]) body:has(#s1) .studio-preview-comments{color:#647184!important}
+html[data-ls-theme="dark"] body:has(#s1){
+  background:#000!important;color:#f5f5f5!important;
+}
+html[data-ls-theme="dark"] body:has(#s1) .top,
+html[data-ls-theme="dark"] body:has(#s1) .topbar,
+html[data-ls-theme="dark"] body:has(#s1) .intro,
+html[data-ls-theme="dark"] body:has(#s1) .card,
+html[data-ls-theme="dark"] body:has(#s1) .mirror{
+  background:#080808!important;color:#f5f5f5!important;border-color:#262626!important;
+}
+html[data-ls-theme="dark"] body:has(#s1) .field input,
+html[data-ls-theme="dark"] body:has(#s1) .field textarea,
+html[data-ls-theme="dark"] body:has(#s1) .field select{
+  background:#171717!important;color:#fff!important;border-color:#383838!important;
+}
+html[data-ls-theme="dark"] body:has(#s1) .studio-page-card{background:#050505!important;color:#f5f5f5!important;border-color:#303030!important}
+html[data-ls-theme="dark"] body:has(#s1) .studio-upload-tile,
+html[data-ls-theme="dark"] body:has(#s1) .upload{background:#2d2d2d!important;color:#fff!important;border-color:#484848!important}
+html[data-ls-theme="dark"] body:has(#s1) .studio-preview-shell{background:#080808!important;color:#f5f5f5!important}
+html[data-ls-theme="dark"] body:has(#s1) .studio-preview-top,
+html[data-ls-theme="dark"] body:has(#s1) .studio-reader-preview-top,
+html[data-ls-theme="dark"] body:has(#s1) .studio-preview-footer{background:#101010!important;color:#f5f5f5!important;border-color:#292929!important}
