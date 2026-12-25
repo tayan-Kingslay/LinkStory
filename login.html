@@ -339,6 +339,135 @@ html[data-ls-theme="dark"] body:has(.login-box) .intro,html[data-ls-theme="dark"
 html[data-ls-theme="dark"] body:has(.login-box) .guest-entry{background:#101010!important;border-color:#292929!important;color:#c7d6e7!important}
 html[data-ls-theme="dark"] body:has(.login-box) .guest-entry small{color:#91a0b2!important}
 html[data-ls-theme="dark"] body:has(.login-box) .saved-session{background:#101b29!important;border-color:#233d59!important;color:#d9eaff!important}
+
+/* LINKSTORY AUTH — Editorial Storyworld, AT4 */
+:root{--auth-blue:#247fe5;--auth-ink:#14253d;--auth-muted:#71839a}
+body:has(.auth-layout){min-height:100svh!important;overflow-x:hidden!important;background:#f4f7fc!important;color:var(--auth-ink)!important}
+body:has(.auth-layout) .topbar,body:has(.auth-layout) .top{
+ position:relative!important;top:auto!important;z-index:10!important;display:flex!important;align-items:center!important;
+ width:min(1180px,calc(100% - 48px))!important;height:64px!important;margin:16px auto 0!important;padding:0 8px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+body:has(.auth-layout) .topbar .back,body:has(.auth-layout) .top .back{
+ width:42px!important;height:42px!important;flex:0 0 42px!important;border:1px solid #dce6f2!important;border-radius:14px!important;
+ background:#fff!important;color:#315579!important;box-shadow:0 5px 16px rgba(23,55,91,.06)!important;font-size:24px!important;
+}
+body:has(.auth-layout) .topbar .logo,body:has(.auth-layout) .top .logo{
+ margin-left:13px!important;color:#14253d!important;font-size:23px!important;font-weight:950!important;letter-spacing:-1.5px!important;
+}
+body:has(.auth-layout) .topbar .logo b,body:has(.auth-layout) .top .logo b{color:#247fe5!important}
+body:has(.auth-layout) .menu-btn,body:has(.auth-layout) #lsBottomNav{display:none!important}
+body:has(.auth-layout) main{
+ display:block!important;width:100%!important;max-width:none!important;min-height:calc(100svh - 80px)!important;
+ margin:0!important;padding:clamp(22px,4vh,48px) 24px calc(34px + env(safe-area-inset-bottom))!important;
+}
+body:has(.auth-layout) .auth-layout{
+ width:min(1120px,100%)!important;max-width:1120px!important;margin:0 auto!important;
+ display:grid!important;grid-template-columns:minmax(0,1.04fr) minmax(390px,.86fr)!important;
+ align-items:center!important;gap:clamp(38px,6vw,88px)!important;text-align:left!important;
+}
+body:has(.auth-layout) .auth-showcase{
+ position:relative!important;isolation:isolate;overflow:hidden;min-height:610px!important;padding:35px 38px 32px!important;
+ display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+ border:1px solid rgba(255,255,255,.12)!important;border-radius:34px!important;
+ background:radial-gradient(ellipse at 80% 28%,rgba(61,151,255,.32),transparent 38%),radial-gradient(ellipse at 10% 90%,rgba(28,91,174,.3),transparent 42%),linear-gradient(145deg,#102c50 0%,#0b1d35 55%,#08172a 100%)!important;
+ box-shadow:0 28px 75px rgba(16,45,80,.19),inset 0 1px 0 rgba(255,255,255,.12)!important;color:#fff!important;
+}
+body:has(.auth-layout) .auth-showcase:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(130deg,#000,transparent 78%)}
+body:has(.auth-layout) .auth-showcase:after{content:"";position:absolute;z-index:-1;width:300px;height:300px;right:-130px;bottom:-155px;border:1px solid rgba(128,190,255,.22);border-radius:50%;box-shadow:0 0 0 30px rgba(128,190,255,.035),0 0 0 65px rgba(128,190,255,.025)}
+body:has(.auth-layout) .auth-showcase-top{display:flex;align-items:center;gap:11px;color:#b8d9ff;font-size:10px;font-weight:900;letter-spacing:2.2px}
+body:has(.auth-layout) .auth-showcase-top i{color:#54a5ff;font-style:normal}
+body:has(.auth-layout) .auth-orbit{width:9px;height:9px;border-radius:50%;background:#55adff;box-shadow:0 0 0 5px rgba(85,173,255,.13),0 0 18px #55adff}
+body:has(.auth-layout) .auth-art{display:block;width:min(100%,480px);height:auto;max-height:340px;margin:8px auto -3px;overflow:visible;filter:drop-shadow(0 18px 28px rgba(0,0,0,.13))}
+body:has(.auth-layout) .auth-showcase-copy{max-width:470px;margin:0 auto;width:100%}
+body:has(.auth-layout) .auth-pill{display:inline-flex;padding:8px 11px;border:1px solid rgba(136,194,255,.26);border-radius:99px;background:rgba(80,151,224,.12);color:#a9d3ff;font-size:9px;font-weight:900;letter-spacing:1.6px}
+body:has(.auth-layout) .auth-showcase h2{margin:17px 0 12px;color:#fff;font-size:clamp(30px,3.6vw,43px);line-height:1.08;letter-spacing:-2px;font-weight:900}
+body:has(.auth-layout) .auth-showcase h2 em{color:#79bdff;font-style:normal}
+body:has(.auth-layout) .auth-showcase-copy p{max-width:390px;margin:0;color:#b9cbe0;font-size:13px;line-height:1.75}
+body:has(.auth-layout) .auth-showcase-foot{display:flex;align-items:center;gap:9px;margin-top:25px;color:#8eaccd;font-size:9px;font-weight:900;letter-spacing:1.6px}
+body:has(.auth-layout) .auth-foot-dot{width:6px;height:6px;border-radius:50%;background:#53aaff;box-shadow:0 0 12px #53aaff}
+body:has(.auth-layout) .auth-content{width:100%;max-width:460px;margin:0 auto;text-align:left!important}
+body:has(.auth-layout) .eyebrow{display:inline-flex!important;padding:7px 11px!important;border:1px solid #d8e9fb!important;border-radius:99px!important;background:#eaf4ff!important;color:#287bd0!important;font-size:9px!important;letter-spacing:1.8px!important;font-weight:900!important}
+body:has(.auth-layout) h1{margin:16px 0 8px!important;color:#14253d!important;font-size:clamp(35px,4vw,47px)!important;line-height:1.04!important;letter-spacing:-2.5px!important;font-weight:950!important}
+body:has(.auth-layout) .intro{max-width:390px!important;margin:0 0 27px!important;color:#78899e!important;font-size:14px!important;line-height:1.7!important}
+body:has(.auth-layout) .form{
+ display:flex!important;flex-direction:column!important;gap:0!important;width:100%!important;margin:0!important;padding:27px!important;
+ border:1px solid #e5edf6!important;border-radius:24px!important;background:rgba(255,255,255,.94)!important;
+ box-shadow:0 22px 55px rgba(26,55,91,.085),inset 0 1px 0 #fff!important;
+}
+body:has(.auth-layout) .form label{margin:0 0 8px!important;color:#30445e!important;font-size:12px!important;font-weight:850!important}
+body:has(.auth-layout) .form input{
+ width:100%!important;height:53px!important;margin:0 0 18px!important;padding:0 15px!important;border:1px solid #dce6f1!important;
+ border-radius:13px!important;background:#f8fafd!important;color:#172a42!important;font-size:14px!important;box-shadow:none!important;
+}
+body:has(.auth-layout) .form input:focus{border-color:#70adeb!important;background:#fff!important;outline:0!important;box-shadow:0 0 0 4px rgba(36,127,229,.10)!important}
+body:has(.auth-layout) .form input::placeholder{color:#9aaabd!important}
+body:has(.auth-layout) .primary{width:100%!important;height:55px!important;min-height:55px!important;border:0!important;border-radius:14px!important;background:linear-gradient(110deg,#116fd7,#328ef2)!important;color:#fff!important;font-size:14px!important;font-weight:900!important;box-shadow:0 11px 23px rgba(25,112,211,.2)!important;transition:transform .18s ease,box-shadow .18s ease!important}
+body:has(.auth-layout) .primary:active{transform:translateY(1px) scale(.99)!important}
+body:has(.auth-layout) .bottom,body:has(.auth-layout) .login{margin:21px 0 0!important;color:#75869b!important;font-size:12px!important;text-align:center!important}
+body:has(.auth-layout) .bottom a,body:has(.auth-layout) .login a{color:#1675dc!important;font-weight:900!important}
+body:has(.auth-layout) .guest-entry{display:flex!important;flex-direction:column!important;gap:4px!important;margin:15px 0 0!important;padding:12px 14px!important;border:1px solid #e2eaf3!important;border-radius:13px!important;background:rgba(255,255,255,.55)!important;color:#49627f!important;font-size:11px!important;font-weight:850!important}
+body:has(.auth-layout) .guest-entry small{color:#8494a8!important;font-size:10px!important;font-weight:500!important;line-height:1.45!important}
+body:has(.auth-layout) .message{margin:13px 0 0!important;padding:12px 13px!important;border:1px solid #d7e9fb!important;border-radius:12px!important;background:#eef6ff!important;color:#315575!important;font-size:12px!important;line-height:1.5!important}
+body:has(.auth-layout) .role-choice{gap:10px!important;margin:2px 0 17px!important}
+body:has(.auth-layout) .role-card{min-height:90px!important;padding:13px!important;border:1px solid #dce6f1!important;border-radius:14px!important;background:#f9fbfe!important;text-align:left!important}
+body:has(.auth-layout) .role-card.selected{padding:12px!important;border:2px solid #398de8!important;background:#edf6ff!important;box-shadow:0 5px 15px rgba(25,112,211,.08)!important}
+body:has(.auth-layout) .role-card strong{color:#263b54!important;font-size:13px!important}
+body:has(.auth-layout) .role-card span{color:#74869b!important;font-size:11px!important;line-height:1.4!important}
+body:has(.auth-layout) .form>p[style]{margin:-8px 0 17px!important;color:#8292a6!important;font-size:10px!important;line-height:1.5!important}
+body:has(.auth-layout) .saved-session{margin:14px 0 0!important;padding:14px!important;border:1px solid #d7e8fa!important;border-radius:14px!important;background:#f0f7ff!important;color:#345676!important}
+@media(max-width:850px){
+ body:has(.auth-layout) main{padding:18px 18px calc(30px + env(safe-area-inset-bottom))!important}
+ body:has(.auth-layout) .auth-layout{grid-template-columns:minmax(0,1fr) minmax(340px,.9fr)!important;gap:25px!important}
+ body:has(.auth-layout) .auth-showcase{min-height:550px!important;padding:26px 24px!important}
+ body:has(.auth-layout) .auth-art{max-height:260px}
+}
+@media(max-width:680px){
+ body:has(.auth-layout) .topbar,body:has(.auth-layout) .top{width:calc(100% - 30px)!important;height:52px!important;margin:9px auto 0!important;padding:0!important}
+ body:has(.auth-layout) main{padding:14px 16px calc(28px + env(safe-area-inset-bottom))!important}
+ body:has(.auth-layout) .auth-layout{display:flex!important;flex-direction:column!important;gap:0!important;max-width:460px!important}
+ body:has(.auth-layout) .auth-showcase{width:100%!important;min-height:0!important;padding:17px 19px 18px!important;border-radius:23px!important;display:grid!important;grid-template-columns:112px minmax(0,1fr)!important;grid-template-rows:auto 1fr!important;column-gap:13px!important;align-items:center!important}
+ body:has(.auth-layout) .auth-showcase-top{grid-column:1/-1!important;font-size:8px!important;letter-spacing:1.8px!important;margin-bottom:2px!important}
+ body:has(.auth-layout) .auth-art{grid-column:1!important;grid-row:2!important;width:118px!important;height:128px!important;margin:0!important}
+ body:has(.auth-layout) .auth-showcase-copy{grid-column:2!important;grid-row:2!important;width:auto!important;margin:0!important}
+ body:has(.auth-layout) .auth-pill{padding:6px 8px!important;font-size:7px!important;letter-spacing:1px!important}
+ body:has(.auth-layout) .auth-showcase h2{margin:9px 0 6px!important;font-size:20px!important;line-height:1.1!important;letter-spacing:-.8px!important}
+ body:has(.auth-layout) .auth-showcase-copy p{font-size:10px!important;line-height:1.45!important}
+ body:has(.auth-layout) .auth-showcase-foot{margin-top:9px!important;font-size:7px!important;letter-spacing:.8px!important}
+ body:has(.auth-layout) .auth-content{max-width:430px!important;margin:22px auto 0!important}
+ body:has(.auth-layout) .eyebrow{font-size:8px!important;padding:6px 9px!important;letter-spacing:1.3px!important}
+ body:has(.auth-layout) h1{margin:10px 0 6px!important;font-size:34px!important;letter-spacing:-1.9px!important}
+ body:has(.auth-layout) .intro{margin:0 0 18px!important;font-size:12px!important;line-height:1.55!important}
+ body:has(.auth-layout) .form{padding:19px!important;border-radius:20px!important}
+ body:has(.auth-layout) .form input{height:49px!important;margin-bottom:15px!important}
+ body:has(.auth-layout) .primary{height:51px!important;min-height:51px!important}
+ body:has(.auth-layout) .role-card{min-height:76px!important;padding:10px!important}
+ body:has(.auth-layout) .role-card.selected{padding:9px!important}
+ body:has(.auth-layout) .bottom,body:has(.auth-layout) .login{margin-top:16px!important}
+ body:has(.auth-layout) .guest-entry{margin-top:11px!important}
+}
+@media(max-width:370px){
+ body:has(.auth-layout) .auth-showcase{grid-template-columns:88px minmax(0,1fr)!important;padding:14px!important;column-gap:9px!important}
+ body:has(.auth-layout) .auth-art{width:95px!important;height:112px!important}
+ body:has(.auth-layout) .auth-showcase h2{font-size:18px!important}
+ body:has(.auth-layout) .role-choice{grid-template-columns:1fr!important}
+ body:has(.auth-layout) .role-card{min-height:0!important}
+}
+html[data-ls-theme="dark"] body:has(.auth-layout){background:#050505!important;color:#f2f5f9!important}
+html[data-ls-theme="dark"] body:has(.auth-layout) .topbar .logo,html[data-ls-theme="dark"] body:has(.auth-layout) .top .logo,html[data-ls-theme="dark"] body:has(.auth-layout) h1{color:#f4f7fb!important}
+html[data-ls-theme="dark"] body:has(.auth-layout) .topbar .back,html[data-ls-theme="dark"] body:has(.auth-layout) .top .back{background:#101010!important;border-color:#292929!important;color:#dbe8f8!important}
+html[data-ls-theme="dark"] body:has(.auth-layout) .auth-content .intro,html[data-ls-theme="dark"] body:has(.auth-layout) .bottom,html[data-ls-theme="dark"] body:has(.auth-layout) .login{color:#aab7c7!important}
+html[data-ls-theme="dark"] body:has(.auth-layout) .form{background:#111!important;border-color:#292929!important;box-shadow:0 22px 55px rgba(0,0,0,.4)!important}
+html[data-ls-theme="dark"] body:has(.auth-layout) .form label,html[data-ls-theme="dark"] body:has(.auth-layout) .role-card strong{color:#e5ebf3!important}
+html[data-ls-theme="dark"] body:has(.auth-layout) .form input{background:#080808!important;border-color:#303030!important;color:#f3f6fb!important}
+html[data-ls-theme="dark"] body:has(.auth-layout) .form input::placeholder{color:#8998aa!important}
+html[data-ls-theme="dark"] body:has(.auth-layout) .role-card{background:#171717!important;border-color:#303030!important}
+html[data-ls-theme="dark"] body:has(.auth-layout) .role-card.selected{background:#10243a!important;border-color:#4d9beb!important}
+html[data-ls-theme="dark"] body:has(.auth-layout) .role-card span,html[data-ls-theme="dark"] body:has(.auth-layout) .guest-entry small{color:#a8b6c8!important}
+html[data-ls-theme="dark"] body:has(.auth-layout) .guest-entry{background:#101010!important;border-color:#292929!important;color:#d2e2f4!important}
+html[data-ls-theme="dark"] body:has(.auth-layout) .message{background:#102238!important;border-color:#1c4168!important;color:#dcecff!important}
+html[data-ls-theme="dark"] body:has(.auth-layout) .saved-session{background:#101e2d!important;border-color:#263e58!important;color:#dcecff!important}
+@media(prefers-reduced-motion:reduce){body:has(.auth-layout) .primary{transition:none!important}}
 </style><link rel="stylesheet" href="visual-system.css?v=4">
 <link rel="stylesheet" href="at3-global.css?v=1">
 <link rel="stylesheet" href="visual-refresh.css?v=2">
@@ -353,6 +482,17 @@ html[data-ls-theme="dark"] .guest-entry small{color:#aabbd0}
 .saved-session[hidden]{display:none!important}
 .saved-session button{min-height:43px;border:0;border-radius:12px;background:linear-gradient(110deg,#086fe2,#328df5);color:#fff;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
 html[data-ls-theme="dark"] .saved-session{background:#1b2e44;border-color:#3a5069;color:#d4e4f7}
-</style><link rel="stylesheet" href="at4.2-precision.css?v=1"></head><body><header class="topbar"><a class="back" href="index.html">‹</a><a class="logo" href="index.html">Link<b>Story</b></a><button class="menu-btn" id="openMenu" aria-label="Abrir menu"></button></header><dialog class="menu-dialog" id="menuDialog"><div class="menu-wrap"><div class="menu-head"><div class="menu-logo">LINKSTORY</div><button class="close" id="closeMenu">×</button></div><nav class="menu-list"><a href="index.html"><b>Início</b><strong>›</strong></a><a href="explore.html"><b>Explorar</b><strong>›</strong></a><a href="library.html"><b>Biblioteca</b><strong>›</strong></a><a href="profile.html"><b>Perfil</b><strong>›</strong></a><a href="publish.html"><b>Publicar mangá</b><strong>›</strong></a><a href="settings.html"><b>Configurações</b><strong>›</strong></a><a href="reader.html?app=reader"><b>LinkStory Reader</b><strong>›</strong></a><a href="login.html"><b>Entrar</b><strong>›</strong></a></nav></div></dialog><main><section class="login-box"><span class="eyebrow">LEIA · CRIE · COMPARTILHE</span><h1>Bem-vindo de volta.</h1><p class="intro">Suas histórias estão esperando por você. Entre e continue exatamente de onde parou.</p><div class="form"><label for="kxMail">Nome de usuário ou KX.Mail</label><input id="kxMail" type="text" placeholder="Seu usuário ou usuario@kx.mail" autocomplete="username" autocapitalize="none" spellcheck="false"><label for="password">Senha</label><input id="password" type="password" placeholder="Sua senha" autocomplete="current-password"><button class="primary" id="emailLogin" type="button">Entrar</button><div class="message" id="message" role="status" aria-live="polite"></div></div><div class="saved-session" id="savedSession" hidden><span id="savedSessionText">Sua conta já está conectada neste dispositivo.</span><button type="button" id="continueSavedSession">Continuar conectado</button></div><p class="bottom">Ainda não tem uma conta? <a href="signup.html">Criar conta</a></p><a class="guest-entry" href="index.html"><span>Explorar como visitante</span><small>Leia histórias e visite perfis públicos sem entrar na conta.</small></a></section></main><div class="ls-auth-loading" id="authLoading" role="status" aria-live="polite" aria-atomic="true" aria-label="Aguarde" hidden><div class="ls-auth-loading-card"><span class="ls-auth-spinner" aria-hidden="true"></span><strong class="ls-auth-loading-title" id="authLoadingTitle">Aguarde um instante</strong><span class="ls-auth-loading-copy">Estamos protegendo e preparando sua conta.</span></div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script><script>const d=document.getElementById('menuDialog'),msg=document.getElementById('message');openMenu.onclick=()=>d.showModal();closeMenu.onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()});function show(text){msg.textContent=text;msg.style.display='block'}const authLoading=document.getElementById('authLoading'),authLoadingTitle=document.getElementById('authLoadingTitle'),loginButton=document.getElementById('emailLogin');let authRedirecting=false;function setAuthLoading(on,title){authLoading.hidden=!on;document.body.classList.toggle('ls-auth-busy',on);loginButton.disabled=on;loginButton.setAttribute('aria-busy',String(on));authLoadingTitle.textContent=title||'Aguarde um instante'}loginButton.onclick=async()=>{const kxMail=document.getElementById('kxMail').value.trim().toLowerCase(),password=document.getElementById('password').value;if(!kxMail||!password)return show('Digite seu nome de usuário ou KX.Mail e sua senha.');msg.style.display='none';setAuthLoading(true,'Entrando na sua conta…');try{const{error}=await signInWithKxMail(kxMail,password);if(error){show('E-mail ou senha incorretos.');return}authLoadingTitle.textContent='Acesso confirmado! Abrindo o LinkStory…';authRedirecting=true;location.href='index.html?authEntry=1';return}catch(error){show('Não foi possível entrar agora. Verifique sua conexão e tente novamente.')}finally{if(!authRedirecting)setAuthLoading(false)}};// Oferece retomar a sessão persistida sem impedir a troca de conta.
+</style><link rel="stylesheet" href="at4.2-precision.css?v=1"></head><body><header class="topbar"><a class="back" href="index.html">‹</a><a class="logo" href="index.html">Link<b>Story</b></a><button class="menu-btn" id="openMenu" aria-label="Abrir menu"></button></header><dialog class="menu-dialog" id="menuDialog"><div class="menu-wrap"><div class="menu-head"><div class="menu-logo">LINKSTORY</div><button class="close" id="closeMenu">×</button></div><nav class="menu-list"><a href="index.html"><b>Início</b><strong>›</strong></a><a href="explore.html"><b>Explorar</b><strong>›</strong></a><a href="library.html"><b>Biblioteca</b><strong>›</strong></a><a href="profile.html"><b>Perfil</b><strong>›</strong></a><a href="publish.html"><b>Publicar mangá</b><strong>›</strong></a><a href="settings.html"><b>Configurações</b><strong>›</strong></a><a href="reader.html?app=reader"><b>LinkStory Reader</b><strong>›</strong></a><a href="login.html"><b>Entrar</b><strong>›</strong></a></nav></div></dialog><main><section class="login-box auth-layout"><div class="auth-showcase" aria-hidden="true">
+  <div class="auth-showcase-top"><span class="auth-orbit"></span><span class="auth-kicker">LINKSTORY <i>·</i> LEIA & CRIE</span></div>
+  <svg class="auth-art" viewBox="0 0 520 390" role="presentation">
+    <defs><linearGradient id="lsPageA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dceaff"/></linearGradient><linearGradient id="lsPageB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#69b5ff"/><stop offset="1" stop-color="#1769d2"/></linearGradient><filter id="lsShadow"><feGaussianBlur stdDeviation="12"/></filter></defs>
+    <circle cx="270" cy="190" r="150" fill="#1b75d8" opacity=".18" filter="url(#lsShadow)"/>
+    <path d="M85 276C130 210 110 111 218 78s191 8 219 91-37 159-123 174S113 348 85 276Z" fill="#2a83e8" opacity=".12"/>
+    <g transform="translate(114 43) rotate(-10 140 145)"><rect x="20" y="22" width="210" height="278" rx="19" fill="#0b1d35" opacity=".22"/><rect x="8" y="8" width="210" height="278" rx="19" fill="url(#lsPageA)"/><rect x="28" y="29" width="170" height="98" rx="10" fill="#c5e1ff"/><path d="M28 111l54-48 35 29 31-24 50 45v14H28Z" fill="#5e9fe9"/><rect x="28" y="146" width="124" height="9" rx="4.5" fill="#8ca8c8"/><rect x="28" y="166" width="164" height="7" rx="3.5" fill="#d0dceb"/><rect x="28" y="183" width="146" height="7" rx="3.5" fill="#d0dceb"/><rect x="28" y="214" width="74" height="48" rx="8" fill="#dceaff"/><rect x="112" y="214" width="86" height="48" rx="8" fill="#eaf2fc"/></g>
+    <g transform="translate(244 95) rotate(9 115 125)"><rect x="14" y="18" width="194" height="250" rx="18" fill="#07162a" opacity=".2"/><rect x="4" y="5" width="194" height="250" rx="18" fill="#fff"/><rect x="22" y="24" width="158" height="112" rx="11" fill="url(#lsPageB)"/><path d="M22 122l42-47 31 30 28-34 57 51v14H22Z" fill="#d9edff" opacity=".92"/><circle cx="142" cy="55" r="13" fill="#fff" opacity=".8"/><rect x="22" y="153" width="146" height="8" rx="4" fill="#8aa6c7"/><rect x="22" y="171" width="120" height="7" rx="3.5" fill="#d3deeb"/><rect x="22" y="188" width="146" height="7" rx="3.5" fill="#d3deeb"/><rect x="22" y="211" width="100" height="27" rx="8" fill="#e6f1ff"/></g>
+    <g fill="#fff"><path d="M412 48l7 18 18 7-18 7-7 18-7-18-18-7 18-7Z"/><circle cx="82" cy="123" r="5"/><circle cx="421" cy="280" r="4"/></g><path d="M66 303c28 23 55 29 79 20" fill="none" stroke="#72baff" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 10"/>
+  </svg>
+  <div class="auth-showcase-copy"><span class="auth-pill">UM UNIVERSO DE HISTÓRIAS</span><h2>Entre na história.<br><em>Ou crie a próxima.</em></h2><p>Um lugar para descobrir novas vozes, acompanhar suas obras favoritas e transformar ideias em mangás.</p><div class="auth-showcase-foot"><span class="auth-foot-dot"></span> SUA PRÓXIMA PÁGINA COMEÇA AQUI</div></div>
+</div><div class="auth-content"><span class="eyebrow">LEIA · CRIE · COMPARTILHE</span><h1>Bem-vindo de volta.</h1><p class="intro">Suas histórias estão esperando por você. Entre e continue exatamente de onde parou.</p><div class="form"><label for="kxMail">Nome de usuário ou KX.Mail</label><input id="kxMail" type="text" placeholder="Seu usuário ou usuario@kx.mail" autocomplete="username" autocapitalize="none" spellcheck="false"><label for="password">Senha</label><input id="password" type="password" placeholder="Sua senha" autocomplete="current-password"><button class="primary" id="emailLogin" type="button">Entrar</button><div class="message" id="message" role="status" aria-live="polite"></div></div><div class="saved-session" id="savedSession" hidden><span id="savedSessionText">Sua conta já está conectada neste dispositivo.</span><button type="button" id="continueSavedSession">Continuar conectado</button></div><p class="bottom">Ainda não tem uma conta? <a href="signup.html">Criar conta</a></p><a class="guest-entry" href="index.html"><span>Explorar como visitante</span><small>Leia histórias e visite perfis públicos sem entrar na conta.</small></a></div></section></main><div class="ls-auth-loading" id="authLoading" role="status" aria-live="polite" aria-atomic="true" aria-label="Aguarde" hidden><div class="ls-auth-loading-card"><span class="ls-auth-spinner" aria-hidden="true"></span><strong class="ls-auth-loading-title" id="authLoadingTitle">Aguarde um instante</strong><span class="ls-auth-loading-copy">Estamos protegendo e preparando sua conta.</span></div></div><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script><script>const d=document.getElementById('menuDialog'),msg=document.getElementById('message');openMenu.onclick=()=>d.showModal();closeMenu.onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()});function show(text){msg.textContent=text;msg.style.display='block'}const authLoading=document.getElementById('authLoading'),authLoadingTitle=document.getElementById('authLoadingTitle'),loginButton=document.getElementById('emailLogin');let authRedirecting=false;function setAuthLoading(on,title){authLoading.hidden=!on;document.body.classList.toggle('ls-auth-busy',on);loginButton.disabled=on;loginButton.setAttribute('aria-busy',String(on));authLoadingTitle.textContent=title||'Aguarde um instante'}loginButton.onclick=async()=>{const kxMail=document.getElementById('kxMail').value.trim().toLowerCase(),password=document.getElementById('password').value;if(!kxMail||!password)return show('Digite seu nome de usuário ou KX.Mail e sua senha.');msg.style.display='none';setAuthLoading(true,'Entrando na sua conta…');try{const{error}=await signInWithKxMail(kxMail,password);if(error){show('E-mail ou senha incorretos.');return}authLoadingTitle.textContent='Acesso confirmado! Abrindo o LinkStory…';authRedirecting=true;location.href='index.html?authEntry=1';return}catch(error){show('Não foi possível entrar agora. Verifique sua conexão e tente novamente.')}finally{if(!authRedirecting)setAuthLoading(false)}};// Oferece retomar a sessão persistida sem impedir a troca de conta.
 (async()=>{try{const saved=await getLinkStorySession(),session=saved?.data?.session;if(session?.user){const raw=String(session.user.email||'').split('@')[0];document.getElementById('savedSessionText').textContent=raw?'Conta já conectada: @'+raw:'Sua conta já está conectada neste dispositivo.';document.getElementById('savedSession').hidden=false;document.getElementById('continueSavedSession').onclick=()=>{location.href='index.html?authEntry=1'}}}catch(e){console.warn('Sessão salva indisponível:',e)}})();
 // A sessão continua persistida pelo Supabase; o usuário escolhe retomar ou trocar de conta.</script><script src="menu-button.js?v=1"></script><script src="at4-universal-navigation.js?v=1"></script><script src="at4.1-experience.js?v=1"></script></body></html>
