@@ -1,1 +1,0 @@
-drop function if exists public.clear_direct_conversation_for_me(uuid);
