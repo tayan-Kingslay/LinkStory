@@ -422,7 +422,7 @@ html[data-ls-theme="dark"] #lsBottomNav a.active:before{background:#69b2ff}
 
   let menu=document.getElementById('menuDialog')||document.getElementById('lsMenu');const header=document.querySelector('.topbar,.top,.header,body>header:not(.chat-header)');let opener=document.getElementById('openMenu')||(header&&header.querySelector('.menu-btn,.menu,.menu-button,.ls-global-menu-btn'));
   const menuMarkup=`<div class="ls-menu-wrap">
-    <div class="ls-menu-head"><div class="ls-menu-brand"><img src="assets/linkstory-logo.svg" alt="LinkStory"></div><button class="ls-menu-close" aria-label="Fechar menu">×</button></div>
+    <div class="ls-menu-head"><div class="ls-menu-brand"><img src="/assets/linkstory-brand-2026.svg" alt="LinkStory"></div><button class="ls-menu-close" aria-label="Fechar menu">×</button></div>
     <div class="ls-menu-intro"><strong>O que vamos explorar?</strong><p>Encontre histórias, acompanhe suas leituras e cuide do seu espaço.</p></div>
     <section class="ls-menu-group"><span class="ls-menu-label">Comunicação</span><nav class="ls-menu-links">
       <a href="kx-mail.html"><span class="ls-menu-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span><span class="ls-menu-copy">KX Mail<small>Sua caixa de mensagens @kx.mail</small></span><span class="ls-menu-arrow">›</span></a>
