@@ -255,8 +255,13 @@ html[data-ls-theme="dark"] .compose textarea{background:rgba(17,27,39,.88)!impor
    };
    $('clearChatButton').onclick=async()=>{
     if(!confirm('Excluir todo o histórico desta conversa somente para você? A outra pessoa continuará vendo as mensagens.'))return;
-    const r=await db.rpc('clear_direct_conversation_for_me',{p_conversation_id:conversation});
-    if(r.error){setStatus(r.error.message||'Não foi possível limpar a conversa.');return}
+    const listed=await db.from('messages').select('id').eq('conversation_id',conversation);
+    if(listed.error){setStatus(listed.error.message||'Não foi possível carregar o histórico.');return}
+    const rows=(listed.data||[]).map(m=>({message_id:m.id,user_id:user.id}));
+    for(let i=0;i<rows.length;i+=500){
+     const saved=await db.from('message_user_deletions').insert(rows.slice(i,i+500));
+     if(saved.error){setStatus(saved.error.message||'Não foi possível limpar a conversa.');return}
+    }
     lastMessageSignature='';await loadMessages();close();
    };
   }
