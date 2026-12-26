@@ -54,7 +54,7 @@ body.chat-page #chatForm.compose{
 }
 body.chat-page #chatInput{
   display:block!important;flex:1 1 auto!important;min-width:0!important;
-  width:100%!important;height:46px!important;min-height:46px!important;max-height:128px!important;
+  width:100%!important;height:46px;min-height:46px!important;max-height:128px!important;
   margin:0!important;padding:12px 15px!important;resize:none!important;overflow-y:auto!important;
   border:1px solid #e2eaf4!important;border-radius:24px!important;
   background:#fff!important;color:#17263a!important;
@@ -123,7 +123,7 @@ body.chat-page .inspiration{background:rgba(255,255,255,.94)!important;border:1p
   body.chat-page .chat-body{padding:14px 3px 10px!important}
   body.chat-page .compose-wrap{padding:7px 0 calc(7px + env(safe-area-inset-bottom))!important}
   body.chat-page #chatForm.compose{min-height:60px!important;padding:5px!important}
-  body.chat-page #chatInput{height:46px!important;min-height:46px!important;padding:11px 13px!important}
+  body.chat-page #chatInput{height:46px;min-height:46px!important;padding:11px 13px!important}
   .chat-settings-overlay{align-items:flex-end;padding:0}
   .chat-settings-panel{width:100%;max-height:91svh;padding:25px 20px calc(20px + env(safe-area-inset-bottom));border-radius:27px 27px 0 0}
 }
