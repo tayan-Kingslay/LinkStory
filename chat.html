@@ -140,22 +140,126 @@ html[data-ls-theme="dark"] .compose textarea{background:rgba(17,27,39,.88)!impor
 @media(max-width:560px){header.chat-header{padding-left:12px;padding-right:12px}.compose-wrap{padding-left:2px;padding-right:2px}.bubble{border-radius:18px}.bubble.mine{border-bottom-right-radius:7px}.bubble:not(.mine){border-bottom-left-radius:7px}}
 @media(prefers-reduced-motion:reduce){.back,.inspiration button,.send,.compose textarea{transition:none!important}}
 
-</style><link rel="stylesheet" href="at4.1-experience.css?v=1"></head><body class="chat-page">
-<header class="chat-header"><a class="back" href="messages.html" aria-label="Voltar às mensagens">‹</a><a class="peer-link" id="peerProfileLink" href="#" aria-label="Ver perfil"><div class="avatar" id="avatar">L</div><span class="who"><strong id="name">Conversa</strong><small id="handle">LinkStory</small></span><span class="profile-chevron">›</span></a></header>
+</style><link rel="stylesheet" href="at4.1-experience.css?v=1"><link rel="stylesheet" href="at4-chat-personalization.css?v=1"></head><body class="chat-page">
+<header class="chat-header"><button class="peer-link" id="peerProfileLink" type="button" aria-label="Personalizar esta conversa"><div class="avatar" id="avatar">L</div><span class="who"><strong id="name">Conversa</strong><small id="handle">@LinkStory</small></span><span class="profile-chevron" aria-hidden="true">⌄</span></button><a class="back" id="backToMessages" href="messages.html" aria-label="Voltar às mensagens">‹</a></header>
 <main><div class="chat-body" id="chatBody"><div class="inspiration"><div class="spark">✦</div><strong>Histórias também começam com uma conversa.</strong><p>Um incentivo simples pode mudar o dia de alguém.</p></div></div>
 <div class="compose-wrap"><form class="compose" id="chatForm"><textarea id="chatInput" rows="1" maxlength="5000" placeholder="Escreva uma mensagem…" disabled></textarea><button class="send" id="sendButton" disabled>Enviar</button></form><div class="status" id="status" role="status"></div></div></main>
+<div class="chat-settings-overlay" id="chatSettingsOverlay" hidden>
+  <section class="chat-settings-panel" role="dialog" aria-modal="true" aria-labelledby="chatSettingsTitle">
+    <button class="chat-settings-close" id="closeChatSettings" type="button" aria-label="Fechar configurações">×</button>
+    <div class="chat-settings-profile">
+      <div class="chat-settings-avatar" id="chatSettingsAvatar">L</div>
+      <div class="chat-settings-name-line"><h2 id="chatSettingsTitle">Conversa</h2><button class="chat-settings-edit-name" id="editChatNickname" type="button" aria-label="Editar apelido" title="Editar apelido">✎</button></div>
+      <small class="chat-settings-nickname-hint" id="chatNicknameHint">Nome do perfil</small>
+      <small class="chat-settings-handle" id="chatSettingsHandle">@LinkStory</small>
+    </div>
+    <div class="chat-settings-rule"></div>
+    <div class="chat-settings-nickname-editor" id="chatNicknameEditor" hidden>
+      <input id="chatNicknameInput" type="text" maxlength="50" placeholder="Apelido neste chat" aria-label="Apelido neste chat">
+      <button id="saveChatNickname" type="button">Salvar</button>
+      <button id="cancelChatNickname" type="button">Cancelar</button>
+    </div>
+    <button class="chat-settings-row" id="chooseChatBackground" type="button">
+      <span class="chat-settings-row-icon" aria-hidden="true">▧</span>
+      <span class="chat-settings-row-copy"><strong>Foto de fundo</strong><small>Personalize o visual desta conversa</small></span>
+      <span class="chat-settings-row-arrow" aria-hidden="true">›</span>
+    </button>
+    <input id="chatBackgroundFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+    <button class="chat-settings-remove-bg" id="removeChatBackground" type="button" hidden>Remover foto de fundo</button>
+    <div class="chat-settings-danger">
+      <button class="danger" id="blockChatButton" type="button">Bloquear chat</button>
+      <button id="clearChatButton" type="button">Excluir todas as conversas</button>
+    </div>
+    <p class="chat-settings-private-note">Seu apelido e sua foto de fundo ficam visíveis somente para você.</p>
+  </section>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="auth.js"></script><script src="verification.js?v=1"></script>
 <script>
 (async()=>{
- const db=linkstorySupabase,$=id=>document.getElementById(id);let user=null,conversation=null,poll=null,loadingMessages=false,lastMessageSignature='';
+ const db=linkstorySupabase,$=id=>document.getElementById(id);let user=null,conversation=null,poll=null,loadingMessages=false,lastMessageSignature='',peerProfile=null,chatNickname='',chatBackgroundPath=null;
  const vv=window.visualViewport;
  const syncChatViewport=()=>{const height=vv?.height||window.innerHeight,top=vv?.offsetTop||0;document.documentElement.style.setProperty('--chat-vh',Math.round(height)+'px');document.documentElement.style.setProperty('--chat-vv-top',Math.round(top)+'px')};
  syncChatViewport();vv?.addEventListener('resize',syncChatViewport);vv?.addEventListener('scroll',syncChatViewport);window.addEventListener('resize',syncChatViewport);window.addEventListener('orientationchange',()=>setTimeout(syncChatViewport,150));
- $('chatInput').addEventListener('focus',syncChatViewport);
+ $('chatInput').addEventListener('focus',()=>{syncChatViewport();setTimeout(()=>{syncChatViewport();$('chatBody').scrollTop=$('chatBody').scrollHeight},100)});
+  $('chatInput').addEventListener('input',()=>{const el=$('chatInput');el.style.height='46px';el.style.height=Math.min(el.scrollHeight,128)+'px'});
+  $('chatInput').addEventListener('blur',()=>{if(!$('chatInput').value) $('chatInput').style.height='46px';syncChatViewport()});
  const friendId=new URLSearchParams(location.search).get('friend');
  const clock=v=>new Date(v).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
  function setStatus(v){$('status').textContent=v}
- function avatar(p){$('avatar').replaceChildren();if(p.avatar_url){const img=document.createElement('img');img.src=p.avatar_url;img.alt='';$('avatar').append(img)}else $('avatar').textContent=(p.display_name||p.username||'L').slice(0,1).toUpperCase()}
+ function avatar(p,target=$('avatar')){target.replaceChildren();if(p?.avatar_url){const img=document.createElement('img');img.src=p.avatar_url;img.alt='';target.append(img)}else target.textContent=(p?.display_name||p?.username||'L').slice(0,1).toUpperCase()}
+  function paintChatSettings(){
+   const label=chatNickname||(peerProfile?.display_name||peerProfile?.username||'Conversa');
+   $('name').textContent=label;$('chatSettingsTitle').textContent=label;
+   $('handle').textContent='@'+(peerProfile?.username||'LinkStory');
+   $('chatSettingsHandle').textContent='@'+(peerProfile?.username||'LinkStory');
+   $('chatNicknameHint').textContent=chatNickname?'Apelido pessoal neste chat':'Nome do perfil';
+   avatar(peerProfile,$('chatSettingsAvatar'));
+   $('removeChatBackground').hidden=!chatBackgroundPath;
+  }
+  async function applyChatBackground(path){
+   if(!path){document.documentElement.style.removeProperty('--ls-chat-wallpaper');$('removeChatBackground').hidden=true;return}
+   const signed=await db.storage.from('chat-backgrounds').createSignedUrl(path,3600);
+   if(signed.error)throw signed.error;
+   document.documentElement.style.setProperty('--ls-chat-wallpaper','url('+JSON.stringify(signed.data.signedUrl)+')');
+   $('removeChatBackground').hidden=false;
+  }
+  async function loadChatPreferences(){
+   const r=await db.from('direct_chat_preferences').select('nickname,background_path').eq('user_id',user.id).eq('conversation_id',conversation).maybeSingle();
+   if(r.error)throw r.error;
+   chatNickname=r.data?.nickname||'';chatBackgroundPath=r.data?.background_path||null;
+   paintChatSettings();if(chatBackgroundPath)await applyChatBackground(chatBackgroundPath);
+  }
+  function bindChatSettings(){
+   const overlay=$('chatSettingsOverlay');
+   const close=()=>{overlay.hidden=true;document.body.classList.remove('chat-settings-open')};
+   $('peerProfileLink').onclick=()=>{paintChatSettings();overlay.hidden=false;document.body.classList.add('chat-settings-open')};
+   $('closeChatSettings').onclick=close;
+   overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
+   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close()});
+   $('editChatNickname').onclick=()=>{$('chatNicknameEditor').hidden=false;$('chatNicknameInput').value=chatNickname||'';$('chatNicknameInput').focus()};
+   $('cancelChatNickname').onclick=()=>$('chatNicknameEditor').hidden=true;
+   $('saveChatNickname').onclick=async()=>{
+    const value=$('chatNicknameInput').value.trim().slice(0,50)||null;
+    const r=await db.from('direct_chat_preferences').upsert({user_id:user.id,conversation_id:conversation,nickname:value,background_path:chatBackgroundPath},{onConflict:'user_id,conversation_id'});
+    if(r.error){setStatus(r.error.message||'Não foi possível salvar o apelido.');return}
+    chatNickname=value||'';paintChatSettings();$('chatNicknameEditor').hidden=true;
+   };
+   $('chooseChatBackground').onclick=()=>$('chatBackgroundFile').click();
+   $('chatBackgroundFile').onchange=async e=>{
+    const file=e.target.files?.[0];e.target.value='';if(!file)return;
+    if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type)){setStatus('Escolha uma imagem JPG, PNG, WEBP ou GIF.');return}
+    if(file.size>8*1024*1024){setStatus('A imagem deve ter no máximo 8 MB.');return}
+    const ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'})[file.type];
+    const path=user.id+'/'+conversation+'/'+Date.now()+'.'+ext;
+    const upload=await db.storage.from('chat-backgrounds').upload(path,file,{contentType:file.type,cacheControl:'3600',upsert:false});
+    if(upload.error){setStatus(upload.error.message||'Não foi possível enviar a foto.');return}
+    const previous=chatBackgroundPath;
+    const save=await db.from('direct_chat_preferences').upsert({user_id:user.id,conversation_id:conversation,nickname:chatNickname||null,background_path:path},{onConflict:'user_id,conversation_id'});
+    if(save.error){await db.storage.from('chat-backgrounds').remove([path]);setStatus(save.error.message||'Não foi possível salvar a foto.');return}
+    chatBackgroundPath=path;
+    try{await applyChatBackground(path);if(previous)await db.storage.from('chat-backgrounds').remove([previous]);setStatus('Foto de fundo atualizada.')}
+    catch(err){setStatus(err.message||'Foto salva, mas não foi possível exibi-la.')}
+   };
+   $('removeChatBackground').onclick=async()=>{
+    const previous=chatBackgroundPath;
+    const r=await db.from('direct_chat_preferences').upsert({user_id:user.id,conversation_id:conversation,nickname:chatNickname||null,background_path:null},{onConflict:'user_id,conversation_id'});
+    if(r.error){setStatus(r.error.message||'Não foi possível remover a foto.');return}
+    chatBackgroundPath=null;await applyChatBackground(null);if(previous)await db.storage.from('chat-backgrounds').remove([previous]);
+   };
+   $('blockChatButton').onclick=async()=>{
+    if(!confirm('Bloquear este contato? Isso também impede outras interações com esse perfil no LinkStory.'))return;
+    const exists=await db.from('user_blocks').select('blocked_id').eq('blocker_id',user.id).eq('blocked_id',friendId).maybeSingle();
+    if(exists.error){setStatus(exists.error.message);return}
+    if(!exists.data){const r=await db.from('user_blocks').insert({blocker_id:user.id,blocked_id:friendId});if(r.error){setStatus(r.error.message||'Não foi possível bloquear.');return}}
+    location.href='messages.html';
+   };
+   $('clearChatButton').onclick=async()=>{
+    if(!confirm('Excluir todo o histórico desta conversa somente para você? A outra pessoa continuará vendo as mensagens.'))return;
+    const r=await db.rpc('clear_direct_conversation_for_me',{p_conversation_id:conversation});
+    if(r.error){setStatus(r.error.message||'Não foi possível limpar a conversa.');return}
+    lastMessageSignature='';await loadMessages();close();
+   };
+  }
  function inspiration(){const box=document.createElement('div');box.className='inspiration';box.innerHTML='<div class="spark">✦</div><strong>Que tal começar com algo positivo?</strong><p>Escolha uma mensagem para enviar e deixe a conversa começar com boas energias.</p><button type="button" data-text="Oi! Como está seu dia?">Perguntar como está</button><button type="button" data-text="Continue criando. Sua história merece ser vista!">Incentivar a criar</button><button type="button" data-text="Passei aqui para desejar um ótimo dia!">Desejar um bom dia</button>';box.querySelectorAll('[data-text]').forEach(b=>b.onclick=()=>{$('chatInput').value=b.dataset.text;$('chatInput').focus()});return box}
  function closeMessageMenus(except){document.querySelectorAll('.message-actions-menu').forEach(m=>{if(m!==except)m.remove()})}
  async function loadSharedPostPreview(postId,card){
@@ -232,7 +336,7 @@ html[data-ls-theme="dark"] .compose textarea{background:rgba(17,27,39,.88)!impor
  $('chatForm').onsubmit=async e=>{e.preventDefault();const body=$('chatInput').value.trim();if(!body||!conversation)return;const btn=$('sendButton');btn.disabled=true;const r=await db.from('messages').insert({conversation_id:conversation,sender_id:user.id,body});btn.disabled=false;if(r.error){setStatus(r.error.message||'Não foi possível enviar.');return}$('chatInput').value='';await loadMessages()};
  const s=await db.auth.getSession();user=s.data.session?.user;if(!user){location.href='login.html?next='+encodeURIComponent('chat.html?friend='+friendId);return}
  if(!friendId){setStatus('Escolha uma pessoa para conversar.');return}
- const p=await db.from('profiles').select('id,username,display_name,avatar_url,verification_type').eq('id',friendId).maybeSingle();if(p.error)throw p.error;if(!p.data)throw new Error('Pessoa não encontrada.');$('name').textContent=p.data.display_name||p.data.username||'Conversa';if(window.LinkStoryVerification)LinkStoryVerification.decorate($('name'),p.data.verification_type);$('handle').textContent='@'+(p.data.username||'LinkStory');avatar(p.data);$('peerProfileLink').href='public-profile.html?id='+encodeURIComponent(p.data.id);
- const c=await db.rpc('create_or_get_direct_conversation',{p_friend_id:friendId});if(c.error)throw c.error;conversation=c.data;$('chatInput').disabled=false;$('sendButton').disabled=false;await loadMessages();poll=setInterval(loadMessages,5000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadMessages()});window.addEventListener('beforeunload',()=>clearInterval(poll));
+ const p=await db.from('profiles').select('id,username,display_name,avatar_url,verification_type').eq('id',friendId).maybeSingle();if(p.error)throw p.error;if(!p.data)throw new Error('Pessoa não encontrada.');peerProfile=p.data;paintChatSettings();if(window.LinkStoryVerification)LinkStoryVerification.decorate($('name'),p.data.verification_type);
+ const c=await db.rpc('create_or_get_direct_conversation',{p_friend_id:friendId});if(c.error)throw c.error;conversation=c.data;try{await loadChatPreferences()}catch(prefError){setStatus(prefError.message||'Personalização indisponível no momento.')}bindChatSettings();$('chatInput').disabled=false;$('sendButton').disabled=false;await loadMessages();poll=setInterval(loadMessages,5000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadMessages()});window.addEventListener('beforeunload',()=>clearInterval(poll));
 })().catch(e=>{document.getElementById('status').textContent=e.message||'Não foi possível abrir a conversa.'});
 </script><script src="at4-universal-navigation.js?v=1"></script><script src="at4.1-experience.js?v=1"></script></body></html>
