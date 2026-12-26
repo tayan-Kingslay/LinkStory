@@ -140,7 +140,7 @@ html[data-ls-theme="dark"] .compose textarea{background:rgba(17,27,39,.88)!impor
 @media(max-width:560px){header.chat-header{padding-left:12px;padding-right:12px}.compose-wrap{padding-left:2px;padding-right:2px}.bubble{border-radius:18px}.bubble.mine{border-bottom-right-radius:7px}.bubble:not(.mine){border-bottom-left-radius:7px}}
 @media(prefers-reduced-motion:reduce){.back,.inspiration button,.send,.compose textarea{transition:none!important}}
 
-</style><link rel="stylesheet" href="at4.1-experience.css?v=1"><link rel="stylesheet" href="at4-chat-personalization.css?v=1"></head><body class="chat-page">
+</style><link rel="stylesheet" href="at4.1-experience.css?v=1"><link rel="stylesheet" href="at4-chat-personalization.css?v=2"></head><body class="chat-page">
 <header class="chat-header"><button class="peer-link" id="peerProfileLink" type="button" aria-label="Personalizar esta conversa"><div class="avatar" id="avatar">L</div><span class="who"><strong id="name">Conversa</strong><small id="handle">@LinkStory</small></span><span class="profile-chevron" aria-hidden="true">⌄</span></button><a class="back" id="backToMessages" href="messages.html" aria-label="Voltar às mensagens">‹</a></header>
 <main><div class="chat-body" id="chatBody"><div class="inspiration"><div class="spark">✦</div><strong>Histórias também começam com uma conversa.</strong><p>Um incentivo simples pode mudar o dia de alguém.</p></div></div>
 <div class="compose-wrap"><form class="compose" id="chatForm"><textarea id="chatInput" rows="1" maxlength="5000" placeholder="Escreva uma mensagem…" disabled></textarea><button class="send" id="sendButton" disabled>Enviar</button></form><div class="status" id="status" role="status"></div></div></main>
@@ -227,9 +227,9 @@ html[data-ls-theme="dark"] .compose textarea{background:rgba(17,27,39,.88)!impor
    $('chooseChatBackground').onclick=()=>$('chatBackgroundFile').click();
    $('chatBackgroundFile').onchange=async e=>{
     const file=e.target.files?.[0];e.target.value='';if(!file)return;
-    if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type)){setStatus('Escolha uma imagem JPG, PNG, WEBP ou GIF.');return}
+    if(!/^image\/(jpeg|png|webp|gif|heic|heif)$/.test(file.type)){setStatus('Escolha uma imagem JPG, PNG, WEBP, GIF ou HEIC.');return}
     if(file.size>8*1024*1024){setStatus('A imagem deve ter no máximo 8 MB.');return}
-    const ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'})[file.type];
+    const ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif','image/heic':'heic','image/heif':'heif'})[file.type];
     const path=user.id+'/'+conversation+'/'+Date.now()+'.'+ext;
     const upload=await db.storage.from('chat-backgrounds').upload(path,file,{contentType:file.type,cacheControl:'3600',upsert:false});
     if(upload.error){setStatus(upload.error.message||'Não foi possível enviar a foto.');return}
@@ -342,7 +342,7 @@ html[data-ls-theme="dark"] .compose textarea{background:rgba(17,27,39,.88)!impor
   }catch(e){setStatus(e.message||'Não foi possível atualizar as mensagens.')}
   finally{loadingMessages=false}
  }
- $('chatForm').onsubmit=async e=>{e.preventDefault();const body=$('chatInput').value.trim();if(!body||!conversation)return;const btn=$('sendButton');btn.disabled=true;const r=await db.from('messages').insert({conversation_id:conversation,sender_id:user.id,body});btn.disabled=false;if(r.error){setStatus(r.error.message||'Não foi possível enviar.');return}$('chatInput').value='';await loadMessages()};
+ $('chatForm').onsubmit=async e=>{e.preventDefault();const body=$('chatInput').value.trim();if(!body||!conversation)return;const btn=$('sendButton');btn.disabled=true;const r=await db.from('messages').insert({conversation_id:conversation,sender_id:user.id,body});btn.disabled=false;if(r.error){setStatus(r.error.message||'Não foi possível enviar.');return}$('chatInput').value='';$('chatInput').style.height='46px';await loadMessages()};
  const s=await db.auth.getSession();user=s.data.session?.user;if(!user){location.href='login.html?next='+encodeURIComponent('chat.html?friend='+friendId);return}
  if(!friendId){setStatus('Escolha uma pessoa para conversar.');return}
  const p=await db.from('profiles').select('id,username,display_name,avatar_url,verification_type').eq('id',friendId).maybeSingle();if(p.error)throw p.error;if(!p.data)throw new Error('Pessoa não encontrada.');peerProfile=p.data;paintChatSettings();if(window.LinkStoryVerification)LinkStoryVerification.decorate($('name'),p.data.verification_type);
