@@ -19,7 +19,7 @@
   /* Linksigner: bridge controlada para CSS ao vivo no site real. */
   if(!document.querySelector('script[data-linksigner-runtime]')){
     const bridge=document.createElement('script');
-    bridge.src='/linksigner-runtime.js?v=1';
+    bridge.src='/linksigner-runtime.js?v=2';
     bridge.dataset.linksignerRuntime='true';
     bridge.defer=true;
     document.head.appendChild(bridge);
